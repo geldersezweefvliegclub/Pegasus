@@ -22,6 +22,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { faAvianex } from '@fortawesome/free-brands-svg-icons';
 import { ingelogdGuard } from './services/shared/ingelogd.guard';
+import { rolGuard } from './services/shared/rol.guard';
 
 export interface CustomRoute extends Route {
     excluded: boolean;
@@ -49,7 +50,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'hoofdscherm',
         loadComponent: () => import('./schermen/hoofmenu/hoofdscherm/hoofdscherm.component').then(m => m.HoofdschermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('hoofdscherm')],
         excluded: true,
         icon: faKey,
         text: 'Hoofdscherm'
@@ -57,7 +58,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'dashboard',
         loadComponent: () => import('./schermen/dashboard/dasboard-page/dashboard-page.component').then(m => m.DashboardPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('dashboard')],
         excluded: false,
         icon: faChartPie,
         text: 'Dashboard'
@@ -65,7 +66,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'aanmelden',
         loadComponent: () => import('./schermen/aanmelden/aanmelden-page/aanmelden-page.component').then(m => m.default),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('aanmelden')],
         excluded: false,
         icon: faStreetView,
         text: 'Aanmelden'
@@ -73,7 +74,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'vluchten',
         loadComponent: () => import('./schermen/vluchten/vluchten-grid/vluchten-grid.component').then(m => m.VluchtenGridComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('vluchten')],
         excluded: false,
         icon: faPlaneDeparture,
         text: 'Vluchten'
@@ -81,7 +82,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'daginfo',
         loadComponent: () => import('./schermen/daginfo/daginfo/daginfo.component').then(m => m.DaginfoComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('daginfo')],
         excluded: false,
         icon: faCalendarAlt,
         text: 'Dag info'
@@ -89,7 +90,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'tracks',
         loadComponent: () => import('./schermen/tracks/tracks-grid/tracks-grid.component').then(m => m.TracksGridComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('tracks')],
         excluded: false,
         icon: faAddressCard,
         text: 'Tracks'
@@ -97,7 +98,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'reserveringen',
         loadComponent: () => import('./schermen/reservering/reservering-page/reservering-page.component').then(m => m.ReserveringPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('reserveringen')],
         excluded: false,
         icon: faAvianex,
         text: 'Kist reserveren'
@@ -105,7 +106,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'leden',
         loadComponent: () => import('./schermen/leden/leden-scherm/leden-scherm.component').then(m => m.LedenSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('leden')],
         excluded: false,
         icon: faUsers,
         text: 'Ledenlijst'
@@ -113,7 +114,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'vliegtuigen',
         loadComponent: () => import('./schermen/vliegtuigen/vliegtuigen-scherm/vliegtuigen-scherm.component').then(m => m.VliegtuigenSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('vliegtuigen')],
         excluded: false,
         icon: faPlane,
         text: 'Vliegtuigen'
@@ -121,7 +122,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'profiel',
         loadComponent: () => import('./schermen/profiel/profiel/profiel-page.component').then(m => m.ProfielPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('profiel')],
         excluded: false,
         icon: faUser,
         text: 'Profiel'
@@ -129,7 +130,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'rooster',
         loadComponent: () => import('./schermen/rooster/rooster-page/rooster-page.component').then(m => m.RoosterPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('rooster')],
         excluded: false,
         icon: faCalendarDay,
         text: 'Rooster'
@@ -137,7 +138,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'documenten',
         loadComponent: () => import('./schermen/documenten/documenten-scherm/documenten-scherm.component').then(m => m.DocumentenSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('documenten')],
         excluded: false,
         icon: faFile,
         text: 'Documenten'
@@ -145,7 +146,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'journaal',
         loadComponent: () => import('./schermen/journaal/journaal-scherm/journaal-scherm.component').then(m => m.JournaalSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('journaal')],
         excluded: false,
         icon: faBug,
         text: 'Journaal'
@@ -154,7 +155,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'audit',
         loadComponent: () => import('./schermen/audit/audit-page/audit-page.component').then(m => m.AuditPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('audit')],
         excluded: true,
         icon: faWaveSquare,
         text: 'Audit'
@@ -163,7 +164,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'agenda',
         loadComponent: () => import('./schermen/agenda/agenda-scherm/agenda-scherm.component').then(m => m.AgendaSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('agenda')],
         excluded: true,
         icon: faCalendar,
         text: 'Agenda'
@@ -172,7 +173,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'types',
         loadComponent: () => import('./schermen/types/types-page/types-page.component').then(m => m.TypesPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('types')],
         excluded: true,
         icon: faKeyboard,
         text: 'Types'
@@ -181,7 +182,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'competenties',
         loadComponent: () => import('./schermen/competenties/competenties-page/competenties-page.component').then(m => m.CompetentiesPageComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('competenties')],
         excluded: true,
         icon: faGraduationCap,
         text: 'Competenties'
@@ -190,7 +191,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'rapportage',
         loadComponent: () => import('./schermen/rapportage/rapport-scherm/rapport-scherm.component').then(m => m.RapportSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('rapportage')],
         excluded: true,
         icon: faFilm,
         text: 'Rapportage'
@@ -199,7 +200,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'facturen',
         loadComponent: () => import('./schermen/facturen/facturen-scherm/facturen-scherm.component').then(m => m.FacturenSchermComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('facturen')],
         excluded: true,
         icon: faLayerGroup,
         text: 'Facturen'
@@ -208,7 +209,7 @@ export const routes: CustomRoute[] = [
     {
         path: 'transacties',
         loadComponent: () => import('./schermen/transacties/transacties-grid/transacties-grid.component').then(m => m.TransactiesGridComponent),
-        canActivate: [ingelogdGuard],
+        canActivate: [ingelogdGuard, rolGuard('transacties')],
         excluded: true,
         icon: faEuroSign,
         text: 'Transacties'

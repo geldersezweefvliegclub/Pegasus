@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit, inject, input, viewChild } from '@angular/core';
 import { beheerRoutes, CustomRoute, routes } from '../../../routing.module';
+import { schermRechten, SchermPad } from '../../../services/shared/rol.guard';
 
 import { Router, RouterLinkActive, RouterLink } from '@angular/router';
 import { fas, faSignOutAlt, faWrench } from '@fortawesome/free-solid-svg-icons';
@@ -127,24 +128,14 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         const verbergen = this.configService.getVerborgenMenuItems();
 
         const tracks = this.routes.find(route => route.path == "tracks") as CustomRoute;
-        tracks.excluded = true  // default, tracks is niet van toepassing voor de meeste leden
-        if (ui?.isCIMT || ui?.isInstructeur || ui?.isBeheerder) {
-            tracks.excluded = false;
-        }
+        tracks.excluded = !this.magOpenen('tracks');   // niet van toepassing voor de meeste leden
 
         const daginfo = this.routes.find(route => route.path == "daginfo") as CustomRoute;
-        daginfo.excluded = true;    // default, daginfo is niet van toepassing voor de meeste leden
-
-        // laten we dag info zien
-        if (!verbergen.includes('daginfo')) {
-            if (ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isInstructeur || ui?.isCIMT || ui?.isStarttoren || ui?.isDDWVCrew) {
-                daginfo.excluded = false;
-            }
-        }
+        daginfo.excluded = verbergen.includes('daginfo') || !this.magOpenen('daginfo');   // niet van toepassing voor de meeste leden
 
         // starttoren heeft geen dashboard
         const dashboard = this.routes.find(route => route.path == "dashboard") as CustomRoute;
-        if (verbergen.includes('dashboard') || ui?.isStarttoren) {
+        if (verbergen.includes('dashboard') || !this.magOpenen('dashboard')) {
             dashboard.excluded = true;
         } else {
             dashboard.excluded = false;
@@ -153,7 +144,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         // alleen echte gebruiker hebben profiel, starttoren, zusterclubs, etc dus niet
         const profiel = this.routes.find(route => route.path == "profiel") as CustomRoute;
         profiel.excluded = false;
-        if (verbergen.includes('profiel') || (!ui?.isDDWV && !ui?.isClubVlieger)) {
+        if (verbergen.includes('profiel') || !this.magOpenen('profiel')) {
             profiel.excluded = true
         } else {
             // is profiel compleet ingevuld. Zo nee dan waarschuwing
@@ -186,7 +177,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // alleen echte gebruiker hebben toegang tot ledenlijst, starttoren, zusterclubs, etc dus niet
         const leden = this.routes.find(route => route.path == "leden") as CustomRoute;
-        if (verbergen.includes('leden') || (!ui?.isDDWV && !ui?.isClubVlieger && !ui?.isStarttoren)) {
+        if (verbergen.includes('leden') || !this.magOpenen('leden')) {
             leden.excluded = true;
         } else {
             leden.excluded = false;
@@ -194,7 +185,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // DDWV'ers hebben geen toegang to vliegtuigen
         const vliegtuigen = this.routes.find(route => route.path == "vliegtuigen") as CustomRoute;
-        if (verbergen.includes('vliegtuigen') || (ui?.isDDWV)) {
+        if (verbergen.includes('vliegtuigen') || !this.magOpenen('vliegtuigen')) {
             vliegtuigen.excluded = true;
         } else {
             vliegtuigen.excluded = false;
@@ -202,7 +193,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // alleen echte gebruiker hebben toegang tot rooster, starttoren, zusterclubs, etc dus niet
         const rooster = this.routes.find(route => route.path == "rooster") as CustomRoute;
-        if (verbergen.includes('rooster') || (!ui?.isDDWV && !ui?.isClubVlieger)) {
+        if (verbergen.includes('rooster') || !this.magOpenen('rooster')) {
             rooster.excluded = true;
         } else {
             rooster.excluded = false;
@@ -210,7 +201,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // alleen clubvliegers en starttoren hebben toegnag tot reservering
         const reserveringen = this.routes.find(route => route.path == "reserveringen") as CustomRoute;
-        if (verbergen.includes('reserveringen') || (!ui?.isClubVlieger && !ui?.isStarttoren)) {
+        if (verbergen.includes('reserveringen') || !this.magOpenen('reserveringen')) {
             reserveringen.excluded = true;
         } else {
             reserveringen.excluded = false;
@@ -218,7 +209,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // document voor clubvliegers
         const documenten = this.routes.find(route => route.path == "documenten") as CustomRoute;
-        if (verbergen.includes('documenten') || (!ui?.isClubVlieger && !ui?.isStarttoren)) {
+        if (verbergen.includes('documenten') || !this.magOpenen('documenten')) {
             documenten.excluded = true;
         } else {
             documenten.excluded = false;
@@ -226,7 +217,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // meldingen voor clubvliegers
         const journaal = this.routes.find(route => route.path == "journaal") as CustomRoute;
-        if (verbergen.includes('journaal') || (!ui?.isClubVlieger && !ui?.isStarttoren)) {
+        if (verbergen.includes('journaal') || !this.magOpenen('journaal')) {
             journaal.excluded = true;
         } else {
             journaal.excluded = false;
@@ -239,16 +230,16 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         }
 
         const types = this.beheerRoutes.find(route => route.path == "types") as CustomRoute;
-        types.excluded = !ui?.isBeheerder;
+        types.excluded = !this.magOpenen('types');
 
         const competenties = this.beheerRoutes.find(route => route.path == "competenties") as CustomRoute;
-        competenties.excluded = !ui?.isBeheerder;
+        competenties.excluded = !this.magOpenen('competenties');
 
         const transacties = this.beheerRoutes.find(route => route.path == "transacties") as CustomRoute;
         if (verbergen.includes('transacties')) {
             transacties.excluded = true;
         } else {
-            transacties.excluded = !ui?.isBeheerder && !ui?.isBeheerderDDWV;
+            transacties.excluded = !this.magOpenen('transacties');
         }
 
         // alleen beheer-rapportage in het menu als we voldoende scherm ter beschikking hebben
@@ -256,7 +247,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         if (verbergen.includes('audit') || (window.innerWidth < 600)) {
             audit.excluded = true;
         } else {
-            audit.excluded = false;
+            audit.excluded = !this.magOpenen('audit');
         }
 
         // alleen beheer-rapportage in het menu als we voldoende scherm ter beschikking hebben
@@ -264,21 +255,21 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         if (verbergen.includes('rapportage') || (this.sharedService.getSchermSize() < SchermGrootte.lg) || (window.innerHeight < 600)) {
             rapportage.excluded = true;
         } else {
-            rapportage.excluded = !(ui?.isBeheerder || ui?.isCIMT);
+            rapportage.excluded = !this.magOpenen('rapportage');
         }
 
         const facturen = this.beheerRoutes.find(route => route.path == "facturen") as CustomRoute;
         if (verbergen.includes('facturen') || (this.sharedService.getSchermSize() < SchermGrootte.lg) || (window.innerHeight < 600)) {
             facturen.excluded = true;
         } else {
-            facturen.excluded = !(ui?.isBeheerder);
+            facturen.excluded = !this.magOpenen('facturen');
         }
 
         const agenda = this.beheerRoutes.find(route => route.path == "agenda") as CustomRoute;
         if (verbergen.includes('agenda') || (this.sharedService.getSchermSize() < SchermGrootte.lg) || (window.innerHeight < 600)) {
             agenda.excluded = true;
         } else {
-            agenda.excluded = !(ui?.isBeheerder);
+            agenda.excluded = !this.magOpenen('agenda');
         }
     }
 
@@ -331,5 +322,11 @@ export class NavigatieComponent implements OnInit, OnDestroy {
             }
         }
         return faIcon;
+    }
+
+    // mag de gebruiker dit scherm openen. Zelfde regels als de router (rolGuard), zie schermRechten in rol.guard.ts
+    private magOpenen(scherm: SchermPad): boolean {
+        const ui = this.loginService.userInfo?.Userinfo;
+        return !!ui && schermRechten[scherm](ui);
     }
 }
