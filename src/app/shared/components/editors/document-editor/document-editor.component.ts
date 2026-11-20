@@ -136,6 +136,7 @@ export class DocumentEditorComponent {
                 titel: "Document",
                 beschrijving: "Document is weer beschikbaar"
             }
+            this.refresh.emit();   // net als verwijderen/toevoegen/aanpassen, anders blijft het document in het archief staan
             this.closePopup();
         }).catch(e => {
             this.isSaving = false;
