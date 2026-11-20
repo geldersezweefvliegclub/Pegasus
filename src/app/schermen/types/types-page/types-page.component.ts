@@ -13,6 +13,7 @@ import { TypesService } from '../../../services/apiservice/types.service';
 import { TypeEditorComponent } from '../../../shared/components/editors/type-editor/type-editor.component';
 import { Subscription } from 'rxjs';
 import { SharedService } from '../../../services/shared/shared.service';
+import { LoginService } from '../../../services/apiservice/login.service';
 import { PegasusCardComponent } from '../../../shared/components/pegasus-card/pegasus-card.component';
 import { FormsModule } from '@angular/forms';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
@@ -34,6 +35,7 @@ export class TypesPageComponent implements OnInit, OnDestroy {
     private readonly typesService = inject(TypesService);
     private readonly sharedService = inject(SharedService);
     private readonly typesGroepenService = inject(TypesGroepenService);
+    private readonly loginService = inject(LoginService);
 
     readonly editor = viewChild.required(TypeEditorComponent);
     iconCardIcon: IconDefinition = faKeyboard;
@@ -50,8 +52,11 @@ export class TypesPageComponent implements OnInit, OnDestroy {
 
     toonGroep: number;
 
-    magToevoegen = true;
-    magVerwijderen = true;
+    // types aanpassen mag alleen een beheerder (zie heeftDataToegang* in types.controller.ts van Helios.js),
+    // voor anderen is het scherm alleen-lezen. Wordt gezet in ngOnInit()
+    magToevoegen = false;
+    magVerwijderen = false;
+    protected magWijzigen = false;   // bewerken (dubbelklik), slepen en de omhoog / omlaag pijlen
     deleteMode = false;        // zitten we in delete mode om types te kunnen verwijderen
     trashMode = false;
     error: ErrorMessage | undefined;
@@ -60,6 +65,11 @@ export class TypesPageComponent implements OnInit, OnDestroy {
     private volgordeOpslaan = false;    // tijdens het opslaan van de volgorde niet bij elke update opnieuw ophalen
 
     ngOnInit(): void {
+        const isBeheerder = this.loginService.userInfo?.Userinfo?.isBeheerder ?? false;
+        this.magToevoegen = isBeheerder;
+        this.magVerwijderen = isBeheerder;
+        this.magWijzigen = isBeheerder;
+
         this.typesGroepenService.getTypesGroepen().then((dataset) => {
             this.groepen = dataset;
             if (!this.toonGroep && dataset) {
@@ -117,7 +127,7 @@ export class TypesPageComponent implements OnInit, OnDestroy {
 
     // openen van popup om bestaande start te kunnen aanpassen
     openEditor(t: HeliosType) {
-        if (!this.deleteMode) {
+        if (!this.deleteMode && this.magWijzigen) {
             this.editor().openPopup(t);
         }
     }
