@@ -8,5 +8,7 @@
     }
 </div>
 
-<iframe width="100%" class="hoogteIframe" [src]="url" allowFullScreen="true">
-</iframe>
+@if (url) {
+    <iframe width="100%" class="hoogteIframe" [src]="url" allowFullScreen="true">
+    </iframe>
+}

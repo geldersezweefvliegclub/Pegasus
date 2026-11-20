@@ -43,7 +43,7 @@ export class TypesPageComponent implements OnInit, OnDestroy {
     downIcon: IconDefinition = faCaretSquareDown;
 
     private dbEventAbonnement: Subscription;        // Abonneer op aanpassingen in de database
-    types: HeliosType[];
+    types: HeliosType[] = [];
     filteredTypes: HeliosType[];
     groepen: HeliosTypesGroep[];
     bedragEenheidActief = false;
@@ -83,7 +83,7 @@ export class TypesPageComponent implements OnInit, OnDestroy {
 
     opvragen() {
         this.typesService.getTypes(this.trashMode).then((dataset) => {
-            this.types = dataset!
+            this.types = dataset ?? [];
             this.filterGroep(this.toonGroep)
         });
     }

@@ -93,7 +93,7 @@ export class ReserveringPageComponent implements OnInit, OnDestroy {
     private datumAbonnement: Subscription;          // volg de keuze van de kalender
     private nu: DateTime = DateTime.now()                   // vandaag
     private toonClubDDWV = 2;                       // 0, gehele week, 1 = club dagen, 2 = alleen DDWV
-    private behaaldeCompetenties: string;
+    private behaaldeCompetenties = "";
 
     // afgeleid van bovenstaande variabelen, moet daarom na de declaratie ervan staan
     protected readonly magBoeken = (this.userInfo?.isBeheerder || this.userInfo?.isBeheerderDDWV) ?? false;
