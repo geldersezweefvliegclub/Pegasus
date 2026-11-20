@@ -11,7 +11,7 @@ export class GefactureerdRenderComponent {
   protected gridTekst: string | undefined
 
   agInit(params: ICellRendererParams): void {
-    this.gridTekst = this.isGetal(params.value) ? "€ " + params.value.toLocaleString(undefined, {minimumFractionDigits: 2}) : params.data.value;
+    this.gridTekst = this.isGetal(params.value) ? "€ " + params.value.toLocaleString(undefined, {minimumFractionDigits: 2}) : params.value;
   }
 
   refresh(_: ICellRendererParams): boolean {

@@ -8363,7 +8363,7 @@ export interface components {
              */
             LAATSTE_AANPASSING?: string;
         };
-        OperFactuurDto: {
+        FactuurResponse: {
             /**
              * Format: int32
              * @description Het unieke ID van een factuur
@@ -8389,11 +8389,6 @@ export interface components {
             CODE: string | null;
             /** @description Omschrijving van de factuurregel */
             OMSCHRIJVING: string | null;
-            /**
-             * Format: Decimal.js
-             * @description Bedrag wat gefactureerd is
-             */
-            GEFACTUREERD: string | null;
             /** @description Is het record gemarkeerd als verwijderd */
             VERWIJDERD: boolean;
             /**
@@ -8401,6 +8396,8 @@ export interface components {
              * @description Tijdstempel met de laatste wijziging van het record
              */
             LAATSTE_AANPASSING: string;
+            /** @description Bedrag wat gefactureerd is */
+            GEFACTUREERD: number | null;
         };
         GetObjectsOperFacturenResponse: {
             /**
@@ -8428,11 +8425,6 @@ export interface components {
             CODE: string | null;
             /** @description Omschrijving van de factuurregel */
             OMSCHRIJVING: string | null;
-            /**
-             * Format: Decimal.js
-             * @description Bedrag wat gefactureerd is
-             */
-            GEFACTUREERD: string | null;
             /** @description Is het record gemarkeerd als verwijderd */
             VERWIJDERD: boolean;
             /**
@@ -8440,6 +8432,8 @@ export interface components {
              * @description Tijdstempel met de laatste wijziging van het record
              */
             LAATSTE_AANPASSING: string;
+            /** @description Bedrag wat gefactureerd is */
+            GEFACTUREERD: number | null;
         };
         CreateOperFactuurDto: {
             /**
@@ -10827,6 +10821,7 @@ export interface operations {
         };
         requestBody: {
             content: {
+                "multipart/form-data": components["schemas"]["UploadAvatarRequest"];
                 "application/json": components["schemas"]["UploadAvatarRequest"];
             };
         };
@@ -10863,6 +10858,13 @@ export interface operations {
             };
             /** @description Onjuiste bestandsextensie. */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Avatar kon niet opgeslagen worden (AVATAR_DIR ontbreekt of is niet schrijfbaar). */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -16446,6 +16448,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Request (met BASE64_DOC) groter dan 120 MB. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Database fout. */
             500: {
                 headers: {
@@ -16493,6 +16502,13 @@ export interface operations {
             };
             /** @description Data bestaat al. */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Request (met BASE64_DOC) groter dan 120 MB. */
+            413: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -18261,7 +18277,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OperFactuurDto"];
+                    "application/json": components["schemas"]["FactuurResponse"];
                 };
             };
             /** @description Verkeerde input data. */
@@ -18393,7 +18409,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OperFactuurDto"];
+                    "application/json": components["schemas"]["FactuurResponse"];
                 };
             };
             /** @description Verkeerde input data. */
@@ -18459,7 +18475,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OperFactuurDto"];
+                    "application/json": components["schemas"]["FactuurResponse"];
                 };
             };
             /** @description Verkeerde input data. */
@@ -18733,7 +18749,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["OperFactuurDto"][];
+                    "application/json": components["schemas"]["FactuurResponse"][];
                 };
             };
             /** @description Verkeerde input data. */
