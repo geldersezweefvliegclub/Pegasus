@@ -305,14 +305,13 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     // nu opslaan van de avatar
     protected uploadFoto(image: string) {
         this.setAvatar(image);
-        try {
-            this.imageService.uploadFoto(this.lidID(), image).then(() => {
-                this.success = {titel: "upload avatar", beschrijving: "Foto is succesvol opgeslagen"};
-            });
-        } catch (e) {
+        this.imageService.uploadFoto(this.lidID(), image).then(() => {
+            this.error = undefined;
+            this.success = {titel: "upload avatar", beschrijving: "Foto is succesvol opgeslagen"};
+        }).catch(e => {
             this.success = undefined;
             this.error = e;
-        }
+        });
     }
 
     // Voor sommige gebruikers is 2 factor authenticatie verplicht
