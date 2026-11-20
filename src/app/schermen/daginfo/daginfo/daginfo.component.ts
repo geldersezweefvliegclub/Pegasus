@@ -164,23 +164,24 @@ export class DaginfoComponent implements OnInit, OnDestroy{
 
     // opslaan van de ingevoerde dag rapport
     protected opslaanDagInfo() {
-        try {
-            if (this.dagInfo.ID == undefined) {
-                this.dagInfo.DATUM = this.datum.year + '-' + this.datum.month + '-' + this.datum.day
-                this.daginfoService.addDagInfo(this.dagInfo).then((di) => {
-                    this.dagInfo = di;
-                    this.error = undefined;
-                    this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM) + " is toegevoegd"}
-                });
-            } else {
-                this.daginfoService.updateDagInfo(this.dagInfo).then((di) => {
-                    this.dagInfo = di;
-                    this.error = undefined
-                    this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM)  + " is aangepast"}
-                });
-            }
-        } catch (e) {
-            this.error = e;
+        if (this.dagInfo.ID == undefined) {
+            // toISODate() geeft altijd yyyy-MM-dd met voorloopnullen, de API weigert bv. 2026-11-5
+            this.dagInfo.DATUM = this.datum.toISODate()!;
+            this.daginfoService.addDagInfo(this.dagInfo).then((di) => {
+                this.dagInfo = di;
+                this.error = undefined;
+                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM) + " is toegevoegd"}
+            }).catch(e => {
+                this.error = e;
+            });
+        } else {
+            this.daginfoService.updateDagInfo(this.dagInfo).then((di) => {
+                this.dagInfo = di;
+                this.error = undefined
+                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM)  + " is aangepast"}
+            }).catch(e => {
+                this.error = e;
+            });
         }
     }
 
