@@ -291,17 +291,20 @@ export class ReserveringPageComponent implements OnInit, OnDestroy {
     // Ga de reservering nu vastleggen in de database
     protected toekennenReservering(datum: string, vliegtuigID: number) {
         const ui = this.loginService.userInfo;
-        const r = {DATUM: datum, LID_ID: ui!.LidData!.ID, VLIEGTUIG_ID: vliegtuigID, NAAM: ui!.LidData?.NAAM}
-        this.reserveringenService.addReservering(r).then(() => {
+
+        // NAAM niet meesturen, de API weigert onbekende velden (400)
+        const r = {DATUM: datum, LID_ID: ui!.LidData!.ID, VLIEGTUIG_ID: vliegtuigID}
+        this.reserveringenService.addReservering(r).then((reservering) => {
+            this.data.push({...reservering, NAAM: ui!.LidData?.NAAM});  // update grid zonder reload, NAAM voor ToonNaam()
 
             // we hebben een nieuwe reservering, dus we moeten opnieuw bepalen of er nog reserveringen gemaakt mogen worden
             this.reserveringenService.MagNogReserveren().then((magNogReserveren) => {
                 this.magNogReserveren = magNogReserveren;
             });
+            setTimeout(() => this.opvragenReserveringen(), 1000);  // we gaan wel laatste reserveringen ophalen, er kan nog iemand bezig zijn
+        }).catch(e => {
+            this.error = e;
         });
-
-        this.data.push(r);  // update grid zonder reload
-        setTimeout(() => this.opvragenReserveringen(), 1000);  // we gaan wel laatste reserveringen ophalen, er kan nog iemand bezig zijn
     }
 
     // De reservering is niet langer meer van toepassing
