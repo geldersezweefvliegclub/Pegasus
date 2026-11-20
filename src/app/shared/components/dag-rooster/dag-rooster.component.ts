@@ -94,19 +94,19 @@ export class DagRoosterComponent {
 
         });
 
-        let tekst = "";
+        // alleen de groepen met namen opnemen, gescheiden door een lege regel
+        const regels: string[] = [];
+        if (afwezigString.length > 0) {
+            regels.push('Afwezig: ' + afwezigString);
+        }
+        if (aanwezigString.length > 0) {
+            regels.push('Aanwezig: ' + aanwezigString);
+        }
+        if (onbekendString.length > 0) {
+            regels.push('Onbekend: ' + onbekendString);
+        }
 
-        if (aanwezigString.length > 0) {
-            tekst += 'Afwezig: ' + afwezigString  + '\n\n';
-        }
-        if (aanwezigString.length > 0) {
-            tekst += 'Aanwezig: ' + aanwezigString + '\n\n';
-        }
-        if (aanwezigString.length > 0) {
-            tekst += 'Onbekend: ' + onbekendString;
-        }
-
-        this.opslaan.emit(tekst);
+        this.opslaan.emit(regels.join('\n\n'));
         this.popup().close();
     }
 }
