@@ -80,7 +80,12 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
       this.competentiesAbonnement = this.competentieService.competentiesChange.subscribe(dataset =>
       {
          this.competenties = dataset!;
-         this.opvragen();
+
+         // tijdens het opslaan van de volgorde komt er per record een event, de boom wordt na afloop één keer opgehaald
+         if (!this.volgordeOpslaan)
+         {
+            this.opvragen();
+         }
       });
 
       // Als type is aangepast, moeten we grid opnieuw laden

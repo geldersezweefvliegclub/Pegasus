@@ -128,20 +128,26 @@ export class CompetentieService {
 
     async addCompetentie(competentie: HeliosCompetentie) {
         const response: Response = await this.apiService.post('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie)));
-        return response.json();
+        const result = await response.json();
+        await this.verversen();
+        return result;
     }
 
     async updateCompetentie(competentie: HeliosCompetentie) {
         const response: Response = await this.apiService.put('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie), CustomJsonSerializer));
-        return response.json();
+        const result = await response.json();
+        await this.verversen();
+        return result;
     }
 
     async deleteCompetentie(id: number) {
         await this.apiService.delete('Competenties/DeleteObject', {'ID': id.toString()});
+        await this.verversen();
     }
 
     async restoreCompetentie(id: number) {
         await this.apiService.patch('Competenties/RestoreObject', {'ID': id.toString()});
+        await this.verversen();
     }
 
     // SCORE is een integer in de API, de checkbox in de editor levert een boolean op. LEERFASE komt uit GetObjects
@@ -150,5 +156,17 @@ export class CompetentieService {
         const {LEERFASE, ...data} = competentie;
         if (data.SCORE !== undefined && data.SCORE !== null) data.SCORE = Number(data.SCORE);
         return data;
+    }
+
+    // na een wijziging de lijst opnieuw ophalen en het event afvuren, anders werken de schermen met een verouderde
+    // lijst (nieuwe competentie niet te openen, verkeerde VOLGORDE voor de volgende)
+    // een mislukte verversing mag een geslaagde wijziging niet als fout laten lijken, daarom geen exception
+    private async verversen(): Promise<void> {
+        try {
+            await this.getCompetenties();
+            this.competentiesStore.next(this.competentiesCache.dataset!);
+        } catch {
+            // lijst blijft de vorige versie, de volgende wijziging of het opnieuw laden van de pagina ververst hem
+        }
     }
 }
