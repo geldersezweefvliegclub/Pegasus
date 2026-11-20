@@ -42,7 +42,7 @@
                     </div>
                     <div class="col-5 ">
                         <input type="checkbox"
-                               [ngModel]="document.OVERSCHRIJVEN"
+                               [(ngModel)]="document.OVERSCHRIJVEN"
                                [disabled]="document.LEGE_REGEL || isUrl"
                                class="form-check-inline">
                         Mag overschrijven
@@ -74,8 +74,8 @@
                                 <label for="POSITIE" class="form-label me-3">Positie </label>
                                 <select class="form-select" [(ngModel)]="document.BOVEN"
                                         name="POSITIE" id="POSITIE">
-                                    <option value=true>Boven</option>
-                                    <option value=false>Onder</option>
+                                    <option [ngValue]="true">Boven</option>
+                                    <option [ngValue]="false">Onder</option>
                                 </select>
                             </div>
                         }
