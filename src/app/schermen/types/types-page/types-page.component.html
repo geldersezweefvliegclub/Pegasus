@@ -8,7 +8,7 @@
                     [ngModel]="toonGroep" (ngModelChange)="filterGroep($event)">
                 @for (groep of groepen; track groep.ID) {
                     <option
-                            [value]="groep.ID">{{ groep.OMSCHRIJVING }}
+                            [ngValue]="groep.ID">{{ groep.OMSCHRIJVING }}
                     </option>
                 }
             </select>

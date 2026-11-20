@@ -89,7 +89,7 @@ export class TypesPageComponent implements OnInit, OnDestroy {
     }
 
     filterGroep(toongroep: number) {
-        this.toonGroep = toongroep as number;
+        this.toonGroep = toongroep;
 
         if (this.groepen) {
             const groep = this.groepen.find((g) => g.ID == toongroep);
