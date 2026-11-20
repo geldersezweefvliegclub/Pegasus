@@ -74,7 +74,7 @@ export class AgendaService {
     }
 
     async restoreActiviteit(id: number) {
-        await this.apiService.patch('Journaal/RestoreObject', {'ID': id.toString()});
+        await this.apiService.patch('Agenda/RestoreObject', {'ID': id.toString()});
     }
 
     // TIJD komt als "HH:mm" uit de timepicker of "HH:mm:ss" uit GetObjects, Helios.js wil een ISO 8601 datum string.

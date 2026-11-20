@@ -13,6 +13,8 @@ import { faCalendar } from '@fortawesome/free-solid-svg-icons';
 import { AgendaEditorComponent } from '../../../shared/components/editors/agenda-editor/agenda-editor.component';
 import { DatumRenderComponent } from '../../../shared/components/datatable/datum-render/datum-render.component';
 import { TijdRenderComponent } from '../../../shared/components/datatable/tijd-render/tijd-render.component';
+import { DeleteActionComponent } from '../../../shared/components/datatable/delete-action/delete-action.component';
+import { RestoreActionComponent } from '../../../shared/components/datatable/restore-action/restore-action.component';
 import { DatatableComponent } from '../../../shared/components/datatable/datatable.component';
 import { ErrorComponent } from '../../../shared/components/error/error.component';
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
@@ -42,7 +44,9 @@ export class AgendaSchermComponent implements OnInit, OnDestroy {
   protected columns: ColDef[];
   protected frameworkComponents = {
     datumRender: DatumRenderComponent,
-    tijdRender: TijdRenderComponent
+    tijdRender: TijdRenderComponent,
+    deleteAction: DeleteActionComponent,
+    restoreAction: RestoreActionComponent
   };
   protected iconCardIcon: IconDefinition = faCalendar
 
