@@ -71,6 +71,11 @@ export class TransactieEditorComponent implements OnInit, OnDestroy {
         }
         else
         {
+            // nieuwe transactie: begin altijd met een leeg formulier, anders blijft het ID van een eerder
+            // bewerkte transactie staan en overschrijft opslaan die transactie (PUT in plaats van POST)
+            this.transactie = {};
+            this.vliegdag = undefined;
+
             if (lidID)
             {
                 this.lidID = lidID;
