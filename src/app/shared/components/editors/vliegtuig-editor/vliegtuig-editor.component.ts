@@ -111,7 +111,7 @@ export class VliegtuigEditorComponent  implements  OnInit, OnDestroy {
 
             // Foutieve invoer kan opgelost worden in toren of door beheerder
             const ui = this.loginService.userInfo?.Userinfo;
-            this.magWijzigen = (ui?.isBeheerder || ui?.isStarttoren) ? true : false;
+            this.magWijzigen = !!(ui?.isBeheerder || ui?.isStarttoren);
             this.magClubkistWijzigen = (ui?.isBeheerder || ui?.isCIMT) ?? false;
         } else {
             this.formTitel = 'Vliegtuig aanmaken';

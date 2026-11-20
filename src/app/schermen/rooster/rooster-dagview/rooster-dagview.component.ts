@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, inject, input, output, viewChild } from '@angular/core';
+import { Component, Input, OnInit, inject, input, output, viewChild } from '@angular/core';
 import { DagVanDeWeek } from '../../../utils/Utils';
 
 import {
@@ -29,7 +29,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     styleUrls: ['./rooster-dagview.component.scss'],
     imports: [UitbetalenDdwvCrewEditorComponent, IconButtonComponent, FormsModule, NgTemplateOutlet, NgClass, FaIconComponent, DienstEditorComponent]
 })
-export class RoosterDagviewComponent implements OnInit, OnDestroy {
+export class RoosterDagviewComponent implements OnInit {
     @Input() rooster: HeliosRoosterDagExtended[];
     readonly leden = input.required<HeliosLedenDatasetExtended[]>();
     @Input() tonen: WeergaveData;
@@ -67,9 +67,6 @@ export class RoosterDagviewComponent implements OnInit, OnDestroy {
         this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster) ? true : false;
 
 
-    }
-
-    ngOnDestroy(): void {
     }
 
     // Dit is al geimplementeerd in util.ts

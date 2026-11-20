@@ -224,10 +224,10 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
 
         const ui = this.loginService.userInfo?.Userinfo;
 
-        this.magToevoegen = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
-        this.magVerwijderen = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
-        this.magExporteren = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
-        this.magLidSelecteren = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
+        this.magToevoegen = !!(ui?.isBeheerder || ui?.isBeheerderDDWV);
+        this.magVerwijderen = !!(ui?.isBeheerder || ui?.isBeheerderDDWV);
+        this.magExporteren = !!(ui?.isBeheerder || ui?.isBeheerderDDWV);
+        this.magLidSelecteren = !!(ui?.isBeheerder || ui?.isBeheerderDDWV);
 
         this.kolomDefinitie()
     }
@@ -242,11 +242,7 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
 
     // aanpassen wat we op het scherm kwijt kunnen nadat scherm groote gewijzigd is
     private onWindowResize() {
-        if (this.sharedService.getSchermSize() == SchermGrootte.xs) {
-            this.toonBladwijzer = false;
-        } else {
-            this.toonBladwijzer = true;
-        }
+        this.toonBladwijzer = this.sharedService.getSchermSize() != SchermGrootte.xs;
     }
 
     // ophalen data via de rest API

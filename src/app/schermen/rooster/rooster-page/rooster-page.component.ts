@@ -123,7 +123,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
             case this.configService.OCHTEND_INSTRUCTEUR_TYPE_ID:
             case this.configService.MIDDAG_INSTRUCTEUR_TYPE_ID:
             {
-                if (ui!.LidData!.INSTRUCTEUR == false) {
+                if (!ui!.LidData!.INSTRUCTEUR) {
                     return false;
                 }
                 break;
@@ -133,7 +133,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
             case this.configService.OCHTEND_STARTLEIDER_IO_TYPE_ID:
             case this.configService.MIDDAG_STARTLEIDER_IO_TYPE_ID:
             {
-                if (ui!.LidData!.STARTLEIDER == false) {
+                if (!ui!.LidData!.STARTLEIDER) {
                     return false;
                 }
                 break;
@@ -141,7 +141,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
             case this.configService.OCHTEND_LIERIST_TYPE_ID:
             case this.configService.MIDDAG_LIERIST_TYPE_ID:
             {
-                if (ui!.LidData!.LIERIST == false) {
+                if (!ui!.LidData!.LIERIST) {
                     return false;
                 }
                 break;
@@ -149,14 +149,14 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
             case this.configService.OCHTEND_HULPLIERIST_TYPE_ID:
             case this.configService.MIDDAG_HULPLIERIST_TYPE_ID:
             {
-                if (ui!.LidData!.LIERIST_IO == false) {
+                if (!ui!.LidData!.LIERIST_IO) {
                     return false;
                 }
                 break;
             }
             case this.configService.SLEEPVLIEGER_TYPE_ID:
             {
-                if (ui!.LidData!.SLEEPVLIEGER == false) {
+                if (!ui!.LidData!.SLEEPVLIEGER) {
                     return false;
                 }
                 break;
@@ -270,7 +270,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
         this.onWindowResize();          // bepaal wat we moeten tonen dag/week/maand
 
         const ui = this.loginService.userInfo;
-        this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isBeheerderDDWV || ui?.Userinfo?.isRooster) ? true : false;
+        this.magWijzigen = !!(ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isBeheerderDDWV || ui?.Userinfo?.isRooster);
         this.isDDWVer = this.loginService.userInfo?.Userinfo?.isDDWV ?? false;
 
         this.magExporteren = !ui?.Userinfo?.isDDWV;
@@ -295,7 +295,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
         this.tonen.toonDienst[this.configService.MIDDAG_HULPLIERIST_TYPE_ID] = this.toonDienst(this.configService.MIDDAG_HULPLIERIST_TYPE_ID);
         this.tonen.toonDienst[this.configService.SLEEPVLIEGER_TYPE_ID] = this.toonDienst(this.configService.SLEEPVLIEGER_TYPE_ID);
 
-        this.tonen.toonTotalen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isCIMT || ui?.Userinfo?.isRooster) ? true : false;
+        this.tonen.toonTotalen = !!(ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isCIMT || ui?.Userinfo?.isRooster);
 
         // de datum zoals die in de kalender gekozen is
         this.maandAbonnement = this.sharedService.kalenderMaandChange.subscribe(jaarMaand => {

@@ -75,9 +75,9 @@
                     <div class="form-check w-100">
                         <div class="d-flex justify-content-between">
                             <div>
-                                <label class="form-check-label">
+                                <span class="form-check-label">
                                     {{ node.data.text }}
-                                </label>
+                                </span>
                                 @if (node.data.value >= 0) {
                                     <div class="badge bg-secondary ms-2" [innerHTML]="node.data.value"></div>
                                 }

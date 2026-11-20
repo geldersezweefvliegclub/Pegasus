@@ -261,7 +261,7 @@ export class JournaalSchermComponent implements OnInit, OnDestroy {
         const ui = this.loginService.userInfo?.Userinfo;
         // TODO: rechtencontrole voor wijzigen van meldingen over een clubkist ontbreekt. Er was magClubkistWijzigen
         //  (isBeheerder of isCIMT), maar die werd nergens gecontroleerd. Bepalen of dit nodig is
-        this.magToevoegen = (!ui?.isDDWV) ? true : false;
+        this.magToevoegen = !ui?.isDDWV;
 
         if (this.sharedService.getSchermSize() < SchermGrootte.lg) {
             this.magVerwijderen = false;
@@ -269,9 +269,9 @@ export class JournaalSchermComponent implements OnInit, OnDestroy {
         }
         else {
 
-            this.magVerwijderen = (ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isCIMT) ? true : false;
-            this.magWijzigen = (!ui?.isDDWV) ? true : false;
-            this.magExporten = (!ui?.isDDWV) ? true : false;
+            this.magVerwijderen = !!(ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isCIMT);
+            this.magWijzigen = !ui?.isDDWV;
+            this.magExporten = !ui?.isDDWV;
         }
     }
 

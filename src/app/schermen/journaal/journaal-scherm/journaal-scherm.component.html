@@ -20,7 +20,7 @@
             </div>
         } @if (toonKlein) {
         <div id="datacard" class="data scroll-vlak">
-            @for (melding of data; track melding.ID; let i = $index) {
+            @for (melding of data; track melding.ID) {
                 <div>
                     <app-journaal-card [melding]='melding'/>
                 </div>

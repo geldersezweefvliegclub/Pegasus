@@ -115,7 +115,7 @@ export class DaginfoComponent implements OnInit, OnDestroy{
         });
 
         // abonneer op wijziging van diensten
-        this.dienstenAbonnement = this.dienstenService.dienstenChange.subscribe(diensten => {
+        this.dienstenAbonnement = this.dienstenService.dienstenChange.subscribe(() => {
             this.heeftToegangDagRapport();
         });
 

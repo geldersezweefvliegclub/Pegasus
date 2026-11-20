@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit, inject, input, viewChild } from '@angular/core';
+import { Component, Input, OnInit, inject, input, viewChild } from '@angular/core';
 import {
   HeliosLedenDatasetExtended,
   HeliosRoosterDagExtended,
@@ -39,7 +39,7 @@ import { AvatarComponent } from '../../../shared/components/avatar/avatar.compon
     styleUrls: ['./rooster-maandview.component.scss'],
     imports: [JaarTotalenComponent, UitbetalenDdwvCrewEditorComponent, NgClass, FormsModule, CdkDropList, CdkDrag, NgTemplateOutlet, IconButtonComponent, FaIconComponent, CdkDragPreview, CdkDragPlaceholder, AvatarComponent, DecimalPipe, DatePipe]
 })
-export class RoosterMaandviewComponent implements OnInit, OnDestroy {
+export class RoosterMaandviewComponent implements OnInit {
     @Input() rooster: HeliosRoosterDagExtended[];
     @Input() leden:HeliosLedenDatasetExtended[];
     @Input() volledigeLijst = true;       // geen filter en geen zoekterm op de leden, zie JaarTotalenComponent
@@ -81,16 +81,13 @@ export class RoosterMaandviewComponent implements OnInit, OnDestroy {
         this.isDDWVCrew = ui?.LidData?.DDWV_CREW ?? false;
         this.isBeheerder = ui?.LidData?.BEHEERDER ?? false;
         this.isBeheerderDDWV = ui?.LidData?.DDWV_BEHEERDER ?? false;
-        this.dragDisabled = (ui?.Userinfo?.isRooster || this.isBeheerder || this.isBeheerderDDWV) ? false : true
+        this.dragDisabled = !(ui?.Userinfo?.isRooster || this.isBeheerder || this.isBeheerderDDWV);
         this.mijnID = (this.lidData?.ID) ? this.lidData.ID.toString() : "-1";    // -1 mag nooit voorkomen, maar je weet het nooit
         this.mijnNaam = this.lidData?.NAAM as string;
 
-        this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster) ? true : false;
+        this.magWijzigen = !!(ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster);
 
 
-    }
-
-    ngOnDestroy(): void {
     }
 
     protected KolomBreedte(factor=1) {

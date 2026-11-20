@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, inject, input, output, viewChild } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, inject, input, output, viewChild } from '@angular/core';
 import { DagVanDeWeek } from '../../../utils/Utils';
 
 import {
@@ -29,7 +29,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     styleUrls: ['./rooster-weekview.component.scss'],
     imports: [UitbetalenDdwvCrewEditorComponent, IconButtonComponent, NgClass, FormsModule, NgTemplateOutlet, FaIconComponent, DienstEditorComponent, SlicePipe]
 })
-export class RoosterWeekviewComponent implements OnInit, OnChanges,OnDestroy {
+export class RoosterWeekviewComponent implements OnInit, OnChanges {
     @Input() rooster: HeliosRoosterDagExtended[];
     readonly leden = input.required<HeliosLedenDatasetExtended[]>();
     readonly datum = input.required<DateTime>();
@@ -68,9 +68,6 @@ export class RoosterWeekviewComponent implements OnInit, OnChanges,OnDestroy {
         this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster) ? true : false;
 
 
-    }
-
-    ngOnDestroy(): void {
     }
 
     ngOnChanges(changes: SimpleChanges) {

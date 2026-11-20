@@ -56,8 +56,8 @@
                         </label>
                     </div>
                 } @if (deleteMode) {
-                <app-icon-button class="toolbarBtn" tekst="Alles verwijderen" iconNaam="fas MinusCircle"
-                                 btnColor='btn' class='deleteAlles' (btnClicked)='deleteAlles()'/>
+                <app-icon-button class="toolbarBtn deleteAlles" tekst="Alles verwijderen" iconNaam="fas MinusCircle"
+                                 btnColor='btn' (btnClicked)='deleteAlles()'/>
             } @if (this.magVerwijderen && !deleteMode) {
                 <app-icon-button class="toolbarBtn" tekst="Verwijderen" iconNaam="far TrashAlt"
                                  btnColor="btn-secondary"
