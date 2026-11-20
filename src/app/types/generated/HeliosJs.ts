@@ -3394,11 +3394,6 @@ export interface components {
             EMAIL_DAGINFO: boolean;
             /** @description Opmerkingen van het lid */
             OPMERKINGEN: string | null;
-            /**
-             * Format: float
-             * @description Aantal strippen tegoed
-             */
-            TEGOED: number;
             /** @description Is het record gemarkeerd als verwijderd - wordt genegeerd via UpdateObject/SaveObject, enkel DeleteObject/RestoreObject wijzigen dit daadwerkelijk */
             VERWIJDERD: boolean;
             /**
@@ -3542,11 +3537,6 @@ export interface components {
             EMAIL_DAGINFO: boolean;
             /** @description Opmerkingen van het lid */
             OPMERKINGEN: string | null;
-            /**
-             * Format: float
-             * @description Aantal strippen tegoed
-             */
-            TEGOED: number;
             /** @description Is het record gemarkeerd als verwijderd - wordt genegeerd via UpdateObject/SaveObject, enkel DeleteObject/RestoreObject wijzigen dit daadwerkelijk */
             VERWIJDERD: boolean;
             /**
@@ -3769,12 +3759,6 @@ export interface components {
             /** @description Opmerkingen van het lid */
             OPMERKINGEN?: string | null;
             /**
-             * Format: float
-             * @description Aantal strippen tegoed
-             * @default 0
-             */
-            TEGOED?: number;
-            /**
              * @description Is het record gemarkeerd als verwijderd - wordt genegeerd via UpdateObject/SaveObject, enkel DeleteObject/RestoreObject wijzigen dit daadwerkelijk
              * @default false
              */
@@ -3984,12 +3968,6 @@ export interface components {
             EMAIL_DAGINFO?: boolean;
             /** @description Opmerkingen van het lid */
             OPMERKINGEN?: string | null;
-            /**
-             * Format: float
-             * @description Aantal strippen tegoed
-             * @default 0
-             */
-            TEGOED?: number;
             /**
              * @description Is het record gemarkeerd als verwijderd - wordt genegeerd via UpdateObject/SaveObject, enkel DeleteObject/RestoreObject wijzigen dit daadwerkelijk
              * @default false
@@ -8672,11 +8650,6 @@ export interface components {
             EMAIL_DAGINFO: boolean;
             /** @description Opmerkingen van het lid */
             OPMERKINGEN: string | null;
-            /**
-             * Format: float
-             * @description Aantal strippen tegoed
-             */
-            TEGOED: number;
             /** @description Is het record gemarkeerd als verwijderd - wordt genegeerd via UpdateObject/SaveObject, enkel DeleteObject/RestoreObject wijzigen dit daadwerkelijk */
             VERWIJDERD: boolean;
             /**
