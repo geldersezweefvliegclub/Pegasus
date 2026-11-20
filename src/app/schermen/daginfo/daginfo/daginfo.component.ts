@@ -72,6 +72,7 @@ export class DaginfoComponent implements OnInit, OnDestroy{
 
     private datumAbonnement: Subscription;         // volg de keuze van de kalender
     private dagInfoAbonnement: Subscription;
+    private dagInfoFoutAbonnement: Subscription;
     private dienstenAbonnement: Subscription;
     private roosterAbonnement: Subscription;
     private typesAbonnement: Subscription;
@@ -106,6 +107,13 @@ export class DaginfoComponent implements OnInit, OnDestroy{
             this.heeftToegangDagRapport();
         });
 
+        // ophalen van de daginfo mislukt (bv. geen rechten of server fout): fout tonen
+        this.dagInfoFoutAbonnement = this.daginfoService.dagInfoFoutChange.subscribe(fout => {
+            if (fout) {
+                this.error = fout;
+            }
+        });
+
         // abonneer op wijziging van diensten
         this.dienstenAbonnement = this.dienstenService.dienstenChange.subscribe(diensten => {
             this.heeftToegangDagRapport();
@@ -122,6 +130,7 @@ export class DaginfoComponent implements OnInit, OnDestroy{
     ngOnDestroy(): void {
         if (this.typesAbonnement)       this.typesAbonnement.unsubscribe();
         if (this.dagInfoAbonnement)     this.dagInfoAbonnement.unsubscribe();
+        if (this.dagInfoFoutAbonnement) this.dagInfoFoutAbonnement.unsubscribe();
         if (this.datumAbonnement)       this.datumAbonnement.unsubscribe();
         if (this.dienstenAbonnement)    this.dienstenAbonnement.unsubscribe();
         if (this.roosterAbonnement)     this.roosterAbonnement.unsubscribe();

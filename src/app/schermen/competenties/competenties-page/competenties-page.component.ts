@@ -1,6 +1,6 @@
 import {Component, OnDestroy, OnInit, inject, viewChild} from '@angular/core';
 import {IconDefinition} from '@fortawesome/free-regular-svg-icons';
-import {faCaretSquareDown, faCaretSquareUp, faGraduationCap, faPlusCircle} from '@fortawesome/free-solid-svg-icons';
+import {faCaretSquareDown, faCaretSquareUp, faGraduationCap, faMinusCircle, faPlusCircle, faUndo} from '@fortawesome/free-solid-svg-icons';
 import {Subscription} from 'rxjs';
 import {HeliosCompetentie, HeliosCompetentiesDataset, HeliosCompetentiesBoom} from '../../../types/Helios';
 import {SharedService} from '../../../services/shared/shared.service';
@@ -23,6 +23,8 @@ import {
 import {FaIconComponent} from '@fortawesome/angular-fontawesome';
 
 import {PegasusCardComponent} from '../../../shared/components/pegasus-card/pegasus-card.component';
+import {IconButtonComponent} from '../../../shared/components/icon-button/icon-button.component';
+import {StatusButtonComponent} from '../../../shared/components/status-button/status-button.component';
 
 export interface CompetentieTreeviewItem
 {
@@ -42,7 +44,7 @@ export interface CompetentieTreeviewItem
    host: {class: 'scherm-pagina'},
    templateUrl: './competenties-page.component.html',
    styleUrls: ['./competenties-page.component.scss'],
-   imports: [CompetentieEditorComponent, ErrorComponent, InfoComponent, PegasusCardComponent, TreeComponent, TreeNodeExpanderComponent, TreeDragDirective, TreeDropDirective, TreeNodeContent, FaIconComponent]
+   imports: [CompetentieEditorComponent, ErrorComponent, InfoComponent, PegasusCardComponent, TreeComponent, TreeNodeExpanderComponent, TreeDragDirective, TreeDropDirective, TreeNodeContent, FaIconComponent, IconButtonComponent, StatusButtonComponent]
 })
 export class CompetentiesPageComponent implements OnInit, OnDestroy
 {
@@ -53,8 +55,13 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
    protected toevoegenIcon: IconDefinition = faPlusCircle;
    protected upIcon: IconDefinition = faCaretSquareUp;
    protected downIcon: IconDefinition = faCaretSquareDown;
+   protected deleteIcon: IconDefinition = faMinusCircle;
+   protected restoreIcon: IconDefinition = faUndo;
    protected competenties: HeliosCompetentiesDataset[];
    protected boom: CompetentieTreeviewItem[] = [];
+   protected deleteMode = false;      // verwijder icoon bij elke competentie, net als op het types scherm
+   protected trashMode = false;       // archief: lijst met verwijderde competenties om te herstellen
+   protected verwijderd: HeliosCompetentiesDataset[] = [];
    protected error: ErrorMessage | undefined;
    protected info: InfoMessage | undefined;
    protected treeOptions: ITreeOptions = {
@@ -62,7 +69,7 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
       displayField: 'text',
       childrenField: 'children',
       isExpandedField: 'expanded', // slepen: alleen competenties, een leerfase ligt vast (die is een type)
-      allowDrag: (node: TreeNode) => !!node.data.competentieID,  // neerzetten: alleen binnen dezelfde leerfase
+      allowDrag: (node: TreeNode) => !this.deleteMode && !!node.data.competentieID,  // neerzetten: alleen binnen dezelfde leerfase
       allowDrop: (element: TreeNode, to: { parent: TreeNode }) => this.magNeerzetten(element, to.parent),
    };
 
@@ -85,6 +92,12 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
          if (!this.volgordeOpslaan)
          {
             this.opvragen();
+         }
+
+         // na verwijderen of herstellen ook het archief bijwerken
+         if (this.trashMode)
+         {
+            this.opvragenVerwijderd();
          }
       });
 
@@ -184,6 +197,11 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
    // een type uit de groep Opleidingsblok, die wordt in de type editor aangepast
    protected openEditor(item: CompetentieTreeviewItem)
    {
+      if (this.deleteMode)     // in verwijder mode alleen het verwijder icoon, net als op het types scherm
+      {
+         return;
+      }
+
       if (!item.competentieID)
       {
          this.info = {
@@ -266,6 +284,43 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
       return broers[broers.length - 1] === node;
    }
 
+   // verwijder mode aan / uit. Bij uit ook het archief verlaten
+   protected deleteModeJaNee()
+   {
+      this.deleteMode = !this.deleteMode;
+      if (this.trashMode)
+      {
+         this.trashModeJaNee(false);
+      }
+   }
+
+   // archief met verwijderde competenties tonen in plaats van de boom
+   protected trashModeJaNee(actief: boolean)
+   {
+      this.trashMode = actief;
+      if (actief)
+      {
+         this.opvragenVerwijderd();
+      }
+   }
+
+   // verwijder popup van de editor. Onderliggende competenties verdwijnen ook uit de boom, dat meldt de editor
+   protected verwijderen(item: CompetentieTreeviewItem)
+   {
+      if (!item.competentieID)
+      {
+         return;
+      }
+      const aantalOnderliggend = this.competenties.filter(c => c.OUDER_ID == item.competentieID).length;
+      this.editor().openVerwijderPopup(item.competentieID, aantalOnderliggend);
+   }
+
+   // herstel popup van de editor voor een competentie uit het archief
+   protected herstellen(competentie: HeliosCompetentiesDataset)
+   {
+      this.editor().openRestorePopup(competentie.ID!);
+   }
+
    // Verplaats een competentie één plek omlaag (+1) of omhoog (-1) binnen zijn blok, door de plek te wisselen met de
    // buurman. Alleen records waarvan VOLGORDE echt verandert gaan naar de server, normaal zijn dat er twee. Zitten er
    // gaten of dubbele nummers in de volgorde, dan worden die meteen rechtgezet (dan eenmalig meer records)
@@ -343,5 +398,15 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
    private broers(node: TreeNode): TreeNode[]
    {
       return node.parent?.children ?? [];
+   }
+
+   // de verwijderde competenties voor het archief ophalen, gesorteerd op leerfase en omschrijving
+   private opvragenVerwijderd(): void
+   {
+      this.competentieService.getVerwijderdeCompetenties().then((dataset) =>
+      {
+         this.verwijderd = dataset.sort((a, b) =>
+            (a.LEERFASE ?? '').localeCompare(b.LEERFASE ?? '') || (a.OMSCHRIJVING ?? '').localeCompare(b.OMSCHRIJVING ?? ''));
+      }).catch(e => this.error = e);
    }
 }

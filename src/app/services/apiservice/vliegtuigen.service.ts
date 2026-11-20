@@ -91,22 +91,30 @@ export class VliegtuigenService {
     }
 
     async getVliegtuigen(verwijderd = false, zoekString?: string, params: KeyValueArray = {}): Promise<HeliosVliegtuigenDataset[]> {
-        const getParams: KeyValueArray = params;
+        const getParams: KeyValueArray = {...params};     // kopie, de parameters van de aanroeper niet aanpassen
 
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return [];
         }
 
-        if ((this.vliegtuigenCache != undefined)  && (this.vliegtuigenCache.hash != undefined)) { // we hebben eerder de lijst opgehaald
-            getParams['HASH'] = this.vliegtuigenCache.hash
-        }
-        if (zoekString) {
-            getParams['SELECTIE'] = zoekString;
+        // Een gefilterde lijst (zoeken, archief, extra parameters) is niet de lijst van alle vliegtuigen. Die mag de
+        // gedeelde cache niet overschrijven, anders zien andere schermen (menu, keuzelijsten) na een zoekactie bv. maar
+        // één vliegtuig. Ook geen HASH meesturen: die hoort bij de volledige lijst
+        if (verwijderd || zoekString || Object.keys(params).length > 0) {
+            if (zoekString) {
+                getParams['SELECTIE'] = zoekString;
+            }
+            if (verwijderd) {
+                getParams['VERWIJDERD'] = "true";
+            }
+            const response: Response = await this.apiService.get('Vliegtuigen/GetObjects', getParams);
+            const gefilterd: HeliosVliegtuigen = await response.json();
+            return gefilterd.dataset as HeliosVliegtuigenDataset[];
         }
 
-        if (verwijderd) {
-            getParams['VERWIJDERD'] = "true";
+        if ((this.vliegtuigenCache != undefined)  && (this.vliegtuigenCache.hash != undefined)) { // we hebben eerder de lijst opgehaald
+            getParams['HASH'] = this.vliegtuigenCache.hash
         }
 
         try {

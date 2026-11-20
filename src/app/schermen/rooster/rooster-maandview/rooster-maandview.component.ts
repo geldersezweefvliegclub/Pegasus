@@ -42,6 +42,7 @@ import { AvatarComponent } from '../../../shared/components/avatar/avatar.compon
 export class RoosterMaandviewComponent implements OnInit, OnDestroy {
     @Input() rooster: HeliosRoosterDagExtended[];
     @Input() leden:HeliosLedenDatasetExtended[];
+    @Input() volledigeLijst = true;       // geen filter en geen zoekterm op de leden, zie JaarTotalenComponent
     @Input() tonen: WeergaveData;
     readonly zelfIndelen = input.required<(dienstType: number, datum: string) => boolean>();
     readonly magVerwijderen = input.required<(dienstData: HeliosDienstenDataset) => boolean>();

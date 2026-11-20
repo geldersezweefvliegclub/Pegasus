@@ -57,8 +57,10 @@
   background-color: #d5ac4a;
   border-radius: 5px;
   border: 0.5px solid #a2a4a6;
-  left: 55px;
-  top: 3px;
+  // rechtsonder op de avatar, net als het maandtotaal (linksboven) op de avatar. Op left 55px lag het over de eerste
+  // letters van de naam, die direct rechts van de avatar begint
+  left: 36px;
+  top: 34px;
 }
 
 

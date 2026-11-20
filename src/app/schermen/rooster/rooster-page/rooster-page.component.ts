@@ -68,6 +68,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
 
     protected roosterView = "maand";       // toon rooster voor maand, week of dag
     protected filteredLeden: HeliosLedenDatasetExtended[];
+    protected volledigeLedenLijst = true;     // geen filter en geen zoekterm, zie applyLedenFilter()
     protected rooster: HeliosRoosterDataset[];                // rooster voor gekozen periode (dag/week/maand)
     protected filteredRooster: HeliosRoosterDagExtended[];    // combinatie rooster & diensten, welke getoond worden
     protected datum: DateTime = DateTime.now();               // de gekozen dag
@@ -552,6 +553,7 @@ export class RoosterPageComponent implements OnInit, OnDestroy {
             }
         }
         this.filteredLeden = tmpLeden;
+        this.volledigeLedenLijst = toonAlles && !this.zoekString;
     }
 
     // Laat hele rooster zien, of alleen weekend / DDWV

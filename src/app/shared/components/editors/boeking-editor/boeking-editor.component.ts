@@ -88,11 +88,12 @@ export class BoekingEditorComponent implements OnInit, OnDestroy {
     }
 
     // als we niet aan de invoer condities voldoen, moet de invoerbutton uitgeschakeld zijn
+    // lid, vliegtuig en beide datums zijn verplicht, en de einddatum mag niet voor de begindatum liggen
     protected opslaanDisabled(): boolean {
         if (this.lidID && this.vliegtuigID && this.eersteDag && this.laatsteDag) {
             return !this.vanTotOke();
         }
-        return false;
+        return true;
     }
 
     // controle & aanmaken van de reserveringen

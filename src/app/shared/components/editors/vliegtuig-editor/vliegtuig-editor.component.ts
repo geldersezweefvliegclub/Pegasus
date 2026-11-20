@@ -11,7 +11,7 @@ import { PVB } from '../../../../types/IPegasusConfig';
 import { ErrorComponent } from '../../error/error.component';
 import { SuccessComponent } from '../../success/success.component';
 import { FormsModule } from '@angular/forms';
-import { RegistratieDirective } from './registratie.directive';
+import { RegistratieDirective, registratieGeldig } from './registratie.directive';
 import { IconButtonComponent } from '../../icon-button/icon-button.component';
 import { LoaderComponent } from '../../loader/loader.component';
 
@@ -250,7 +250,15 @@ export class VliegtuigEditorComponent  implements  OnInit, OnDestroy {
         })
     }
 
+    // ingevulde registratie met een verkeerd formaat of lengte: rood veld met uitleg
+    protected registratieOngeldig(): boolean {
+        return !!this.vliegtuig.REGISTRATIE && !registratieGeldig(this.vliegtuig.REGISTRATIE);
+    }
+
     protected opslaanDisabled() {
+        if (!registratieGeldig(this.vliegtuig.REGISTRATIE)) {
+            return true;
+        }
         if (!this.vliegtuig.CLUBKIST) {
             return !(this.vliegtuig.REGISTRATIE && this.vliegtuig.ZITPLAATSEN)
         }

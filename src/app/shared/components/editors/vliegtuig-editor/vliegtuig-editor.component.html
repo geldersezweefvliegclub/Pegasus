@@ -8,8 +8,14 @@
                 <div class="col-12 col-md-6">
                     <label for="REGISTRATIE" class="form-label">Registratie</label>
                     <input required name="registratie" type="text" class="form-control" id="REGISTRATIE"
+                           maxlength="8" [class.is-invalid]="registratieOngeldig()"
                            [disabled]="!magWijzigen"
                            [(ngModel)]="vliegtuig.REGISTRATIE" appRegistratieDirective>
+                    @if (registratieOngeldig()) {
+                        <div class="invalid-feedback registratieMelding">
+                            Formaat zoals PH-1234 of D-KABC, 4 tot 8 tekens
+                        </div>
+                    }
                 </div>
                 <div class="col-12 col-md-6">
                     <label for="CALLSIGN" class="form-label">Callsign</label>

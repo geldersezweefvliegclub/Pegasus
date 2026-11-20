@@ -31,14 +31,13 @@ import { JournaalCardComponent } from '../../../shared/components/journaal-card/
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
 import { StatusButtonComponent } from '../../../shared/components/status-button/status-button.component';
 import { ZoekbarComponent } from '../../../shared/components/zoekbar/zoekbar.component';
-import { PopupJournaalComponent } from '../../../shared/components/popup-journaal/popup-journaal.component';
 
 @Component({
     selector: 'app-meldingen-scherm',
     host: { class: 'scherm-pagina' },
     templateUrl: './journaal-scherm.component.html',
     styleUrls: ['./journaal-scherm.component.scss'],
-    imports: [ErrorComponent, SuccessComponent, PegasusCardComponent, DatatableComponent, JournaalCardComponent, IconButtonComponent, StatusButtonComponent, ZoekbarComponent, JournaalEditorComponent, JournaalFilterComponent, PopupJournaalComponent]
+    imports: [ErrorComponent, SuccessComponent, PegasusCardComponent, DatatableComponent, JournaalCardComponent, IconButtonComponent, StatusButtonComponent, ZoekbarComponent, JournaalEditorComponent, JournaalFilterComponent]
 })
 
 export class JournaalSchermComponent implements OnInit, OnDestroy {

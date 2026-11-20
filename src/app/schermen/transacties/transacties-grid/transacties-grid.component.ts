@@ -39,8 +39,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class TransactiesGridComponent implements OnInit, OnDestroy {
     // variablen in html formulier
-    protected leden: HeliosLedenDataset[] = [];
-    protected filteredLeden: HeliosLedenDataset[] = [];
+    protected leden: HeliosLedenDataset[] = [];     // alle leden voor de keuzelijst, ook zonder transacties in de getoonde periode
     protected columns: ColDef[];
     protected frameworkComponents = {
         deleteAction: DeleteActionComponent,
@@ -58,6 +57,7 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
     protected error: ErrorMessage | undefined;
     protected magToevoegen = true;
     protected magExporteren = false;
+    protected magLidSelecteren = false;     // transacties van andere leden bekijken, zelfde regel als toevoegen
     protected magVerwijderen = false;
     protected magUploaden = false;
     protected toonBladwijzer = false;
@@ -214,7 +214,6 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
             // abonneer op wijziging van leden
             this.ledenAbonnement = this.ledenService.ledenChange.subscribe(leden => {
                 this.leden = (leden) ? leden : [];
-                this.filterLeden()
             });
 
             // Roep onWindowResize aan zodra we het event ontvangen hebben
@@ -228,6 +227,7 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
         this.magToevoegen = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
         this.magVerwijderen = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
         this.magExporteren = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
+        this.magLidSelecteren = (ui?.isBeheerder || ui?.isBeheerderDDWV) ? true : false;
 
         this.kolomDefinitie()
     }
@@ -283,28 +283,11 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
             this.transacties = dataset;
             this.isLoading = false;
 
-            if (this.lidID === undefined) {
-                this.filterLeden();
-            }
-
             this.magUploaden = this.transacties.filter(t => t.BEDRAG != undefined && t.EXT_REF === null).length > 0;
         }).catch(e => {
             this.isLoading = false;
             this.error = e;
         });
-    }
-
-    // laat in de dropdown alleen de leden zien die een transactie hebben
-    private filterLeden() {
-        // TODO:  Check performance als transactie array gevuld is met veel records
-        if (this.leden && this.transacties)
-        {
-            this.filteredLeden = this.leden.filter((l: HeliosLedenDataset) =>
-            {
-                const idx = this.transacties.findIndex((t => t.LID_ID == l.ID))
-                return (idx >= 0)
-            });
-        }
     }
 
     // schakelen tussen deleteMode JA/NEE. In deleteMode kun je leden verwijderen

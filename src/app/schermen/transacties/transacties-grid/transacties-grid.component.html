@@ -34,11 +34,13 @@
                 }
             </div>
             <div class="col-3">
-                <app-lid-invoer id="LID" class="w-100"
-                                placeholder="Selecteer lid"
-                                excludeLidTypes="600,607,609,610,612,613,620,625"
-                                [leden]="filteredLeden"
-                                (LidChanged)='lidGeselecteerd($event)'/>
+                @if (magLidSelecteren) {
+                    <app-lid-invoer id="LID" class="w-100"
+                                    placeholder="Selecteer lid"
+                                    excludeLidTypes="600,607,609,610,612,613,620,625"
+                                    [leden]="leden"
+                                    (LidChanged)='lidGeselecteerd($event)'/>
+                }
             </div>
             <div class="col-1">
                 <app-icon-button class="toolbarBtn" iconNaam="fas Redo" (btnClicked)="opvragen()"

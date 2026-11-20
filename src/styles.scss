@@ -421,7 +421,9 @@ body > .popupMedium > div {
 }
 .carousel-indicators {
   left: unset;
-  margin-right: 20px !important;
+  // ruimte voor de "volgende" pijl rechtsonder (zie .carousel-control-next): die is 15% van de carousel breed
+  // (bootstrap $carousel-control-width). Met een vaste marge lagen de bolletjes over de pijl en was die niet klikbaar
+  margin-right: calc(15% + 5px) !important;
 
   [data-bs-target] {
     flex: 0 1 auto;

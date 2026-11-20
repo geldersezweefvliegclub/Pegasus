@@ -33,6 +33,7 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
     protected isSaving = false;
     protected isVerwijderMode = false;
     protected isRestoreMode = false;
+    protected aantalOnderliggend = 0;   // bij verwijderen: competenties die ook uit de boom verdwijnen
     protected success: SuccessMessage | undefined;
     protected error: ErrorMessage | undefined;
 
@@ -98,9 +99,11 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
     }
 
     // Toon popup om type te verwijderen
-    openVerwijderPopup(id: number) {
+    // aantalOnderliggend: het aantal competenties direct onder deze, die verdwijnen dan ook uit de boom
+    openVerwijderPopup(id: number, aantalOnderliggend = 0) {
         this.haalCompetentieOp(id);
         this.formTitel = 'Verwijderen';
+        this.aantalOnderliggend = aantalOnderliggend;
 
         this.isSaving = false;
         this.isVerwijderMode = true;

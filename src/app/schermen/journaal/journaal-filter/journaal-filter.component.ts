@@ -63,7 +63,9 @@ export class JournaalFilterComponent implements OnInit, OnDestroy {
         this.popup().open();
     }
 
+    // filter toepassen en de popup sluiten, het resultaat is dan direct zichtbaar
     protected filter(): void {
         this.aangepast.emit();
+        this.popup().close();
     }
 }

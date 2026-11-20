@@ -3,6 +3,13 @@
 
 <app-modal [titel]="formTitel">
     <div body>
+        @if (isVerwijderMode && aantalOnderliggend > 0) {
+            <div class="alert alert-warning onderliggendWaarschuwing" role="alert">
+                Deze competentie heeft {{ aantalOnderliggend }} onderliggende
+                {{ aantalOnderliggend === 1 ? 'competentie' : 'competenties' }}. Die verdwijnen ook uit de boom,
+                totdat deze competentie weer hersteld wordt.
+            </div>
+        }
         <fieldset [disabled]="isVerwijderMode || isRestoreMode || isLoading || isSaving">
             <div class="row">
                 <div class="col-12">

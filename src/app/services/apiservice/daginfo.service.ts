@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { APIService } from './api.service';
 import { DateTime } from 'luxon';
-import { KeyValueArray } from '../../types/Utils';
+import { ErrorMessage, KeyValueArray } from '../../types/Utils';
 import { HeliosDagInfo, HeliosDagInfoDagen, HeliosDagInfosDataset, HeliosRoosterDataset } from '../../types/Helios';
 import { BehaviorSubject } from 'rxjs';
 import { SharedService } from '../shared/shared.service';
@@ -24,9 +24,11 @@ export class DaginfoService {
     private dagenCache: HeliosDagInfoDagen = { dataset: []};         // return waarde van API call
     private datum: DateTime = DateTime.now();      // de gekozen dag
     private dagInfoStore = new BehaviorSubject(this.dagInfo);
+    private dagInfoFoutStore = new BehaviorSubject<ErrorMessage | undefined>(undefined);
 
     // afgeleid van bovenstaande variabelen, moet daarom na de declaratie ervan staan
     public readonly dagInfoChange = this.dagInfoStore.asObservable();      // nieuwe dagInfo beschikbaar
+    public readonly dagInfoFoutChange = this.dagInfoFoutStore.asObservable();  // ophalen mislukt (niet: geen daginfo voor die dag)
 
     constructor() {
 
@@ -40,7 +42,13 @@ export class DaginfoService {
             });
 
             this.getDagInfo(undefined, this.datum).then(() => {
+                this.dagInfoFoutStore.next(undefined);
                 this.dagInfoStore.next(this.dagInfo)    // afvuren event
+            }).catch((e: ErrorMessage) => {
+                // geen lege daginfo met rooster gegevens tonen alsof er niets is ingevoerd: leeg formulier en de fout
+                this.dagInfo = {DATUM: this.datum.toISODate() as string};
+                this.dagInfoFoutStore.next(e);
+                this.dagInfoStore.next(this.dagInfo);
             });
         });
     }
@@ -124,7 +132,12 @@ export class DaginfoService {
                 this.dagInfo = await response.json();
             }
             return this.dagInfo;
-        } catch (_) {
+        } catch (e) {
+            // alleen 404 betekent 'geen daginfo voor deze dag', dan een lege daginfo op basis van het rooster.
+            // Andere fouten (geen rechten, server fout, geen verbinding) niet verbergen
+            if ((e as ErrorMessage).responseCode !== 404) {
+                throw e;
+            }
             const rooster: HeliosRoosterDataset[] = await this.roosterService.getRooster(this.datum, this.datum);
             this.dagInfo = {
                 DATUM: this.datum.toISODate() as string,

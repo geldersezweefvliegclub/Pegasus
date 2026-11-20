@@ -126,6 +126,16 @@ export class CompetentieService {
         return response.json();
     }
 
+    // de verwijderde competenties, voor het archief op het competenties scherm
+    async getVerwijderdeCompetenties(): Promise<HeliosCompetentiesDataset[]> {
+        if (!this.loginService.isIngelogd()) {
+            return [];
+        }
+        const response: Response = await this.apiService.get('Competenties/GetObjects', {'VERWIJDERD': 'true'});
+        const result: HeliosCompetenties = await response.json();
+        return result.dataset ?? [];
+    }
+
     async addCompetentie(competentie: HeliosCompetentie) {
         const response: Response = await this.apiService.post('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie)));
         const result = await response.json();
