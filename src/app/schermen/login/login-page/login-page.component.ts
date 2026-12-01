@@ -1,11 +1,11 @@
-import { Component, OnInit, inject, viewChild } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { LoginService } from '../../../services/apiservice/login.service';
 import { ErrorMessage } from '../../../types/Utils';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
-import { CodeInputComponent, CodeInputModule } from 'angular-code-input';
+import { faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { StorageService } from '../../../services/storage/storage.service';
 import { PegasusConfigService } from '../../../services/shared/pegasus-config.service';
 import { ErrorComponent } from '../../../shared/components/error/error.component';
@@ -18,7 +18,7 @@ import { LoaderComponent } from '../../../shared/components/loader/loader.compon
     selector: 'app-login-page',
     templateUrl: './login-page.component.html',
     styleUrls: ['./login-page.component.scss'],
-    imports: [ErrorComponent, FormsModule, FaIconComponent, CodeInputModule, LoaderComponent]
+    imports: [ErrorComponent, FormsModule, FaIconComponent, LoaderComponent]
 })
 
 export class LoginPageComponent implements OnInit {
@@ -29,19 +29,20 @@ export class LoginPageComponent implements OnInit {
     protected gebruikersnaam = '';
     protected wachtwoord = '';
     protected wachtwoordVerborgen = true;
-    protected showSecret = false;
     protected isLoading = false;
     protected error: ErrorMessage;
     protected toonFoto = '';
+    protected readonly googleIcon = faGoogle;
+    protected googleBeschikbaar = false;   // server biedt inloggen met Google aan (clubleden)
+    protected toonLokaal = true;           // formulier voor lokaal inloggen (DDWV / systeem accounts) zichtbaar
 
     // private variable voor ts script
     private readonly loginService = inject(LoginService);
     private readonly configService = inject(PegasusConfigService);
     private readonly storageService = inject(StorageService);
     private readonly router = inject(Router);
-    private readonly codeInput = viewChild.required(CodeInputComponent);
+    private readonly route = inject(ActivatedRoute);
 
-    private secret = '';
     private fotoAlbum = [
         "/assets/img/15143.jpg",
         "/assets/img/17424.jpg",
@@ -72,6 +73,30 @@ export class LoginPageComponent implements OnInit {
 
         this.privacyOk = this.storageService.ophalen("privacyOk") == "true";
         this.privacyUrl = this.configService.privacyURL();
+
+        // foutmelding van een mislukte Google login (api of /login/callback)
+        const fout = this.route.snapshot.queryParamMap.get('fout');
+        if (fout) {
+            this.error = {beschrijving: fout};
+        }
+
+        // Na uitloggen (of de eerste keer) kiest de gebruiker hoe hij inlogt: Google of lokaal.
+        // We sturen nooit automatisch door naar Google.
+        this.loginService.methoden().then(m => {
+            this.googleBeschikbaar = m.Google;
+            this.toonLokaal = !m.Google;
+        });
+    }
+
+    // Clubleden loggen in met hun Google account van de club
+    protected loginGoogle(): void {
+        this.isLoading = true;
+        this.storageService.opslaan("privacyOk", "true", 60 * 24 * 90);     // 90 dagen
+        this.loginService.loginGoogle();
+    }
+
+    protected wisselLokaal(): void {
+        this.toonLokaal = !this.toonLokaal;
     }
 
     // geef de url terug van een willekeurige foto
@@ -80,15 +105,10 @@ export class LoginPageComponent implements OnInit {
         return this.fotoAlbum[index];
     }
 
-    // De Google authenticator is aangepast. Variable opslaan in this.secret
-    protected onSecurityCodeChanged(code: string) {
-        this.secret = code;
-    }
-
     // Nu gaan we inloggen
     protected login(): void {
         this.isLoading = true;
-        this.loginService.login(this.gebruikersnaam, this.wachtwoord, this.secret).then(() => {
+        this.loginService.login(this.gebruikersnaam, this.wachtwoord).then(() => {
             this.isLoading = false;
             this.storageService.opslaan("privacyOk", "true", 60 * 24 * 90);     // 90 dagen
 
@@ -97,12 +117,11 @@ export class LoginPageComponent implements OnInit {
         }).catch(e => {
             this.isLoading = false;
 
-            if (e.responseCode == 406) {
-                this.showSecret = true;
-
-                // kleine timeout om component eerst zichtbaar te maken
-                setTimeout(() => this.codeInput().focusOnField(0), 250)
-
+            if (e.responseCode == 403 && this.googleBeschikbaar) {
+                // clublid probeert lokaal in te loggen, die moet Google gebruiken
+                this.error = e;
+                this.toonLokaal = false;
+                this.wachtwoord = '';
             } else {
                 this.error = e;
             }
@@ -116,19 +135,6 @@ export class LoginPageComponent implements OnInit {
 
     protected showLostPassword(): boolean {
         return this.gebruikersnaam.length > 2;
-    }
-
-    // Als je geen Google authenticator hebt, kan de code per SMS verstuurd worden door het backend
-    protected sendSMS(): void {
-        this.isLoading = true;
-        this.loginService.sendSMS(this.gebruikersnaam, this.wachtwoord).then(() => {
-            this.isLoading = false;
-            this.secret = '';
-            alert("U ontvangt spoedig een SMS met de inlogcode.");
-        }).catch(e => {
-            this.error = e;
-            this.isLoading = false;
-        })
     }
 
     // stuur een email met nieuw wachtwoord

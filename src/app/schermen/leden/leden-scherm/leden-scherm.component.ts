@@ -130,7 +130,6 @@ export class LedenSchermComponent implements OnInit, OnDestroy {
         {field: 'SLEEPVLIEGER', headerName: 'Sleepvlieger', sortable: true, hide: true, cellRenderer: 'checkboxRender'},
         {field: 'STARTTOREN', headerName: 'Starttoren', sortable: true, hide: true, cellRenderer: 'checkboxRender'},
         {field: 'ROOSTER', headerName: 'Rooster', sortable: true, hide: true, cellRenderer: 'checkboxRender'},
-        {field: 'AUTH', headerName: '2 Factor', sortable: true, hide: true, cellRenderer: 'checkboxRender'},
 
         {field: 'BEHEERDER', headerName: 'Beheerder', sortable: true, hide: true, cellRenderer: 'checkboxRender'},
         {field: 'SLEUTEL1', headerName: 'Sleutel GeZC', sortable: true, hide: true },

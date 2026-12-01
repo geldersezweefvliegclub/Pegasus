@@ -5,7 +5,6 @@ import { HeliosUserinfo } from '../../types/Helios';
 import { StorageService } from '../storage/storage.service';
 import { SharedService } from '../shared/shared.service';
 import { BehaviorSubject } from 'rxjs';
-import { KeyValueArray } from '../../types/Utils';
 
 interface BearerToken {
     TOKEN: string;
@@ -17,6 +16,11 @@ interface HeliosJsLoginResponse {
 }
 
 type LoginResponse = BearerToken | HeliosJsLoginResponse;
+
+export interface LoginMethoden {
+    Google: boolean;    // clubleden loggen in met Google
+    Lokaal: boolean;    // DDWV en systeem accounts loggen in met inlognaam en wachtwoord
+}
 
 @Injectable({
     providedIn: 'root'
@@ -61,18 +65,13 @@ export class LoginService  {
         return false;
     }
 
-    async login(gebruikersnaam: string, wachtwoord: string, token?: string): Promise<number | undefined> {
+    async login(gebruikersnaam: string, wachtwoord: string): Promise<number | undefined> {
         const headers = new Headers(
         {
             'Authorization': 'Basic ' + btoa(`${gebruikersnaam}:${wachtwoord}`)
         });
 
-        let params: KeyValueArray = {};
-        if ((token) && (token !== "")) {
-            params = {'token': token as string}
-        }
-
-        const response: Response = await this.apiService.get('Login/Login', params, headers);
+        const response: Response = await this.apiService.get('Login/Login', undefined, headers);
 
         if (response.ok) {
             const login: LoginResponse = await response.json();
@@ -98,23 +97,51 @@ export class LoginService  {
         return login.TOKEN;
     }
 
-    // Haal nieuw token op zodat de sessie alive blijft
+    // Haal nieuw token op zodat de sessie alive blijft, met de Refresh cookie (Helios.js Login/refresh)
     async relogin(): Promise<boolean> {
-        try {
-            const response: Response = await this.apiService.get('Login/Relogin');
-            if (response.ok) {
-                const login: LoginResponse = await response.json();
-                const bearerToken = this.getAccessToken(login);
+        if (await this.apiService.vernieuwToken()) {
+            return true;
+        }
+        this.apiService.clearBearerToken();
+        return false;
+    }
 
-                this.storageService.opslaan("bearer", bearerToken);
-                this.apiService.setBearerToken(bearerToken);
+    // Welke manieren van inloggen biedt de server aan. Oudere backends kennen dit endpoint niet: alleen lokaal.
+    async methoden(): Promise<LoginMethoden> {
+        try {
+            const response = await fetch(this.apiService.urlVoor('Login/Methoden'), {credentials: 'include'});
+            if (response.ok) {
+                return await response.json();
             }
         }
-        catch (_) {
-            this.apiService.setBearerToken();
+        catch (_) { /* server niet bereikbaar */ }
+        return {Google: false, Lokaal: true};
+    }
+
+    // Inloggen met Google: de browser gaat naar Google en komt via de api terug op /login/callback
+    loginGoogle(): void {
+        window.location.assign(this.apiService.urlVoor('Login/Google'));
+    }
+
+    // Herstel de sessie met de Refresh cookie, bijv. bij het opstarten van de app of na inloggen met Google
+    async herstelSessie(): Promise<boolean> {
+        if (!(await this.apiService.vernieuwToken())) {
             return false;
         }
-        return true;
+        try {
+            await this.getUserInfo();
+        }
+        catch (_) {
+            return false;
+        }
+        return !!this.userInfo;
+    }
+
+    // Bij het opstarten: nog geen sessie in deze tab, probeer dan de onthouden sessie (Refresh cookie)
+    async herstelSessieBijStart(): Promise<void> {
+        if (!this.isIngelogd()) {
+            await this.herstelSessie();
+        }
     }
 
     // Verstuur een mail met het nieuwe wachtwoord
@@ -132,14 +159,6 @@ export class LoginService  {
         setTimeout(() => this.inloggenSucces.emit(), 100);
     }
 
-    async sendSMS(gebruikersnaam: string, wachtwoord: string): Promise<void> {
-        const headers = new Headers();
-        const base64encoded = btoa(`${gebruikersnaam}:${wachtwoord}`);
-        headers.append('Authorization', `Basic ${base64encoded}`);
-
-        await this.apiService.get('Login/SendSMS', undefined, headers);
-    }
-
     private async getUserInfo(): Promise<void> {
         const urlParams = "";
 
@@ -150,9 +169,12 @@ export class LoginService  {
         }
     }
 
-    uitloggen(): void {
+    // Uitloggen: ook op de server, anders logt de Refresh cookie ons bij de volgende start weer in.
+    // Daarna kiest de gebruiker op de login pagina opnieuw hoe hij inlogt (Google of lokaal).
+    async uitloggen(): Promise<void> {
         this.userInfo = null;
         this.storageService.verwijder("userInfo", "session");
         this.storageService.verwijder("bearer", "session");
+        await this.apiService.uitloggen();
     }
 }

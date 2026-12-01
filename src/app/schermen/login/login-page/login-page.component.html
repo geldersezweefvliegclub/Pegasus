@@ -6,6 +6,36 @@
         <div class="col-12 col-sm-8  col-md-3  card loginWindow">
             <div class="card-body">
                 <h1 class="card-title">Inloggen</h1>
+
+                @if (googleBeschikbaar) {
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-primary" type="button" (click)="loginGoogle()"
+                                [disabled]="isLoading || (!privacyOk && privacyUrl)">
+                            <fa-icon [icon]="googleIcon" class="me-2"/>Inloggen met Google
+                        </button>
+                        <small class="text-muted mt-1">Voor clubleden (lid, student, jeugdlid, erelid)</small>
+                    </div>
+                    <div class="d-grid mb-2">
+                        <button class="btn btn-link btn-sm" type="button" (click)="wisselLokaal()">
+                            {{ toonLokaal ? 'Verberg lokaal account' : 'Lokaal account (DDWV / systeem)' }}
+                        </button>
+                    </div>
+                }
+
+                @if (googleBeschikbaar && !toonLokaal && privacyUrl) {
+                    <div class="row">
+                        <div class="col">
+                            <input class="form-check-inline" type="checkbox" id="PRIVACY_GOOGLE"
+                                   name="PRIVACY_GOOGLE"
+                                   [(ngModel)]="privacyOk">
+                            <label class="form-check-label" for="PRIVACY_GOOGLE">
+                                Ik accepteer het <a href="{{privacyUrl}}" target="_blank">privacy</a> statement
+                            </label>
+                        </div>
+                    </div>
+                }
+
+                @if (toonLokaal) {
                 <form #form="ngForm" (ngSubmit)="login()">
                     <div class="row">
                         <div class="col">
@@ -37,15 +67,7 @@
                             </div>
                         </div>
                     </div>
-
-                    @if (showSecret) {
-                        <div class="row">
-                            <div class="col">
-                                <label for="cinput" class="form-label">Code</label>
-                                <code-input id='cinput' [codeLength]='6' (codeChanged)='onSecurityCodeChanged($event)'/>
-                            </div>
-                        </div>
-                    } @if (privacyUrl) {
+                    @if (privacyUrl) {
                     <div class="row">
                         <div class="col">
                             <input class="form-check-inline" type="checkbox" id="CLUBBLAD_POST"
@@ -59,20 +81,11 @@
                 }
                     <div class="row mt-4">
                         <div class="col d-flex"
-                             [class]="{'justify-content-end': !showSecret && !showLostPassword(), 'justify-content-between': showSecret || showLostPassword() }">
+                             [class]="{'justify-content-end': !showLostPassword(), 'justify-content-between': showLostPassword() }">
                             @if (showLostPassword()) {
                                 <a class="lostPassword" (click)="recoverEmail()">Wachtwoord
                                     vergeten</a>
-                            } @if (showSecret && !isLoading) {
-                            <button class="btn btn-secondary mr-2" type="button" (click)="sendSMS()"
-                                    [disabled]="form.invalid">
-                                @if (!isLoading) {
-                                    <span>SMS</span>
-                                } @if (isLoading) {
-                                <span><app-loader/></span>
                             }
-                            </button>
-                        }
                             <button class="btn btn-primary" type="submit"
                                     [disabled]="form.invalid || (!privacyOk && privacyUrl)">
                                 @if (!isLoading) {
@@ -84,6 +97,7 @@
                         </div>
                     </div>
                 </form>
+                }
             </div>
         </div>
     </div>

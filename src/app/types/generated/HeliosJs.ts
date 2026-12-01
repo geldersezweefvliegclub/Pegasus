@@ -842,6 +842,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/Login/Methoden": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LoginController_methoden"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/Login/Google": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["LoginController_google"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/Login/refresh": {
         parameters: {
             query?: never;
@@ -852,6 +884,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["LoginController_refreshToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/Login/Logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["LoginController_logout"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3368,10 +3416,6 @@ export interface components {
             INLOGNAAM: string | null;
             /** @description Het wachtwoord */
             WACHTWOORD: string | null;
-            /** @description Secret key voor twee traps authenticatie */
-            SECRET: string | null;
-            /** @description Is twee traps authenticatie ingeschakeld */
-            AUTH: boolean;
             /** @description URL naar de avatar van het lid */
             AVATAR: string | null;
             /** @description Lid mag niet meer starten, maar is nog wel lid */
@@ -3511,10 +3555,6 @@ export interface components {
             INLOGNAAM: string | null;
             /** @description Het wachtwoord */
             WACHTWOORD: string | null;
-            /** @description Secret key voor twee traps authenticatie */
-            SECRET: string | null;
-            /** @description Is twee traps authenticatie ingeschakeld */
-            AUTH: boolean;
             /** @description URL naar de avatar van het lid */
             AVATAR: string | null;
             /** @description Lid mag niet meer starten, maar is nog wel lid */
@@ -3717,13 +3757,6 @@ export interface components {
             INLOGNAAM?: string | null;
             /** @description Het wachtwoord */
             WACHTWOORD?: string | null;
-            /** @description Secret key voor twee traps authenticatie */
-            SECRET?: string | null;
-            /**
-             * @description Is twee traps authenticatie ingeschakeld
-             * @default false
-             */
-            AUTH?: boolean;
             /** @description URL naar de avatar van het lid */
             AVATAR?: string | null;
             /**
@@ -3927,13 +3960,6 @@ export interface components {
             INLOGNAAM?: string | null;
             /** @description Het wachtwoord */
             WACHTWOORD?: string | null;
-            /** @description Secret key voor twee traps authenticatie */
-            SECRET?: string | null;
-            /**
-             * @description Is twee traps authenticatie ingeschakeld
-             * @default false
-             */
-            AUTH?: boolean;
             /** @description URL naar de avatar van het lid */
             AVATAR?: string | null;
             /**
@@ -4155,7 +4181,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-11-01T20:10:32.976Z
+             * @default 2026-11-30T06:38:24.374Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4211,7 +4237,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-11-01T20:10:32.977Z
+             * @default 2026-11-30T06:38:24.376Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4601,6 +4627,12 @@ export interface components {
             Inlognaam: string;
             /** @description Het wachtwoord voor deze gebruiker */
             Wachtwoord: string;
+        };
+        LoginMethoden: {
+            /** @description Inloggen met Google (clubleden) is ingeschakeld */
+            Google: boolean;
+            /** @description Lokaal inloggen met inlognaam en wachtwoord (DDWV, systeem accounts) */
+            Lokaal: boolean;
         };
         UserInfoRollen: {
             isBeheerderDDWV: boolean;
@@ -6779,7 +6811,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-11-01T20:10:33.061Z
+             * @default 2026-11-30T06:38:24.742Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6825,7 +6857,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-11-01T20:10:33.061Z
+             * @default 2026-11-30T06:38:24.744Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7107,7 +7139,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-11-01T20:10:33.067Z
+             * @default 2026-11-30T06:38:24.771Z
              */
             DATUM?: string;
             /**
@@ -7170,7 +7202,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-11-01T20:10:33.068Z
+             * @default 2026-11-30T06:38:24.773Z
              */
             DATUM?: string;
             /**
@@ -8209,7 +8241,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-11-01T20:10:33.088Z
+             * @default 2026-11-30T06:38:24.846Z
              */
             DATUM?: string;
             /**
@@ -8291,7 +8323,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-11-01T20:10:33.088Z
+             * @default 2026-11-30T06:38:24.849Z
              */
             DATUM?: string;
             /**
@@ -8618,10 +8650,6 @@ export interface components {
             INLOGNAAM: string | null;
             /** @description Het wachtwoord */
             WACHTWOORD: string | null;
-            /** @description Secret key voor twee traps authenticatie */
-            SECRET: string | null;
-            /** @description Is twee traps authenticatie ingeschakeld */
-            AUTH: boolean;
             /** @description URL naar de avatar van het lid */
             AVATAR: string | null;
             /** @description Lid mag niet meer starten, maar is nog wel lid */
@@ -8788,7 +8816,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-11-01T20:10:33.099Z
+             * @default 2026-11-30T06:38:24.879Z
              */
             INGEVOERD?: string | null;
             /**
@@ -8829,7 +8857,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-11-01T20:10:33.099Z
+             * @default 2026-11-30T06:38:24.880Z
              */
             INGEVOERD?: string | null;
             /**
@@ -11942,13 +11970,13 @@ export interface operations {
                 EIND_DATUM?: string;
                 /** @description Lid dat behoort bij audit record */
                 LID_ID?: number;
-                /** @description Zoek in de velden NAAM, TABEL, ACTIE, VOOR, DATA, RESULTAAT */
+                /** @description Zoek in de velden NAAM, TABEL_NAAM, ACTIE, VOOR, DATA, RESULTAAT */
                 SELECTIE?: string;
                 /** @description Eerste ID van de op te halen records */
                 BEGIN_ID?: number;
                 /** @description Laatste ID van de op te halen records */
                 EIND_ID?: number;
-                /** @description Zoek in de audit record van deze tabel */
+                /** @description Alleen audit records van deze tabel (TABEL_NAAM, bv. JournaalService) */
                 TABEL?: string;
             };
             header?: never;
@@ -12038,6 +12066,42 @@ export interface operations {
             };
         };
     };
+    LoginController_methoden: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LoginMethoden"];
+                };
+            };
+        };
+    };
+    LoginController_google: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     LoginController_refreshToken: {
         parameters: {
             query?: never;
@@ -12047,7 +12111,24 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            201: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    LoginController_logout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -19433,7 +19514,11 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Data bestaat al. */
+            /**
+             * @description Er staat al een reservering open (een lid mag één open reservering hebben), of de kist is al gereserveerd.
+             *
+             *     Data bestaat al.
+             */
             409: {
                 headers: {
                     [name: string]: unknown;
@@ -19492,7 +19577,11 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description Data bestaat al. */
+            /**
+             * @description Er staat al een reservering open (een lid mag één open reservering hebben), of de kist is al gereserveerd.
+             *
+             *     Data bestaat al.
+             */
             409: {
                 headers: {
                     [name: string]: unknown;

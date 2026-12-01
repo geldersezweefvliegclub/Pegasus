@@ -314,16 +314,6 @@ export class LidEditorComponent implements OnInit, OnDestroy {
         });
     }
 
-    // Voor sommige gebruikers is 2 factor authenticatie verplicht
-    protected isgoogleAuthNodig(): boolean {
-        if (this.lid.BEHEERDER || this.lid.DDWV_BEHEERDER || this.lid.INSTRUCTEUR || this.lid.CIMT ||
-            this.lid.DDWV_CREW || this.lid.ROOSTER || this.lid.STARTTOREN || this.lid.RAPPORTEUR) {
-            this.lid.AUTH = true;
-            return true;
-        }
-        return false;
-    }
-
     // Logica om te bepalen of je veld wel/niet mag invullen
     protected isDisabled(veld: string) {
         const ui = this.loginService.userInfo?.Userinfo;
@@ -337,9 +327,6 @@ export class LidEditorComponent implements OnInit, OnDestroy {
                 if (ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isRooster || this.ikBenHetZelf())
                     return false;
                 break;
-            }
-            case 'googleAuth': {
-                return this.isgoogleAuthNodig();
             }
             case 'gebruiker':
             case 'lidnummer':
@@ -473,18 +460,6 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             return "disableVeld";
         }
         return '';
-    }
-
-    // Toon de QR code voor Google Authenticator
-    protected toonSecret() {
-        if (this.isRestoreMode() || this.isVerwijderMode()) {
-            return false;
-        }
-
-        if (this.lid.AUTH == false) {
-            return false;
-        }
-        return this.lid.SECRET?.startsWith("http");     // heeft url als secret gevuld is
     }
 
     // Check of medical ingevoerd is, of misschien wel verlopen is.

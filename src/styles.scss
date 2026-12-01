@@ -83,11 +83,6 @@ footer {
   background-color: #d5ac4a !important;
 }
 
-// formaat van google authenticator code bij login scherm
-#cinput :nth-child(3) {
-  padding-right: 1.3em;
-}
-
 // rode rand om input velden wanneer starts ongeldig is
 input.ng-dirty.ng-invalid {
   border: 1px solid red;

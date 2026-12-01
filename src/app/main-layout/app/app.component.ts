@@ -58,7 +58,7 @@ export class AppComponent implements OnDestroy{
         router.events.subscribe((val) => {
             // alleen bij NavigationEnd, bij een afgebroken navigatie (ingelogdGuard) is router.url nog de vorige url
             if (val instanceof NavigationEnd) {
-                if (router.url != "/login") {
+                if (!router.url.startsWith("/login")) {      // ook niet /login/callback of /login?fout=...
                     this.storageService.opslaan("url", router.url, 5)
                 }
                 this.navigeerNaarLogin();
@@ -131,7 +131,7 @@ export class AppComponent implements OnDestroy{
     private navigeerNaarLogin() {
         this.isIngelogd = this.loginService.isIngelogd();
 
-        if (!this.isIngelogd) {
+        if (!this.isIngelogd && !this.router.url.startsWith("/login")) {
             this.heeftStartVerbod = false;
             this.router.navigate(['login']).then();
         }

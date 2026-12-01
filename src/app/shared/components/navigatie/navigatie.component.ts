@@ -283,10 +283,9 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         return this.beheerRoutes.filter(route => route.excluded === false);
     }
 
-    // het is voorbij en we gaan terug naar de login pagina
+    // het is voorbij en we gaan terug naar de login pagina, daar kiest de gebruiker opnieuw Google of lokaal
     protected Uitloggen(): void {
-        this.loginService.uitloggen();
-        this.router.navigate(['/login']);
+        this.loginService.uitloggen().finally(() => this.router.navigate(['/login']));
     }
 
     protected toonLogo() {

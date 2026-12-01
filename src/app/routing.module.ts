@@ -48,6 +48,14 @@ export const routes: CustomRoute[] = [
         text: 'Login'
     },
     {
+        // hier komt de browser terug na inloggen met Google, zonder guard: we zijn nog niet ingelogd
+        path: 'login/callback',
+        loadComponent: () => import('./schermen/login/login-callback/login-callback.component').then(m => m.LoginCallbackComponent),
+        excluded: true,
+        icon: faKey,
+        text: 'Login'
+    },
+    {
         path: 'hoofdscherm',
         loadComponent: () => import('./schermen/hoofmenu/hoofdscherm/hoofdscherm.component').then(m => m.HoofdschermComponent),
         canActivate: [ingelogdGuard, rolGuard('hoofdscherm')],

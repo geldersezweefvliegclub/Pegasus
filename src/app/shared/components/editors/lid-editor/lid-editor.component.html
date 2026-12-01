@@ -11,10 +11,6 @@
         <li>Een minimale lengte van 4 karakters</li>
     </ul>
 </ng-template>
-<ng-template #googleAuthPopover>
-    Schakel Google / SMS twee-staps verificatie in/uit.<br>
-    Twee-staps verificatie biedt extra beveiliging bij het inloggen.
-</ng-template>
 
 @if (this.lid) {
     <form>
@@ -175,21 +171,7 @@
                                                            [(ngModel)]="lid.PRIVACY">
                                                     <label for="privacy" class="form-check-label">Privacy</label>
                                                 </div>
-                                            } @if (isMobiel) {
-                                            <div>
-                                                <input class="form-check-inline" type="checkbox" id="googleAuth"
-                                                       name="googleAuth"
-                                                       [disabled]="isDisabled('googleAuth')"
-                                                       [(ngModel)]="lid.AUTH">
-                                                <label class="form-check-label" for="googleAuth"
-                                                       [ngClass]="disabledClass('googleAuth')">
-                                                    Twee-staps verificatie
-                                                    <fa-icon class="text-info ms-2 clickable" [icon]="infoIcon"
-                                                             [ngbPopover]="googleAuthPopover"
-                                                             placement='right'/>
-                                                </label>
-                                            </div>
-                                        }
+                                            }
                                         </div>
                                         @if (isVisible('email_daginfo')) {
                                             <div class="col-12">
@@ -224,19 +206,6 @@
                                                    id="privacy1"
                                                    [(ngModel)]="lid.PRIVACY">
                                             <label for="privacy" class="form-check-label">Privacy</label>
-                                        </div>
-                                        <div class="col-12">
-                                            <input class="form-check-inline" type="checkbox" id="googleAuth1"
-                                                   name="googleAuth"
-                                                   [disabled]="isDisabled('googleAuth')"
-                                                   [(ngModel)]="lid.AUTH">
-                                            <label class="form-check-label" for="googleAuth"
-                                                   [ngClass]="disabledClass('googleAuth')">
-                                                Twee-staps verificatie
-                                                <fa-icon class="text-info ms-2 clickable" [icon]="infoIcon"
-                                                         [ngbPopover]="googleAuthPopover"
-                                                         placement='right'/>
-                                            </label>
                                         </div>
                                     </div>
                                 }
@@ -392,7 +361,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="CIMT" name="CIMT"
                                        [disabled]="isDisabled('CIMT')"
-                                       [(ngModel)]="lid.CIMT" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.CIMT">
                                 <label class="form-check-label" for="CIMT" [ngClass]="disabledClass('CIMT')">
                                     CIMT
                                 </label>
@@ -400,7 +369,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="INSTRUCTEUR" name="isInstructeur"
                                        [disabled]="isDisabled('INSTRUCTEUR')"
-                                       [(ngModel)]="lid.INSTRUCTEUR" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.INSTRUCTEUR">
                                 <label class="form-check-label" for="INSTRUCTEUR"
                                        [ngClass]="disabledClass('INSTRUCTEUR')">
                                     Instructeur
@@ -409,7 +378,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="RAPPORTEUR" name="RAPPORTEUR"
                                        [disabled]="isDisabled('RAPPORTEUR')"
-                                       [(ngModel)]="lid.RAPPORTEUR" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.RAPPORTEUR">
                                 <label class="form-check-label" for="RAPPORTEUR"
                                        [ngClass]="disabledClass('RAPPORTEUR')">
                                     Rapporteur
@@ -420,7 +389,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="DDWV_CREW" name="DDWV_CREW"
                                        [disabled]="isDisabled('DDWV_CREW')"
-                                       [(ngModel)]="lid.DDWV_CREW" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.DDWV_CREW">
                                 <label class="form-check-label" for="DDWV_CREW" [ngClass]="disabledClass('DDWV_CREW')">
                                     DDWV-Crew
                                 </label>
@@ -429,7 +398,7 @@
                                 <input class="form-check-inline" type="checkbox" id="DDWV_BEHEERDER"
                                        name="DDWV_BEHEERDER"
                                        [disabled]="isDisabled('DDWV_BEHEERDER')"
-                                       [(ngModel)]="lid.DDWV_BEHEERDER" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.DDWV_BEHEERDER">
                                 <label class="form-check-label" for="DDWV_BEHEERDER"
                                        [ngClass]="disabledClass('DDWV_BEHEERDER')">
                                     DDWV Beheerder
@@ -440,7 +409,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="ROOSTER" name="ROOSTER"
                                        [disabled]="isDisabled('ROOSTER')"
-                                       [(ngModel)]="lid.ROOSTER" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.ROOSTER">
                                 <label class="form-check-label" for="ROOSTER" [ngClass]="disabledClass('ROOSTER')">
                                     Rooster
                                 </label>
@@ -448,7 +417,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="BEHEERDER" name="BEHEERDER"
                                        [disabled]="isDisabled('BEHEERDER')"
-                                       [(ngModel)]="lid.BEHEERDER" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.BEHEERDER">
                                 <label class="form-check-label" for="BEHEERDER" [ngClass]="disabledClass('BEHEERDER')">
                                     Beheerder
                                 </label>
@@ -456,7 +425,7 @@
                             <div class="text-nowrap">
                                 <input class="form-check-inline" type="checkbox" id="STARTTOREN" name="STARTTOREN"
                                        [disabled]="isDisabled('STARTTOREN')"
-                                       [(ngModel)]="lid.STARTTOREN" (ngModelChange)="isgoogleAuthNodig()">
+                                       [(ngModel)]="lid.STARTTOREN">
                                 <label class="form-check-label" for="STARTTOREN"
                                        [ngClass]="disabledClass('STARTTOREN')">
                                     Starttoren
@@ -545,24 +514,7 @@
                         </div>
                     </div>
                     <hr>
-                    @if (toonSecret()) {
-                        <div class="row mt-3">
-                            <div class="d-flex align-items-center">
-                                <img class="QRcode me-2" alt="QR code" [src]="lid.SECRET">
-                                <div class="d-flex flex-column GAuthText">
-                                                                                                                  <span>
-                                                                                                                    Scan deze QRcode met de Google Authenticator app. De app levert dan de code voor de twee-staps authenticatie bij het inloggen.
-                                                                                                                  </span>
-                                    <span>
-                                                                                                                    Dit is sneller en goedkoper dan het versturen van een SMS.
-                                                                                                                  </span>
-                                    <span>
-                                                                                                                    Uw penningmeester
-                                                                                                                  </span>
-                                </div>
-                            </div>
-                        </div>
-                    } @if (isVisible('OPMERKINGEN')) {
+                    @if (isVisible('OPMERKINGEN')) {
                     <div class="row mt-3">
                         <div class="col-12">
                             <label class="form-label" for="opmerkingen"

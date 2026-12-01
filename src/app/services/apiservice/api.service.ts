@@ -26,6 +26,8 @@ export class APIService {
         this.setBearerToken(this.storageService.ophalen<string>("bearer", "session"))
     }
 
+    private vernieuwen: Promise<boolean> | null = null;     // lopende Login/refresh, gedeeld door gelijktijdige aanroepen
+
     // opslaan van de token die we met inloggen hebben verkregen
     setBearerToken(token?: string | null) {
         if (!token) {
@@ -35,21 +37,83 @@ export class APIService {
         this.BearerToken = token;
     }
 
+    // na uitloggen geen token meer meesturen
+    clearBearerToken() {
+        this.BearerToken = null;
+    }
+
+    // volledige url van een endpoint, bijv. om de browser naar Login/Google te sturen
+    urlVoor(endpoint: string): string {
+        return `${this.URL}${endpoint}`;
+    }
+
+    // Haal een nieuw access token op met de httpOnly Refresh cookie (Helios.js). Zo blijft de gebruiker ingelogd,
+    // ook na het herstarten van de app. Gelijktijdige aanroepen delen één request.
+    vernieuwToken(): Promise<boolean> {
+        if (!this.vernieuwen) {
+            this.vernieuwen = this.doeVernieuwToken().finally(() => this.vernieuwen = null);
+        }
+        return this.vernieuwen;
+    }
+
+    private async doeVernieuwToken(): Promise<boolean> {
+        try {
+            const response = await fetch(`${this.URL}Login/refresh`, {method: 'POST', credentials: 'include'});
+            if (!response.ok) {
+                return false;
+            }
+            const login: {Authentication?: {AccessToken: string}} = await response.json();
+            const token = login.Authentication?.AccessToken;
+            if (!token) {
+                return false;
+            }
+            this.BearerToken = token;
+            this.storageService.opslaan("bearer", token, null, "session");
+            return true;
+        }
+        catch (_) {
+            return false;
+        }
+    }
+
+    // Uitloggen op de server: verwijdert het refresh token en de cookie. Fouten negeren, lokaal loggen we toch uit.
+    async uitloggen(): Promise<void> {
+        try {
+            await fetch(`${this.URL}Login/Logout`, {method: 'POST', credentials: 'include'});
+        }
+        catch (_) { /* server niet bereikbaar */ }
+        this.clearBearerToken();
+    }
+
+    // Verstuur het request. Is het access token verlopen (401), dan eenmalig vernieuwen en opnieuw proberen.
+    // Alleen als we zelf het bearer token hebben meegestuurd, niet bij Basic auth (inloggen) of Login/ endpoints.
+    private async verstuur(url: string, init: RequestInit, eigenBearer: boolean): Promise<Response> {
+        const response = await fetch(`${this.URL}${url}`, init);
+        if (response.status !== 401 || !eigenBearer || url.startsWith('Login/') || !(await this.vernieuwToken())) {
+            return response;
+        }
+
+        const headers = new Headers(init.headers);
+        headers.set('Authorization', "Bearer " + this.BearerToken);
+        return fetch(`${this.URL}${url}`, {...init, headers});
+    }
+
     async get(url: string, params?: KeyValueArray, headers?: Headers): Promise<Response> {
         if (params) {
             url = this.prepareEndpoint(url, params);
         }
 
         const apiHeaders: Headers =  (headers) ? headers : new Headers();
-        if (!apiHeaders?.has('Authorization') && this.BearerToken) {
+        const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
+        if (eigenBearer) {
             apiHeaders.append('Authorization', "Bearer " + this.BearerToken);
         }
 
-        const response = await fetch(`${this.URL}${url}`, {
+        const response = await this.verstuur(url, {
             method: 'GET',
             headers: apiHeaders,
             credentials: 'include'
-        });
+        }, eigenBearer);
 
         if (!response.ok) {
             this.handleError(response);
@@ -61,19 +125,20 @@ export class APIService {
     // Dit is een string voor JSON, of FormData voor foto's
     async post(url: string, body: string|FormData, headers?: Headers): Promise<Response> {
         const apiHeaders: Headers =  (headers) ? headers : new Headers();
-        if (!apiHeaders?.has('Authorization') && this.BearerToken) {
+        const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
+        if (eigenBearer) {
             apiHeaders.append('Authorization', "Bearer " + this.BearerToken);
         }
         // Content-Type niet zetten voor FormData - de browser moet zelf de multipart boundary bepalen
         if (!apiHeaders?.has('Content-Type') && typeof body === 'string') {
             apiHeaders.append('Content-Type', 'application/json');
         }
-        const response = await fetch(`${this.URL}${url}`, {
+        const response = await this.verstuur(url, {
             method: 'POST',
             headers: apiHeaders,
             body: body,
             credentials: 'include'
-        });
+        }, eigenBearer);
         if (!response.ok) {     // elke 2xx is goed, Helios.js geeft 201 bij aanmaken record
             this.handleError(response);
         }
@@ -94,18 +159,19 @@ export class APIService {
     async put(url: string, body: string, headers?: Headers): Promise<Response> {
 
         const apiHeaders: Headers =  (headers) ? headers : new Headers();
-        if (!apiHeaders?.has('Authorization') && this.BearerToken) {
+        const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
+        if (eigenBearer) {
             apiHeaders.append('Authorization', "Bearer " + this.BearerToken);
         }
         if (!apiHeaders?.has('Content-Type')) {
             apiHeaders.append('Content-Type', 'application/json');
         }
-        const response = await fetch(`${this.URL}${url}`, {
+        const response = await this.verstuur(url, {
             method: 'PUT',
             headers: apiHeaders,
             body: body,
             credentials: 'include'
-        });
+        }, eigenBearer);
         if (!response.ok) {     // elke 2xx is goed
             this.handleError(response);
         }
@@ -122,15 +188,16 @@ export class APIService {
         }
 
         const apiHeaders: Headers = new Headers();
-        if (!apiHeaders?.has('Authorization') && this.BearerToken) {
+        const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
+        if (eigenBearer) {
             apiHeaders.append('Authorization', "Bearer " + this.BearerToken);
         }
 
-        const response = await fetch(`${this.URL}${url}`, {
+        const response = await this.verstuur(url, {
             method: 'DELETE',
             headers: apiHeaders,
             credentials: 'include'
-        });
+        }, eigenBearer);
         if (!response.ok) {     // elke 2xx is goed, Helios.js geeft 204 bij verwijderen
             this.handleError(response);
         }
@@ -144,15 +211,16 @@ export class APIService {
         }
 
         const apiHeaders: Headers = new Headers();
-        if (!apiHeaders?.has('Authorization') && this.BearerToken) {
+        const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
+        if (eigenBearer) {
             apiHeaders.append('Authorization', "Bearer " + this.BearerToken);
         }
 
-        const response = await fetch(`${this.URL}${url}`, {
+        const response = await this.verstuur(url, {
             method: 'PATCH',
             headers: apiHeaders,
             credentials: 'include'
-        });
+        }, eigenBearer);
 
         if (!response.ok) {     // elke 2xx is goed, Helios.js geeft 200 bij herstellen
             this.handleError(response);
