@@ -27,6 +27,17 @@ import { WachtwoordSterkteValidatorDirective } from './wachtwoord-sterkte-valida
 import { LidInvoerComponent } from '../start-editor/lid-invoer/lid-invoer.component';
 import { LoaderComponent } from '../../loader/loader.component';
 
+// Lidtypes die een Google Workspace account krijgen en met Google inloggen.
+// Gelijk houden met GOOGLE_LIDTYPES in Helios.js (login.service.ts) en helios-sync.
+const GOOGLE_LIDTYPES: ReadonlySet<number> = new Set([
+    600,    // Student
+    601,    // Erelid
+    602,    // Lid
+    603,    // Jeugdlid
+    604,    // Private owner
+    605,    // Veteraan
+]);
+
 @Component({
     selector: 'app-lid-editor',
     templateUrl: './lid-editor.component.html',
@@ -47,7 +58,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     protected zusterclubs: HeliosLedenDataset[] = []
     protected lidTypes: HeliosType[];
     protected statusTypes: HeliosType[];
-    protected lid: HeliosLid = {};
+    protected lid: HeliosLid = {GMAIL_VOORKEUR: false};   // nieuw lid: standaard voorkeur voor het gewone email adres
     protected wachtwoordVerborgen = true;
     protected oogIcon: IconDefinition = faEye;
     protected controleWachtwoord = '';
@@ -136,6 +147,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             try {
                 this.ledenService.getLid(this.lidID()).then((lid: HeliosLid) => {
                     this.lid = lid;
+                    this.lid.GMAIL_VOORKEUR ??= false;    // de voorkeur mag nooit leeg zijn, standaard het gewone email adres
 
                     // gebruik twee locale variable voor datum ingave
                     this.MedicalDatum = this.converteerDatumNaarNgbDate(lid.MEDICAL);
@@ -155,6 +167,11 @@ export class LidEditorComponent implements OnInit, OnDestroy {
         }
     }
 
+    // Heeft dit lidtype een lokaal account (inlognaam en wachtwoord)? false = Google account (GMail)
+    protected lokaalAccount(lidType: number | null | undefined): boolean {
+        return !GOOGLE_LIDTYPES.has(lidType as number);
+    }
+
     // opslaan van starts
     protected uitvoeren() {
         // even kijken of wachtwoorden ingevuld en goed zijn
@@ -162,6 +179,15 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             this.lid.WACHTWOORD = undefined;
         } else {
             this.lid.WACHTWOORD = this.wachtwoord;
+        }
+
+        // verborgen velden niet meesturen: Google account geen inlognaam/wachtwoord, lokaal account geen GMail
+        if (this.lokaalAccount(this.lid.LIDTYPE_ID)) {
+            this.lid.GMAIL = undefined;
+            this.lid.GMAIL_VOORKEUR = false;      // geen GMail, dus altijd naar het gewone email adres
+        } else {
+            this.lid.INLOGNAAM = undefined;
+            this.lid.WACHTWOORD = undefined;
         }
 
         // en nu de twee locale variablen terug in het object zetten

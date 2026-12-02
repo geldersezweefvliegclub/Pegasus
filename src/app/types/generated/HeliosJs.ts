@@ -3449,6 +3449,8 @@ export interface components {
             BRANDSTOF_PAS: string | null;
             /** @description Gmail adres van het lid */
             GMAIL: string | null;
+            /** @description Voorkeur email adres: true = het GMail adres (@gezc.org), false = EMAIL (standaard) */
+            GMAIL_VOORKEUR: boolean;
             /** @description Specifieke zaken/wensen/vrijstellngen voor diensten tbv roostermaker */
             DIENSTEN: string | null;
             /** @description Comma-separated lijst van ID's van de rollen van het lid (ref_types met GROEP = TypesGroep.Rollen) */
@@ -3588,6 +3590,8 @@ export interface components {
             BRANDSTOF_PAS: string | null;
             /** @description Gmail adres van het lid */
             GMAIL: string | null;
+            /** @description Voorkeur email adres: true = het GMail adres (@gezc.org), false = EMAIL (standaard) */
+            GMAIL_VOORKEUR: boolean;
             /** @description Specifieke zaken/wensen/vrijstellngen voor diensten tbv roostermaker */
             DIENSTEN: string | null;
             /** @description Comma-separated lijst van ID's van de rollen van het lid (ref_types met GROEP = TypesGroep.Rollen) */
@@ -3805,6 +3809,11 @@ export interface components {
             BRANDSTOF_PAS?: string | null;
             /** @description Gmail adres van het lid */
             GMAIL?: string | null;
+            /**
+             * @description Voorkeur email adres: true = het GMail adres (@gezc.org), false = EMAIL (standaard)
+             * @default false
+             */
+            GMAIL_VOORKEUR?: boolean;
             /** @description Specifieke zaken/wensen/vrijstellngen voor diensten tbv roostermaker */
             DIENSTEN?: string | null;
             /** @description Comma-separated lijst van ID's van de rollen van het lid (ref_types met GROEP = TypesGroep.Rollen) */
@@ -4008,6 +4017,11 @@ export interface components {
             BRANDSTOF_PAS?: string | null;
             /** @description Gmail adres van het lid */
             GMAIL?: string | null;
+            /**
+             * @description Voorkeur email adres: true = het GMail adres (@gezc.org), false = EMAIL (standaard)
+             * @default false
+             */
+            GMAIL_VOORKEUR?: boolean;
             /** @description Specifieke zaken/wensen/vrijstellngen voor diensten tbv roostermaker */
             DIENSTEN?: string | null;
             /** @description Comma-separated lijst van ID's van de rollen van het lid (ref_types met GROEP = TypesGroep.Rollen) */
@@ -4181,7 +4195,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-11-30T06:38:24.374Z
+             * @default 2026-12-02T20:50:00.367Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4237,7 +4251,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-11-30T06:38:24.376Z
+             * @default 2026-12-02T20:50:00.368Z
              */
             INGEVOERD?: string | null;
             /**
@@ -6811,7 +6825,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-11-30T06:38:24.742Z
+             * @default 2026-12-02T20:50:00.593Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6857,7 +6871,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-11-30T06:38:24.744Z
+             * @default 2026-12-02T20:50:00.595Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7139,7 +7153,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-11-30T06:38:24.771Z
+             * @default 2026-12-02T20:50:00.615Z
              */
             DATUM?: string;
             /**
@@ -7202,7 +7216,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-11-30T06:38:24.773Z
+             * @default 2026-12-02T20:50:00.617Z
              */
             DATUM?: string;
             /**
@@ -8241,7 +8255,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-11-30T06:38:24.846Z
+             * @default 2026-12-02T20:50:00.667Z
              */
             DATUM?: string;
             /**
@@ -8323,7 +8337,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-11-30T06:38:24.849Z
+             * @default 2026-12-02T20:50:00.669Z
              */
             DATUM?: string;
             /**
@@ -8683,6 +8697,8 @@ export interface components {
             BRANDSTOF_PAS: string | null;
             /** @description Gmail adres van het lid */
             GMAIL: string | null;
+            /** @description Voorkeur email adres: true = het GMail adres (@gezc.org), false = EMAIL (standaard) */
+            GMAIL_VOORKEUR: boolean;
             /** @description Specifieke zaken/wensen/vrijstellngen voor diensten tbv roostermaker */
             DIENSTEN: string | null;
             /** @description Comma-separated lijst van ID's van de rollen van het lid (ref_types met GROEP = TypesGroep.Rollen) */
@@ -8816,7 +8832,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-11-30T06:38:24.879Z
+             * @default 2026-12-02T20:50:00.698Z
              */
             INGEVOERD?: string | null;
             /**
@@ -8857,7 +8873,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-11-30T06:38:24.880Z
+             * @default 2026-12-02T20:50:00.699Z
              */
             INGEVOERD?: string | null;
             /**
@@ -12037,7 +12053,15 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            200: {
+            /** @description Inlognaam of wachtwoord onjuist. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Clubleden loggen in met Google. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12058,7 +12082,15 @@ export interface operations {
             };
         };
         responses: {
-            201: {
+            /** @description Inlognaam of wachtwoord onjuist. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Clubleden loggen in met Google. */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12111,7 +12143,8 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            200: {
+            /** @description Refresh token ongeldig of verlopen, of clublid met een token van een lokale login. */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };

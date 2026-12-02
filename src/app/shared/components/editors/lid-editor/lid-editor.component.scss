@@ -18,3 +18,18 @@
 span {
   padding-bottom: 6px;
 }
+
+// checkbox met label: een lang label breekt af en de volgende regel begint onder de tekst, niet onder het vinkje
+.vinkje {
+  display: flex;
+  align-items: baseline;
+
+  input {
+    flex-shrink: 0;
+  }
+}
+
+// even hoog als een tekstvak (Bootstrap .form-control), zodat een checkbox ernaast verticaal in het midden staat
+.naastInvoer {
+  min-height: calc(1.5em + 0.75rem + 2px);
+}

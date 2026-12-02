@@ -198,20 +198,20 @@
                                 <input type="text" name="sleutel1" class="form-control" id="sleutel1"
                                        [(ngModel)]="lid.SLEUTEL1">
                             </div>
-                            <div class="col-12 col-md-4 d-flex align-items-end mt-2">
+                            <div class="col-12 col-md-4">
                                 @if (!isMobiel) {
-                                    <div class="row w-100">
-                                        <div class="col-12">
-                                            <input type="checkbox" name="privacy" class="form-check-inline"
-                                                   id="privacy1"
-                                                   [(ngModel)]="lid.PRIVACY">
-                                            <label for="privacy" class="form-check-label">Privacy</label>
-                                        </div>
+                                    <!-- lege regel ter hoogte van het label, dan staat de checkbox naast het tekstvak van Sleutel GeZC -->
+                                    <span class="form-label d-block invisible" aria-hidden="true">Privacy</span>
+                                    <div class="d-flex align-items-center naastInvoer">
+                                        <input type="checkbox" name="privacy" class="form-check-inline"
+                                               id="privacy1"
+                                               [(ngModel)]="lid.PRIVACY">
+                                        <label for="privacy1" class="form-check-label">Privacy</label>
                                     </div>
                                 }
                             </div>
                         </div>
-                        @if (isVisible('wachtwoorden')) {
+                        @if (isVisible('wachtwoorden') && lokaalAccount(lid.LIDTYPE_ID)) {
                             <div class="row mt-2">
                                 <div class="col-12 col-md-6 col-xl-5 col-xxl-4">
                                     <label class="form-label" for="wachtwoord">
@@ -264,6 +264,18 @@
                                 <input type="text" name="beroep" class="form-control" id="beroep"
                                        [(ngModel)]="lid.BEROEP">
                             </div>
+                            <!-- onder Privacy (zelfde kolom). De opties tonen de adressen, die volgen Email en GMail meteen.
+                                 Alleen voor een Google account, een lokaal account heeft geen GMail -->
+                            @if (!lokaalAccount(lid.LIDTYPE_ID)) {
+                            <div class="col-12 col-md-4 ms-md-auto">
+                                <label for="GMAIL_VOORKEUR" class="form-label">Voorkeur email</label>
+                                <select class="form-select" id="GMAIL_VOORKEUR" name="GMAIL_VOORKEUR" required
+                                        [(ngModel)]="lid.GMAIL_VOORKEUR">
+                                    <option [ngValue]="true">{{ lid.GMAIL ? lid.GMAIL + '@gezc.org' : 'GMail' }}</option>
+                                    <option [ngValue]="false">{{ lid.EMAIL ? lid.EMAIL : 'Email' }}</option>
+                                </select>
+                            </div>
+                            }
                         </div>
                     </div>
                 </fieldset>
@@ -275,21 +287,30 @@
                               subtitel="Toegekende functies en andere informatie over het lidmaatschap"
                               [icon]="informatieIcon">
                 <div #informatieGroup="ngModelGroup" ngModelGroup="informatieGroup">
+                    <!-- GMail (Google account) of Gebruiker (lokaal account) op dezelfde plek, zie lokaalAccount() -->
                     <div class="row">
-                        <div class="col-5">
+                        @if (lokaalAccount(lid.LIDTYPE_ID)) {
+                        <div class="col-8">
                             <label for="gebruiker" class="form-label"
                                    [ngClass]="disabledClass('gebruiker')">Gebruiker</label>
                             <input type="text" name="gebruiker" class="form-control" id="gebruiker"
                                    [disabled]="isDisabled('gebruiker')"
                                    [(ngModel)]="lid.INLOGNAAM">
                         </div>
-                        <div class="col-3">
-                            <label for="gebruiker" class="form-label"
-                                   [ngClass]="disabledClass('lidnummer')">Lidnummer</label>
-                            <input type="text" name="lidnummer" class="form-control" id="lidnummer"
-                                   [disabled]="isDisabled('lidnummer')"
-                                   [(ngModel)]="lid.LIDNR">
+                        } @else {
+                        <div class="col-8">
+                            <label for="gmail" class="form-label"
+                                   [ngClass]="disabledClass('GMAIL')">GMail</label>
+                            <!-- @gezc.org staat vast in hetzelfde kader, alleen de gebruikersnaam is in te voeren -->
+                            <div class="input-group">
+                                <input type="text" name="gmail" class="form-control" id="gmail"
+                                       style="text-align: right;"
+                                       [disabled]="isDisabled('GMAIL')"
+                                       [(ngModel)]="lid.GMAIL">
+                                <span class="input-group-text">&#64;gezc.org</span>
+                            </div>
                         </div>
+                        }
                         <div class="col-4">
                             <label for="lidmaatschap" class="form-label"
                                    [ngClass]="disabledClass('lidmaatschap')">Lidmaatschap</label>
@@ -306,18 +327,7 @@
                         </div>
                     </div>
                     <div class="row mt-2">
-                        <div class="col-5">
-                            <label for="gmail" class="form-label"
-                                   [ngClass]="disabledClass('GMAIL')">GMail</label>
-                            <div class="d-flex align-items-center">
-                                <input type="text" name="gmail" class="form-control" id="gebruiker"
-                                       style="text-align: right;"
-                                       [disabled]="isDisabled('GMAIL')"
-                                       [(ngModel)]="lid.GMAIL">
-                                &#64;gezc.org
-                            </div>
-                        </div>
-                        <div class="col-5">
+                        <div class="col-8">
                             <label for="STATUS" class="form-label"
                                    [ngClass]="disabledClass('STATUS')">Vlieg status</label>
                             <select class="form-select" id="STATUS" name="STATUS"
@@ -332,9 +342,16 @@
                                 }
                             </select>
                         </div>
+                        <div class="col-4">
+                            <label for="lidnummer" class="form-label"
+                                   [ngClass]="disabledClass('lidnummer')">Lidnummer</label>
+                            <input type="text" name="lidnummer" class="form-control" id="lidnummer"
+                                   [disabled]="isDisabled('lidnummer')"
+                                   [(ngModel)]="lid.LIDNR">
+                        </div>
                     </div>
-                    <div class="d-flex mt-2">
-                        <div class="col-5 me-3">
+                    <div class="row mt-2">
+                        <div class="col-5">
                             <app-lid-invoer id="BUDDY"
                                             placeholder="Selecteer buddy"
                                             label="Buddy 1"
@@ -344,10 +361,10 @@
                                             (LidChanged)="lid.BUDDY_ID = $event"
                             />
                         </div>
-                        <div class="col-5">
+                        <div class="col-5 ms-auto">   <!-- ms-auto: rechts uitgelijnd -->
                             <app-lid-invoer id="BUDDY2"
                                             placeholder="Selecteer buddy"
-                                            label="Buddy 1"
+                                            label="Buddy 2"
                                             [LID_ID]="lid.BUDDY_ID2 ?? undefined"
                                             [disabled]="isDisabled('BUDDY')"
                                             [leden]="instructeurs"
@@ -358,7 +375,7 @@
                     <hr>
                     <div class="row mt-2">
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="CIMT" name="CIMT"
                                        [disabled]="isDisabled('CIMT')"
                                        [(ngModel)]="lid.CIMT">
@@ -366,7 +383,7 @@
                                     CIMT
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="INSTRUCTEUR" name="isInstructeur"
                                        [disabled]="isDisabled('INSTRUCTEUR')"
                                        [(ngModel)]="lid.INSTRUCTEUR">
@@ -375,7 +392,7 @@
                                     Instructeur
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="RAPPORTEUR" name="RAPPORTEUR"
                                        [disabled]="isDisabled('RAPPORTEUR')"
                                        [(ngModel)]="lid.RAPPORTEUR">
@@ -386,7 +403,7 @@
                             </div>
                         </div>
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="DDWV_CREW" name="DDWV_CREW"
                                        [disabled]="isDisabled('DDWV_CREW')"
                                        [(ngModel)]="lid.DDWV_CREW">
@@ -394,7 +411,7 @@
                                     DDWV-Crew
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="DDWV_BEHEERDER"
                                        name="DDWV_BEHEERDER"
                                        [disabled]="isDisabled('DDWV_BEHEERDER')"
@@ -406,7 +423,7 @@
                             </div>
                         </div>
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="ROOSTER" name="ROOSTER"
                                        [disabled]="isDisabled('ROOSTER')"
                                        [(ngModel)]="lid.ROOSTER">
@@ -414,7 +431,7 @@
                                     Rooster
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="BEHEERDER" name="BEHEERDER"
                                        [disabled]="isDisabled('BEHEERDER')"
                                        [(ngModel)]="lid.BEHEERDER">
@@ -422,7 +439,7 @@
                                     Beheerder
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="STARTTOREN" name="STARTTOREN"
                                        [disabled]="isDisabled('STARTTOREN')"
                                        [(ngModel)]="lid.STARTTOREN">
@@ -435,7 +452,7 @@
                     </div>
                     <div class="row mt-2">
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="LIERIST" name="LIERIST"
                                        [disabled]="isDisabled('LIERIST')"
                                        [(ngModel)]="lid.LIERIST">
@@ -443,7 +460,7 @@
                                     Lierist
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="LIERIST_IO" name="LIERIST_IO"
                                        [disabled]="isDisabled('LIERIST')"
                                        [(ngModel)]="lid.LIERIST_IO">
@@ -453,7 +470,7 @@
                             </div>
                         </div>
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="STARTLEIDER" name="STARTLEIDER"
                                        [disabled]="isDisabled('STARTLEIDER')"
                                        [(ngModel)]="lid.STARTLEIDER">
@@ -462,7 +479,7 @@
                                     Startleider
                                 </label>
                             </div>
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="TECHNICUS" name="TECHNICUS"
                                        [disabled]="isDisabled('TECHNICUS')"
                                        [(ngModel)]="lid.TECHNICUS">
@@ -473,7 +490,7 @@
                             </div>
                         </div>
                         <div class="col-6 col-sm-4">
-                            <div class="text-nowrap">
+                            <div class="vinkje">
                                 <input class="form-check-inline" type="checkbox" id="SLEEPVLIEGER" name="SLEEPVLIEGER"
                                        [disabled]="isDisabled('SLEEPVLIEGER')"
                                        [(ngModel)]="lid.SLEEPVLIEGER">
@@ -488,7 +505,7 @@
                     <div class="row my-0">
                         <div class="col-5">
                             @if (isVisible('STARTVERBOD')) {
-                                <div>
+                                <div class="vinkje">
                                     <input class="form-check-inline" type="checkbox" id="startverbod" name="startverbod"
                                            [disabled]="isDisabled('STARTVERBOD')"
                                            [(ngModel)]="lid.STARTVERBOD">
@@ -501,7 +518,7 @@
                         </div>
                         <div class="col-6">
                             @if (isVisible('OPGEZEGD')) {
-                                <div>
+                                <div class="vinkje">
                                     <input class="form-check-inline" type="checkbox" id="opgezegd" name="opgezegd"
                                            [disabled]="isDisabled('OPGEZEGD')"
                                            [(ngModel)]="lid.OPGEZEGD">

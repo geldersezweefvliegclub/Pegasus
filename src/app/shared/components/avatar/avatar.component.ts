@@ -12,6 +12,7 @@ export class AvatarComponent {
   readonly naam = input<string>('');      // titel van de popup, optioneel
   @Input() url = '';
   readonly vorm = input<'cirkel' | 'vierkant'>('cirkel');
+  readonly grootte = input<number>();     // breedte en hoogte in px, leeg = standaard grootte van de vorm
 
   // private variable voor ts script
   private readonly popup = viewChild.required(ModalComponent);

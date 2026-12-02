@@ -1,4 +1,5 @@
-<img defaultImage="/assets/img/avatar.png" alt="Avatar klein" [lazyLoad]="url" [class]="vorm()" [class.clickable]="url" (click)="showPopup()" />
+<img defaultImage="/assets/img/avatar.png" alt="Avatar klein" [lazyLoad]="url" [class]="vorm()" [class.clickable]="url"
+     [style.width.px]="grootte()" [style.height.px]="grootte()" (click)="showPopup()" />
 
 <app-modal [titel]="naam()">
     <div body>
