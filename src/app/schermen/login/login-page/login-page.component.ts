@@ -3,8 +3,8 @@ import { LoginService } from '../../../services/apiservice/login.service';
 import { ErrorMessage } from '../../../types/Utils';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
-import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
+import { IconDefinition, faFaceAngry } from '@fortawesome/free-regular-svg-icons';
+import { faEye, faEyeSlash, faUser } from '@fortawesome/free-solid-svg-icons';
 import { faGoogle } from '@fortawesome/free-brands-svg-icons';
 import { StorageService } from '../../../services/storage/storage.service';
 import { PegasusConfigService } from '../../../services/shared/pegasus-config.service';
@@ -30,11 +30,16 @@ export class LoginPageComponent implements OnInit {
     protected wachtwoord = '';
     protected wachtwoordVerborgen = true;
     protected isLoading = false;
-    protected error: ErrorMessage;
+    protected error: ErrorMessage | undefined;
     protected toonFoto = '';
     protected readonly googleIcon = faGoogle;
+    protected readonly bozeIcon = faFaceAngry;
+    protected readonly gebruikerIcon = faUser;
     protected googleBeschikbaar = false;   // server biedt inloggen met Google aan (clubleden)
-    protected toonLokaal = true;           // formulier voor lokaal inloggen (DDWV / systeem accounts) zichtbaar
+    protected toonLokaal = false;          // formulier voor inloggen met gebruikersnaam en wachtwoord zichtbaar
+    protected methodenLaden = true;        // wachten op Login/Methoden, nog niets tonen
+    protected apiOnbereikbaar = false;     // Login/Methoden mislukt, alleen foutmelding en opnieuw proberen
+    protected toonKeuze = false;            // knoppen Google / donateur of DDWV'er zichtbaar, false als de keuze onthouden is
 
     // private variable voor ts script
     private readonly loginService = inject(LoginService);
@@ -71,32 +76,82 @@ export class LoginPageComponent implements OnInit {
             this.toonFoto = this.urlFoto()
         }, 15000)
 
-        this.privacyOk = this.storageService.ophalen("privacyOk") == "true";
+        this.privacyOk = this.loginService.isPrivacyGeaccepteerd();
         this.privacyUrl = this.configService.privacyURL();
 
         // foutmelding van een mislukte Google login (api of /login/callback)
         const fout = this.route.snapshot.queryParamMap.get('fout');
         if (fout) {
             this.error = {beschrijving: fout};
+            this.loginService.vergeetLoginMethode();     // niet opnieuw automatisch naar Google, de gebruiker kiest zelf
         }
 
-        // Na uitloggen (of de eerste keer) kiest de gebruiker hoe hij inlogt: Google of lokaal.
-        // We sturen nooit automatisch door naar Google.
+        this.bepaalLoginMethode();
+    }
+
+    // De eerste keer (en na de Uitloggen knop) kiest de gebruiker hoe hij inlogt: Google of lokaal.
+    // Die keuze staat in een cookie, daarna wordt de vraag niet meer gesteld.
+    protected bepaalLoginMethode(): void {
+        const opnieuw = this.apiOnbereikbaar;     // tweede poging na een onbereikbare server
+        this.methodenLaden = true;
+        this.apiOnbereikbaar = false;
+
         this.loginService.methoden().then(m => {
+            this.methodenLaden = false;
+            if (opnieuw) {
+                this.error = undefined;     // melding van de vorige poging weg, een ?fout= van Google blijft staan
+            }
             this.googleBeschikbaar = m.Google;
-            this.toonLokaal = !m.Google;
+            const methode = this.loginService.loginMethode();
+            // privacyOk verlopen (niet meer in de storage): het hoofdscherm met de privacy checkbox tonen
+            const privacyGeldig = this.privacyOk || !this.privacyUrl;
+
+            if (!m.Google) {
+                this.toonKeuze = false;
+                this.toonLokaal = true;
+            }
+            else if (methode === 'google' && privacyGeldig) {
+                this.toonKeuze = false;
+                this.toonLokaal = false;
+                this.loginGoogle();
+            }
+            else if (methode === 'lokaal' && privacyGeldig) {
+                this.toonKeuze = false;
+                this.toonLokaal = true;
+            }
+            else {
+                this.toonKeuze = true;
+                this.toonLokaal = false;
+            }
+        }).catch((e: ErrorMessage) => {
+            this.methodenLaden = false;
+            this.apiOnbereikbaar = true;
+            this.toonKeuze = false;
+            this.toonLokaal = false;
+            this.error = e;
         });
     }
 
     // Clubleden loggen in met hun Google account van de club
     protected loginGoogle(): void {
         this.isLoading = true;
-        this.storageService.opslaan("privacyOk", "true", 60 * 24 * 90);     // 90 dagen
+        this.loginService.accepteerPrivacy();
         this.loginService.loginGoogle();
     }
 
-    protected wisselLokaal(): void {
-        this.toonLokaal = !this.toonLokaal;
+    // Gekozen voor inloggen als donateur of DDWV'er: alleen het formulier tonen, de keuzeknoppen verbergen.
+    // Terug naar de keuze kan met "Andere manier van inloggen".
+    protected kiesLokaal(): void {
+        this.toonKeuze = false;
+        this.toonLokaal = true;
+    }
+
+    // De onthouden keuze vergeten en de vraag Google / donateur of DDWV'er opnieuw stellen
+    protected andereMethode(): void {
+        this.loginService.vergeetLoginMethode();
+        this.isLoading = false;
+        this.toonKeuze = true;
+        this.toonLokaal = false;
     }
 
     // geef de url terug van een willekeurige foto
@@ -110,7 +165,10 @@ export class LoginPageComponent implements OnInit {
         this.isLoading = true;
         this.loginService.login(this.gebruikersnaam, this.wachtwoord).then(() => {
             this.isLoading = false;
-            this.storageService.opslaan("privacyOk", "true", 60 * 24 * 90);     // 90 dagen
+            this.loginService.accepteerPrivacy();
+            if (this.googleBeschikbaar) {
+                this.loginService.onthoudLoginMethode('lokaal');
+            }
 
             const url = (this.storageService.ophalen("url")) ? this.storageService.ophalen("url") : "/";
             this.router.navigate([url]);
@@ -120,6 +178,8 @@ export class LoginPageComponent implements OnInit {
             if (e.responseCode == 403 && this.googleBeschikbaar) {
                 // clublid probeert lokaal in te loggen, die moet Google gebruiken
                 this.error = e;
+                this.loginService.vergeetLoginMethode();
+                this.toonKeuze = true;
                 this.toonLokaal = false;
                 this.wachtwoord = '';
             } else {

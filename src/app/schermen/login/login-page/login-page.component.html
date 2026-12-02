@@ -7,31 +7,40 @@
             <div class="card-body">
                 <h1 class="card-title">Inloggen</h1>
 
-                @if (googleBeschikbaar) {
-                    <div class="d-grid mb-3">
-                        <button class="btn btn-primary" type="button" (click)="loginGoogle()"
-                                [disabled]="isLoading || (!privacyOk && privacyUrl)">
-                            <fa-icon [icon]="googleIcon" class="me-2"/>Inloggen met Google
-                        </button>
-                        <small class="text-muted mt-1">Voor clubleden (lid, student, jeugdlid, erelid)</small>
-                    </div>
-                    <div class="d-grid mb-2">
-                        <button class="btn btn-link btn-sm" type="button" (click)="wisselLokaal()">
-                            {{ toonLokaal ? 'Verberg lokaal account' : 'Lokaal account (DDWV / systeem)' }}
-                        </button>
+                @if (methodenLaden) {
+                    <div class="d-flex justify-content-center my-3"><app-loader/></div>
+                }
+
+                @if (apiOnbereikbaar) {
+                    <p class="d-flex align-items-center"><fa-icon [icon]="bozeIcon" size="2x" class="text-danger me-2"/>De server is niet bereikbaar, inloggen is nu niet mogelijk.</p>
+                    <div class="d-grid">
+                        <button class="btn btn-primary" type="button" (click)="bepaalLoginMethode()">Opnieuw proberen</button>
                     </div>
                 }
 
-                @if (googleBeschikbaar && !toonLokaal && privacyUrl) {
-                    <div class="row">
-                        <div class="col">
-                            <input class="form-check-inline" type="checkbox" id="PRIVACY_GOOGLE"
-                                   name="PRIVACY_GOOGLE"
+                @if (googleBeschikbaar && toonKeuze) {
+                    <!-- privacy alleen bij de keuzeknoppen, beide knoppen pas bruikbaar na accepteren -->
+                    @if (privacyUrl) {
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="PRIVACY_OK"
+                                   name="PRIVACY_OK"
                                    [(ngModel)]="privacyOk">
-                            <label class="form-check-label" for="PRIVACY_GOOGLE">
+                            <label class="form-check-label" for="PRIVACY_OK">
                                 Ik accepteer het <a href="{{privacyUrl}}" target="_blank">privacy</a> statement
                             </label>
                         </div>
+                    }
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-primary googleBtn" type="button" (click)="loginGoogle()"
+                                [disabled]="isLoading || (!privacyOk && privacyUrl)">
+                            <fa-icon [icon]="googleIcon" class="me-2"/>Inloggen voor clubleden
+                        </button>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button class="btn btn-secondary" type="button" (click)="kiesLokaal()"
+                                [disabled]="isLoading || (!privacyOk && privacyUrl)">
+                            <fa-icon [icon]="gebruikerIcon" class="me-2"/>Donateur of DDWV'er
+                        </button>
                     </div>
                 }
 
@@ -67,18 +76,16 @@
                             </div>
                         </div>
                     </div>
-                    @if (privacyUrl) {
-                    <div class="row">
-                        <div class="col">
-                            <input class="form-check-inline" type="checkbox" id="CLUBBLAD_POST"
+                    @if (privacyUrl && !googleBeschikbaar) {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="CLUBBLAD_POST"
                                    name="CLUBBLAD_POST"
                                    [(ngModel)]="privacyOk">
                             <label class="form-check-label" for="CLUBBLAD_POST">
                                 Ik accepteer het <a href="{{privacyUrl}}" target="_blank">privacy</a> statement
                             </label>
                         </div>
-                    </div>
-                }
+                    }
                     <div class="row mt-4">
                         <div class="col d-flex"
                              [class]="{'justify-content-end': !showLostPassword(), 'justify-content-between': showLostPassword() }">
@@ -97,6 +104,18 @@
                         </div>
                     </div>
                 </form>
+                }
+
+                @if (googleBeschikbaar && !toonKeuze) {
+                    @if (!toonLokaal) {
+                        <div class="d-flex justify-content-center my-3"><app-loader/></div>
+                        <p class="text-center mb-2">Doorsturen naar Google…</p>
+                    }
+                    <div class="d-grid">
+                        <button class="btn btn-link btn-sm" type="button" (click)="andereMethode()">
+                            Andere manier van inloggen
+                        </button>
+                    </div>
                 }
             </div>
         </div>

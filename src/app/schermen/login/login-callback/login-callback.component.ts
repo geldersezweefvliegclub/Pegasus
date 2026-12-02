@@ -18,13 +18,15 @@ export class LoginCallbackComponent implements OnInit {
 
     async ngOnInit() {
         if (await this.loginService.herstelSessie()) {
-            this.storageService.opslaan("privacyOk", "true", 60 * 24 * 90);     // 90 dagen, geaccepteerd voor de Google knop
+            this.loginService.accepteerPrivacy();     // geaccepteerd voor de Google knop
+            this.loginService.onthoudLoginMethode('google');
             this.loginService.successEmit();
 
             const url = this.storageService.ophalen<string>("url") ?? "/";
             this.router.navigateByUrl(url).then();
         }
         else {
+            this.loginService.vergeetLoginMethode();     // anders sturen we meteen weer door naar Google
             this.router.navigate(['/login'], {queryParams: {fout: 'Inloggen met Google is mislukt'}}).then();
         }
     }

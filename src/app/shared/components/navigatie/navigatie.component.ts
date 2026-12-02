@@ -135,11 +135,7 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // starttoren heeft geen dashboard
         const dashboard = this.routes.find(route => route.path == "dashboard") as CustomRoute;
-        if (verbergen.includes('dashboard') || !this.magOpenen('dashboard')) {
-            dashboard.excluded = true;
-        } else {
-            dashboard.excluded = false;
-        }
+        dashboard.excluded = verbergen.includes('dashboard') || !this.magOpenen('dashboard');
 
         // alleen echte gebruiker hebben profiel, starttoren, zusterclubs, etc dus niet
         const profiel = this.routes.find(route => route.path == "profiel") as CustomRoute;
@@ -177,57 +173,29 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
         // alleen echte gebruiker hebben toegang tot ledenlijst, starttoren, zusterclubs, etc dus niet
         const leden = this.routes.find(route => route.path == "leden") as CustomRoute;
-        if (verbergen.includes('leden') || !this.magOpenen('leden')) {
-            leden.excluded = true;
-        } else {
-            leden.excluded = false;
-        }
+        leden.excluded = verbergen.includes('leden') || !this.magOpenen('leden');
 
         // DDWV'ers hebben geen toegang to vliegtuigen
         const vliegtuigen = this.routes.find(route => route.path == "vliegtuigen") as CustomRoute;
-        if (verbergen.includes('vliegtuigen') || !this.magOpenen('vliegtuigen')) {
-            vliegtuigen.excluded = true;
-        } else {
-            vliegtuigen.excluded = false;
-        }
+        vliegtuigen.excluded = verbergen.includes('vliegtuigen') || !this.magOpenen('vliegtuigen');
 
         // alleen echte gebruiker hebben toegang tot rooster, starttoren, zusterclubs, etc dus niet
         const rooster = this.routes.find(route => route.path == "rooster") as CustomRoute;
-        if (verbergen.includes('rooster') || !this.magOpenen('rooster')) {
-            rooster.excluded = true;
-        } else {
-            rooster.excluded = false;
-        }
+        rooster.excluded = verbergen.includes('rooster') || !this.magOpenen('rooster');
 
         // alleen clubvliegers en starttoren hebben toegnag tot reservering
         const reserveringen = this.routes.find(route => route.path == "reserveringen") as CustomRoute;
-        if (verbergen.includes('reserveringen') || !this.magOpenen('reserveringen')) {
-            reserveringen.excluded = true;
-        } else {
-            reserveringen.excluded = false;
-        }
+        reserveringen.excluded = verbergen.includes('reserveringen') || !this.magOpenen('reserveringen');
 
         // document voor clubvliegers
         const documenten = this.routes.find(route => route.path == "documenten") as CustomRoute;
-        if (verbergen.includes('documenten') || !this.magOpenen('documenten')) {
-            documenten.excluded = true;
-        } else {
-            documenten.excluded = false;
-        }
+        documenten.excluded = verbergen.includes('documenten') || !this.magOpenen('documenten');
 
         // meldingen voor clubvliegers
         const journaal = this.routes.find(route => route.path == "journaal") as CustomRoute;
-        if (verbergen.includes('journaal') || !this.magOpenen('journaal')) {
-            journaal.excluded = true;
-        } else {
-            journaal.excluded = false;
-        }
+        journaal.excluded = verbergen.includes('journaal') || !this.magOpenen('journaal');
 
-        if (verbergen.includes('beheer') || (this.sharedService.getSchermSize() < SchermGrootte.lg) || (window.innerHeight < 600)) {
-            this.beheerExcluded = true;
-        } else {
-            this.beheerExcluded = false;
-        }
+        this.beheerExcluded = verbergen.includes('beheer') || (this.sharedService.getSchermSize() < SchermGrootte.lg) || (window.innerHeight < 600);
 
         const types = this.beheerRoutes.find(route => route.path == "types") as CustomRoute;
         types.excluded = !this.magOpenen('types');
@@ -275,16 +243,17 @@ export class NavigatieComponent implements OnInit, OnDestroy {
 
     // array met alleen de active routes
     protected activeRoutes() {
-        return this.routes.filter(route => route.excluded === false);
+        return this.routes.filter(route => !route.excluded);
     }
 
     // array met alleen de active routes
     protected activeBeheerRoutes() {
-        return this.beheerRoutes.filter(route => route.excluded === false);
+        return this.beheerRoutes.filter(route => !route.excluded);
     }
 
     // het is voorbij en we gaan terug naar de login pagina, daar kiest de gebruiker opnieuw Google of lokaal
     protected Uitloggen(): void {
+        this.loginService.vergeetLoginMethode();
         this.loginService.uitloggen().finally(() => this.router.navigate(['/login']));
     }
 

@@ -5,6 +5,7 @@ import { HeliosUserinfo } from '../../types/Helios';
 import { StorageService } from '../storage/storage.service';
 import { SharedService } from '../shared/shared.service';
 import { BehaviorSubject } from 'rxjs';
+import { ErrorMessage } from '../../types/Utils';
 
 interface BearerToken {
     TOKEN: string;
@@ -16,6 +17,15 @@ interface HeliosJsLoginResponse {
 }
 
 type LoginResponse = BearerToken | HeliosJsLoginResponse;
+
+// Gekozen manier van inloggen, zodat de login pagina de vraag maar één keer stelt
+export type LoginMethode = 'google' | 'lokaal';
+const LOGIN_METHODE_COOKIE = 'LoginMethode';
+const LOGIN_METHODE_GELDIG_DAGEN = 365;
+
+// Acceptatie van het privacy statement, daarna wordt opnieuw gevraagd
+const PRIVACY_OK_KEY = 'privacyOk';
+const PRIVACY_OK_GELDIG_DAGEN = 365;
 
 export interface LoginMethoden {
     Google: boolean;    // clubleden loggen in met Google
@@ -106,16 +116,24 @@ export class LoginService  {
         return false;
     }
 
-    // Welke manieren van inloggen biedt de server aan. Oudere backends kennen dit endpoint niet: alleen lokaal.
+    // Welke manieren van inloggen biedt de server aan. Oudere backends kennen dit endpoint niet (404): alleen lokaal.
+    // Is de api niet bereikbaar (netwerk, CORS) of geeft die een fout, dan volgt een ErrorMessage.
     async methoden(): Promise<LoginMethoden> {
+        let response: Response;
         try {
-            const response = await fetch(this.apiService.urlVoor('Login/Methoden'), {credentials: 'include'});
-            if (response.ok) {
-                return await response.json();
-            }
+            response = await fetch(this.apiService.urlVoor('Login/Methoden'), {credentials: 'include'});
         }
-        catch (_) { /* server niet bereikbaar */ }
-        return {Google: false, Lokaal: true};
+        catch (_) {
+            throw {responseCode: null, beschrijving: 'De server is niet bereikbaar, probeer het later opnieuw'} as ErrorMessage;
+        }
+
+        if (response.ok) {
+            return await response.json();
+        }
+        if (response.status == 404) {
+            return {Google: false, Lokaal: true};
+        }
+        throw {responseCode: response.status, beschrijving: `De server geeft een fout (${response.status}), probeer het later opnieuw`} as ErrorMessage;
     }
 
     // Inloggen met Google: de browser gaat naar Google en komt via de api terug op /login/callback
@@ -169,8 +187,37 @@ export class LoginService  {
         }
     }
 
+    // Heeft de gebruiker het privacy statement geaccepteerd en is dat nog niet verlopen
+    isPrivacyGeaccepteerd(): boolean {
+        return this.storageService.ophalen(PRIVACY_OK_KEY) == "true";
+    }
+
+    // Leg vast dat het privacy statement geaccepteerd is. Mag vaker aangeroepen worden, elke aanroep verlengt de geldigheid.
+    accepteerPrivacy(): void {
+        this.storageService.opslaan(PRIVACY_OK_KEY, "true", PRIVACY_OK_GELDIG_DAGEN * 24 * 60);
+    }
+
+    // De gekozen manier van inloggen, of null als de gebruiker nog niet gekozen heeft
+    loginMethode(): LoginMethode | null {
+        const waarde = document.cookie.split('; ')
+            .find(c => c.startsWith(`${LOGIN_METHODE_COOKIE}=`))
+            ?.substring(LOGIN_METHODE_COOKIE.length + 1);
+        return (waarde === 'google' || waarde === 'lokaal') ? waarde : null;
+    }
+
+    // Onthoud hoe de gebruiker succesvol ingelogd is
+    onthoudLoginMethode(methode: LoginMethode): void {
+        const maxAge = LOGIN_METHODE_GELDIG_DAGEN * 24 * 60 * 60;
+        document.cookie = `${LOGIN_METHODE_COOKIE}=${methode}; path=/; max-age=${maxAge}; SameSite=Lax`;
+    }
+
+    // Vergeet de gekozen manier van inloggen, de login pagina stelt de vraag dan opnieuw
+    vergeetLoginMethode(): void {
+        document.cookie = `${LOGIN_METHODE_COOKIE}=; path=/; max-age=0; SameSite=Lax`;
+    }
+
     // Uitloggen: ook op de server, anders logt de Refresh cookie ons bij de volgende start weer in.
-    // Daarna kiest de gebruiker op de login pagina opnieuw hoe hij inlogt (Google of lokaal).
+    // De gekozen manier van inloggen blijft bewaard, die wist alleen de Uitloggen knop (vergeetLoginMethode).
     async uitloggen(): Promise<void> {
         this.userInfo = null;
         this.storageService.verwijder("userInfo", "session");

@@ -1,3 +1,6 @@
+@use "sass:color";
+@use "../../../../variables" as *;
+
 .loginWindow {
   max-width: 350px;
 }
@@ -23,4 +26,10 @@
 
 .lostPassword {
   cursor: pointer;
+}
+
+// Google knop: bij hover iets lichter in plaats van de standaard donkerder tint van Bootstrap
+.googleBtn {
+  --bs-btn-hover-bg: #{color.mix(white, getColor('primary'), 15%)};
+  --bs-btn-hover-border-color: #{color.mix(white, getColor('primary'), 15%)};
 }
