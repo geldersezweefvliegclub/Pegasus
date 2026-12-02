@@ -330,7 +330,8 @@ export class VluchtenGridComponent implements OnInit, OnDestroy {
         this.VliegerID = this.loginService.userInfo?.LidData?.ID;   // als VliegerID gezet is, mogen we alleen voor onszelf invoeren
         const ui = this.loginService.userInfo?.Userinfo;
 
-        if (ui?.isBeheerder || ui?.isInstructeur || ui?.isCIMT || ui?.isStarttoren) {
+        // een instructeur voert alleen vluchten in waarop hij zelf vlieger of inzittende is, net als een lid
+        if (ui?.isBeheerder || ui?.isCIMT || ui?.isStarttoren) {
             this.VliegerID = undefined;
         } else if (this.rooster) {
             const d = (this.datum.toSQL() as string).substring(0, 10);
