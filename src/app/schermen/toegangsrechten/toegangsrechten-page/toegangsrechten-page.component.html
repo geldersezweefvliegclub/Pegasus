@@ -1,0 +1,69 @@
+<app-error [error]='error'/>
+<app-pegasus-card class="scherm-vullend" titel="Toegangsrechten"
+                  subtitel="Welke rol of welk lidtype welke functie van Helios mag gebruiken"
+                  [icon]="iconCardIcon">
+    <div class="box scherm-kolom">
+        <div class="row g-2 mb-3">
+            <div class="col-12 col-md-5">
+                <label for="rol" class="form-label">Rol</label>
+                <select class="form-select" id="rol" name="rol" [(ngModel)]="rolId">
+                    <optgroup label="Rollen">
+                        @for (rol of rollen; track rol.ID) {
+                            <option [ngValue]="rol.ID">{{ rol.OMSCHRIJVING }}</option>
+                        }
+                    </optgroup>
+                    <optgroup label="Lidmaatschap">
+                        @for (type of lidTypes; track type.ID) {
+                            <option [ngValue]="type.ID">{{ type.OMSCHRIJVING }}</option>
+                        }
+                    </optgroup>
+                </select>
+            </div>
+            <div class="col-12 col-md-4">
+                <label for="zoek" class="form-label">Zoeken</label>
+                <input type="search" class="form-control" id="zoek" name="zoek" placeholder="Module of functie"
+                       [(ngModel)]="zoekTekst">
+            </div>
+        </div>
+
+        @if (isLoading) {
+            <div class="d-flex justify-content-center my-5"><app-loader/></div>
+        } @else if (rolId === ROL_BEHEERDER) {
+            <div class="alert alert-info">De beheerder heeft altijd toegang tot alle functies.</div>
+        } @else {
+            <div class="scroll-vlak">
+                @for (module of gefilterdeModules(); track module.naam) {
+                    <div class="module mb-3">
+                        <div class="moduleKop d-flex align-items-center">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="checkbox" [id]="module.naam + '.*'"
+                                       [title]="geerfdVan(module.naam + '.*', module)"
+                                       [checked]="viaModule(module) || geerfd(module.naam + '.*', module)"
+                                       [disabled]="geerfd(module.naam + '.*', module) || bezig.has(module.naam + '.*')"
+                                       (change)="wijzig(module.naam + '.*', $any($event.target).checked)">
+                                <label class="form-check-label" [for]="module.naam + '.*'"
+                                       [class.text-muted]="geerfd(module.naam + '.*', module)">
+                                    <strong>{{ module.naam }}</strong> <span class="text-muted">— alle functies</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-xxl-3 g-1 mt-1">
+                            @for (functie of module.functies; track functie) {
+                                <div class="col">
+                                    <div class="form-check" [title]="geerfdVan(functie, module)">
+                                        <input class="form-check-input" type="checkbox" [id]="functie"
+                                               [checked]="heeftRecht(functie) || geerfd(functie, module)"
+                                               [disabled]="geerfd(functie, module) || bezig.has(functie)"
+                                               (change)="wijzig(functie, $any($event.target).checked)">
+                                        <label class="form-check-label" [for]="functie"
+                                               [class.text-muted]="geerfd(functie, module)">{{ functieNaam(functie) }}</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</app-pegasus-card>

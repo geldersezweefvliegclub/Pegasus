@@ -203,6 +203,9 @@ export class NavigatieComponent implements OnInit, OnDestroy {
         const competenties = this.beheerRoutes.find(route => route.path == "competenties") as CustomRoute;
         competenties.excluded = !this.magOpenen('competenties');
 
+        const toegangsrechten = this.beheerRoutes.find(route => route.path == "toegangsrechten") as CustomRoute;
+        toegangsrechten.excluded = !this.magOpenen('toegangsrechten');
+
         const transacties = this.beheerRoutes.find(route => route.path == "transacties") as CustomRoute;
         if (verbergen.includes('transacties')) {
             transacties.excluded = true;

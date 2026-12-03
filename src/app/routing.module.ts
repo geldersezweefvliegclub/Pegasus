@@ -17,6 +17,7 @@ import {
   faPlaneDeparture,
   faStreetView,
   faUser,
+  faUserShield,
   faUsers,
   faWaveSquare,
 } from '@fortawesome/free-solid-svg-icons';
@@ -188,6 +189,15 @@ export const routes: CustomRoute[] = [
     },
 
     {
+        path: 'toegangsrechten',
+        loadComponent: () => import('./schermen/toegangsrechten/toegangsrechten-page/toegangsrechten-page.component').then(m => m.ToegangsrechtenPageComponent),
+        canActivate: [ingelogdGuard, rolGuard('toegangsrechten')],
+        excluded: true,
+        icon: faUserShield,
+        text: 'Toegangsrechten'
+    },
+
+    {
         path: 'competenties',
         loadComponent: () => import('./schermen/competenties/competenties-page/competenties-page.component').then(m => m.CompetentiesPageComponent),
         canActivate: [ingelogdGuard, rolGuard('competenties')],
@@ -236,6 +246,7 @@ export const beheerRoutes: CustomRoute[] = [
     {path: 'agenda', loadComponent: () => import('./schermen/agenda/agenda-scherm/agenda-scherm.component').then(m => m.AgendaSchermComponent), excluded: false, icon: faCalendar, text: 'Agenda'},
     {path: 'audit', loadComponent: () => import('./schermen/audit/audit-page/audit-page.component').then(m => m.AuditPageComponent), excluded: false, icon: faWaveSquare, text: 'Audit'},
     {path: 'competenties', loadComponent: () => import('./schermen/competenties/competenties-page/competenties-page.component').then(m => m.CompetentiesPageComponent), excluded: false, icon: faGraduationCap, text: 'Competenties'},
+    {path: 'toegangsrechten', loadComponent: () => import('./schermen/toegangsrechten/toegangsrechten-page/toegangsrechten-page.component').then(m => m.ToegangsrechtenPageComponent), excluded: false, icon: faUserShield, text: 'Toegangsrechten'},
     {path: 'types', loadComponent: () => import('./schermen/types/types-page/types-page.component').then(m => m.TypesPageComponent), excluded: false, icon: faKeyboard, text: 'Types'},
     {path: 'transacties', loadComponent: () => import('./schermen/transacties/transacties-grid/transacties-grid.component').then(m => m.TransactiesGridComponent), excluded: false, icon: faEuroSign, text: 'Transacties'},
     {path: 'rapportage', loadComponent: () => import('./schermen/rapportage/rapport-scherm/rapport-scherm.component').then(m => m.RapportSchermComponent), excluded: false, icon: faFilm, text: 'Rapportage'},

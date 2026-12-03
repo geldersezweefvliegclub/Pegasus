@@ -23,12 +23,11 @@ export class TypesGroepenService {
 
     constructor() {
 
-        // We hebben misschien eerder de lidTypes opgehaald. Die gebruiken we totdat de API starts heeft opgehaald
-        if (this.storageService.ophalen('types') != null) {
-            this.typesGroepenCache = this.storageService.ophalen('typesGroepen') as HeliosTypesGroepen;
-            if (this.typesGroepenCache) {
-                this.typesGroepenStore.next(this.typesGroepenCache.dataset!)    // afvuren event met opgeslagen type dataset
-            }
+        // We hebben misschien eerder de types groepen opgehaald. Die gebruiken we totdat de API ze heeft opgehaald
+        const opgeslagen = this.storageService.ophalen<HeliosTypesGroepen>('typesGroepen');
+        if (opgeslagen) {
+            this.typesGroepenCache = opgeslagen;
+            this.typesGroepenStore.next(this.typesGroepenCache.dataset!)    // afvuren event met opgeslagen groepen dataset
         }
     }
 

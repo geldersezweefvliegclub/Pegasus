@@ -64,6 +64,10 @@ export type HeliosType = Partial<schemas['GetRefTypesResponse']>;
 export type HeliosTypes = HeliosGetObjects<HeliosType>;
 
 export type HeliosTypesGroep = HeliosInput<schemas['CreateRefTypesGroepDto']>;
+
+// Toegangsrecht: rol (of lidtype) mag een endpoint gebruiken, zie ref_permissie / Permissie in Helios.js
+export type HeliosToegangsrecht = schemas['RefPermissieDto'];
+export type HeliosToegangsrechten = HeliosGetObjects<HeliosToegangsrecht>;
 export type HeliosTypesGroepen = HeliosGetObjects<Partial<schemas['GetObjectsRefTypesGroepenResponse']>>;
 
 export type HeliosCompetenties = HeliosGetObjects<HeliosCompetentiesDataset>;

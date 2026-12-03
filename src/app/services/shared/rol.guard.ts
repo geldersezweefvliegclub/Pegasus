@@ -27,6 +27,7 @@ export const schermRechten = {
     agenda:        (r: Rechten) => !!r.isBeheerder,
     types:         (r: Rechten) => !!r.isBeheerder,
     competenties:  (r: Rechten) => !!r.isBeheerder,
+    toegangsrechten: (r: Rechten) => !!r.isBeheerder,
     rapportage:    (r: Rechten) => !!(r.isBeheerder || r.isCIMT),
     facturen:      (r: Rechten) => !!r.isBeheerder,
     transacties:   (r: Rechten) => !!(r.isBeheerder || r.isBeheerderDDWV),
