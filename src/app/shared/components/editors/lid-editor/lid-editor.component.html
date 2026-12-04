@@ -353,13 +353,22 @@
                                 }
                             </select>
                         </div>
-                        <div class="col-4">
-                            <label for="lidnummer" class="form-label"
-                                   [ngClass]="disabledClass('lidnummer')">Lidnummer</label>
-                            <input type="text" name="lidnummer" class="form-control" id="lidnummer"
-                                   [disabled]="isDisabled('lidnummer')"
-                                   [(ngModel)]="lid.LIDNR">
-                        </div>
+                        @if (toonLidNummer()) {
+                            <div class="col-4">
+                                <label for="lidnummer" class="form-label"
+                                       [ngClass]="disabledClass('lidnummer')">Lidnummer</label>
+                                @if (toonNieuwLidNummer()) {
+                                    <div>
+                                        <app-icon-button id="lidnummer" tekst="Nieuw lidnummer" [toonKlein]="false"
+                                                         btnColor="btn-primary" (btnClicked)="nieuwLidNummer()"/>
+                                    </div>
+                                } @else {
+                                    <input type="text" name="lidnummer" class="form-control" id="lidnummer"
+                                           [disabled]="isDisabled('lidnummer')"
+                                           [(ngModel)]="lid.LIDNR">
+                                }
+                            </div>
+                        }
                     </div>
                     <div class="row mt-2">
                         <div class="col-5">

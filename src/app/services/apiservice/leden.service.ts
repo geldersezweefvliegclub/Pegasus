@@ -139,6 +139,13 @@ export class LedenService {
         await this.apiService.patch('Leden/RestoreObject', {'ID': id.toString()});
     }
 
+    // Een nieuw, nog niet gebruikt lidnummer (jaar + volgnummer). Alleen voor beheerder en beheerder DDWV
+    async nieuwLidNummer(): Promise<string> {
+        const response: Response = await this.apiService.get('Leden/NieuwLidNummer');
+        const antwoord: { LIDNR: string } = await response.json();
+        return antwoord.LIDNR;
+    }
+
     public async getVerjaardagen(): Promise<HeliosVerjaardag[]> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {

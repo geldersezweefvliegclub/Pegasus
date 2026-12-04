@@ -42,6 +42,14 @@ const GOOGLE_LIDTYPES: ReadonlySet<number> = new Set([
     605,    // Veteraan
 ]);
 
+// Lidtypes van clubleden die een lidnummer van de club krijgen (jaar + volgnummer, Leden/NieuwLidNummer): de Google
+// lidtypes plus donateurs en cursisten. DDWV'ers krijgen automatisch een 90xxx nummer van Helios.js.
+const CLUB_LIDNUMMER_LIDTYPES: ReadonlySet<number> = new Set([
+    ...GOOGLE_LIDTYPES,
+    606,    // Donateur
+    611,    // Cursist
+]);
+
 @Component({
     selector: 'app-lid-editor',
     templateUrl: './lid-editor.component.html',
@@ -93,6 +101,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     private resizeSubscription: Subscription;       // Abonneer op aanpassing van window grootte (of draaien mobiel)
     private ledenAbonnement: Subscription;
     private typesAbonnement: Subscription;
+    private lidNummerVastgelegd = false;     // het lid had al een lidnummer bij het openen, zie isDisabled('lidnummer')
 
     ngOnInit(): void {
         this.onWindowResize();
@@ -156,6 +165,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             try {
                 this.ledenService.getLid(this.lidID()).then((lid: HeliosLid) => {
                     this.lid = lid;
+                    this.lidNummerVastgelegd = !!lid.LIDNR;   // debiteurnummer in e-Boekhouden, mag nooit meer wijzigen
                     this.lid.GMAIL_VOORKEUR ??= false;    // de voorkeur mag nooit leeg zijn, standaard het gewone email adres
 
                     // gebruik twee locale variable voor datum ingave
@@ -205,6 +215,27 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     // zodat ze in de testomgeving ingesteld kunnen worden
     protected toonGoogle(lidType: number | null | undefined): boolean {
         return !this.googleIngeschakeld || !this.lokaalAccount(lidType);
+    }
+
+    // Knop voor een nieuw lidnummer: alleen als het lidnummer leeg is, voor clubleden, en als je het lidnummer mag wijzigen
+    protected toonNieuwLidNummer(): boolean {
+        return !this.lid.LIDNR && CLUB_LIDNUMMER_LIDTYPES.has(this.lid.LIDTYPE_ID as number) && !this.isDisabled('lidnummer');
+    }
+
+    // Het veld lidnummer verbergen als het leeg is en er geen knop is om er een te maken
+    protected toonLidNummer(): boolean {
+        return !!this.lid.LIDNR || this.toonNieuwLidNummer();
+    }
+
+    // Vraag een nieuw lidnummer op bij Helios.js en zet het in het formulier; het wordt pas bij opslaan bewaard
+    protected nieuwLidNummer(): void {
+        this.ledenService.nieuwLidNummer().then((lidnr) => {
+            this.lid.LIDNR = lidnr;
+            this.error = undefined;
+        }).catch(e => {
+            this.success = undefined;
+            this.error = e;
+        });
     }
 
     // opslaan van starts
@@ -391,8 +422,17 @@ export class LidEditorComponent implements OnInit, OnDestroy {
                     return false;
                 break;
             }
+            case 'lidnummer': {
+                // het lidnummer is het debiteurnummer in e-Boekhouden: een eenmaal gegeven nummer mag nooit wijzigen
+                if (this.lidNummerVastgelegd) {
+                    return true;
+                }
+                if (ui?.isBeheerder || ui?.isBeheerderDDWV) {
+                    return false;
+                }
+                break;
+            }
             case 'gebruiker':
-            case 'lidnummer':
             case 'lidmaatschap': {
                 if (ui?.isBeheerder || ui?.isBeheerderDDWV) {
                     return false;

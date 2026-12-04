@@ -467,7 +467,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/Leden/nieuwLidNummer": {
+    "/Leden/NieuwLidNummer": {
         parameters: {
             query?: never;
             header?: never;
