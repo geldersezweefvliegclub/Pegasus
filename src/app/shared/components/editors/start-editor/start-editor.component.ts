@@ -36,6 +36,9 @@ import { NgClass } from '@angular/common';
 import { LidInvoerComponent } from './lid-invoer/lid-invoer.component';
 import { LoaderComponent } from '../../loader/loader.component';
 
+// Vliegveld "Elders ..." (ref_types groep 9 Vliegvelden): een vlucht die niet op een eigen veld gemaakt is
+const VELD_ELDERS = 904;
+
 @Component({
     selector: 'app-start-editor',
     templateUrl: './start-editor.component.html',
@@ -724,6 +727,11 @@ export class StartEditorComponent implements OnInit, OnDestroy {
             return false;
         }
 
+        // Vlucht op een ander veld (Elders): de inzittende hoeft geen instructeur van de club te zijn
+        if (this.isElders()) {
+            return true;
+        }
+
         // De inzittende moet wel een instructeur zijn
         if (this.start.INZITTENDE_ID) {
             const inzittende = this.leden.find(lid => lid.ID == this.start.INZITTENDE_ID) as HeliosLedenDataset;
@@ -735,8 +743,17 @@ export class StartEditorComponent implements OnInit, OnDestroy {
         return false;
     }
 
+    // Is de vlucht op een ander veld gemaakt (Elders)? Dan gelden de controles op een instructeur van de club niet
+    protected isElders(): boolean {
+        return this.start.VELD_ID === VELD_ELDERS;
+    }
+
     // Kan de vlucht een instructie vlucht zijn? Instrcuteur moet dan achterin
     protected kanInstructieVluchtZijn() {
+        // vlucht op een ander veld (Elders): de instructeur hoeft geen instructeur van de club te zijn
+        if (this.isElders()) {
+            return true;
+        }
         const inzittende = this.leden.find(lid => lid.ID == this.start.INZITTENDE_ID) as HeliosLedenDataset;
         if (!inzittende) {
             return true;            // Inzittende is niet ingevoerd, laten we checkbox maar tonen

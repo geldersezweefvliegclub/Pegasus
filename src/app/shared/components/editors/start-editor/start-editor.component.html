@@ -138,10 +138,10 @@
                                                 [disabled]="isVerwijderMode || isRestoreMode || ((VliegerID() === start.INZITTENDE_ID && (VliegerID() ?? 0) > 0) && !magAltijdWijzigen)"
                                                 [aanwezig]="aanwezigLeden"
                                                 [excludeLidTypes]="exclLidtypeAlsInzittende"
-                                                [alleenInstructeurs]="!!start.INSTRUCTIEVLUCHT"
+                                                [alleenInstructeurs]="!!start.INSTRUCTIEVLUCHT && !isElders()"
                                                 [leden]="leden"
                                                 (LidChanged)="inzittendeGeselecteerd($event)"
-                                                [uitleg]="start.INSTRUCTIEVLUCHT ? alleenInstructeurs : undefined"
+                                                [uitleg]="start.INSTRUCTIEVLUCHT && !isElders() ? alleenInstructeurs : undefined"
                                 />
                             </div>
                             @if (toonWaarschuwing && start.INSTRUCTIEVLUCHT) {
