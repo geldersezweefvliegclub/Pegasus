@@ -1,6 +1,5 @@
 <app-error [error]='error'/>
 <app-success [success]='success'/>
-<app-transactie-editor [toonLidSelectie]='false'/>
 
 <ng-template #alleenPAX>
     Alleen vliegers met passagersbevoegdheid mogen deze vlucht uitvoeren.
@@ -100,14 +99,6 @@
                                                 (LidChanged)="vliegerGeselecteerd($event)"
                                                 [uitleg]="start.PAX ? alleenPAX : undefined"
                                 />
-                                @if (toonTranactieKnop) {
-                                    <div class="ms-2 d-flex align-items-end">
-                                        <app-icon-button id="ddwvPiloot" class="toolbarBtn" style="color: white"
-                                                         iconNaam="fas EuroSign"
-                                                         (btnClicked)="toonTransactieEditor(start.VLIEGER_ID!)"
-                                                         btnColor='euroBtn'/>
-                                    </div>
-                                }
                             </div>
                             @if (toonWaarschuwing && !start.INSTRUCTIEVLUCHT) {
                                 <div class="flex-row cssWarning">
@@ -152,14 +143,6 @@
                                                 (LidChanged)="inzittendeGeselecteerd($event)"
                                                 [uitleg]="start.INSTRUCTIEVLUCHT ? alleenInstructeurs : undefined"
                                 />
-                                @if (toonTranactieKnop) {
-                                    <div class="ms-2 d-flex align-items-end">
-                                        <app-icon-button id="ddwvInzittende" class="toolbarBtn" style="color: white"
-                                                         iconNaam="fas EuroSign"
-                                                         (btnClicked)="toonTransactieEditor(start.INZITTENDE_ID!)"
-                                                         btnColor='euroBtn'/>
-                                    </div>
-                                }
                             </div>
                             @if (toonWaarschuwing && start.INSTRUCTIEVLUCHT) {
                                 <div class="flex-row cssWarning">

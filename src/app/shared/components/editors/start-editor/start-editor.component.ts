@@ -26,7 +26,6 @@ import { LoginService } from '../../../../services/apiservice/login.service';
 import { PegasusConfigService } from '../../../../services/shared/pegasus-config.service';
 import { NgbDate, NgbDateParserFormatter, NgbInputDatepicker } from '@ng-bootstrap/ng-bootstrap';
 import { NgbDateFRParserFormatter } from '../../../ngb-date-fr-parser-formatter';
-import { TransactieEditorComponent } from '../transactie-editor/transactie-editor.component';
 import { DienstenService } from '../../../../services/apiservice/diensten.service';
 import { RoosterService } from '../../../../services/apiservice/rooster.service';
 import { ErrorComponent } from '../../error/error.component';
@@ -42,7 +41,7 @@ import { LoaderComponent } from '../../loader/loader.component';
     templateUrl: './start-editor.component.html',
     styleUrls: ['./start-editor.component.scss'],
     providers: [{ provide: NgbDateParserFormatter, useClass: NgbDateFRParserFormatter }],
-    imports: [ErrorComponent, SuccessComponent, TransactieEditorComponent, ModalComponent, IconButtonComponent, NgbInputDatepicker, FormsModule, NgClass, VliegtuigInvoerComponent, LidInvoerComponent, LoaderComponent]
+    imports: [ErrorComponent, SuccessComponent, ModalComponent, IconButtonComponent, NgbInputDatepicker, FormsModule, NgClass, VliegtuigInvoerComponent, LidInvoerComponent, LoaderComponent]
 })
 
 export class StartEditorComponent implements OnInit, OnDestroy {
@@ -51,7 +50,6 @@ export class StartEditorComponent implements OnInit, OnDestroy {
 
     // variablen in html formulier
     protected start: HeliosStart & Pick<HeliosStartDataset, 'DAGNUMMER'> = {};      // DAGNUMMER alleen om te tonen, bepaalt Helios.js zelf
-    protected toonTranactieKnop = false;        // Moet de transactie editor geopend kunnen worden?
     protected toonVliegerNaam = false;
     protected toonInzittendeNaam = 0;             // 0, naam hoeft niet ingevoerd te worden
 
@@ -108,7 +106,6 @@ export class StartEditorComponent implements OnInit, OnDestroy {
     private readonly aanwezigVliegtuigenService = inject(AanwezigVliegtuigService);
     private readonly popup = viewChild.required(ModalComponent);
     private readonly vliegtuigInvoerComponent = viewChild.required(VliegtuigInvoerComponent);
-    private readonly transactieEditor = viewChild.required(TransactieEditorComponent);
 
     private typesAbonnement: Subscription;
     private startMethodeTypes: HeliosType[];
@@ -123,7 +120,6 @@ export class StartEditorComponent implements OnInit, OnDestroy {
 
         if (ui?.isBeheerder || ui?.isBeheerderDDWV) {
             this.minDatum = DateTime.fromObject({year: this.vandaag.year-1, month:1, day:1})
-            this.toonTranactieKnop = true;
         }
         else {
             this.minDatum = this.vandaag.plus({days: -1 * this.configService.maxZelfEditDagen()});
@@ -858,10 +854,5 @@ export class StartEditorComponent implements OnInit, OnDestroy {
                 }
             })
         }
-    }
-
-    // open de transactie om sleep of 3e lierstart strippen te afschrijven
-    protected toonTransactieEditor(VLIEGER_ID: number) {
-       this.transactieEditor().openPopup(VLIEGER_ID, this.start.DATUM ?? undefined)
     }
 }
