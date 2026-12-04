@@ -232,9 +232,11 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
         })
     }
 
+    // Mag de melding behandelen (status, technicus, afgehandeld): gelijk aan Journaal.UpdateObject in Helios.js.
+    // Via Userinfo, zodat ook rollen uit ROLLEN_ID meetellen en niet alleen de oude booleans van het lid
     protected superGebruiker() {
-        const ui = this.loginService.userInfo?.LidData;
-        return (ui?.BEHEERDER || ui?.CIMT || ui?.INSTRUCTEUR || ui?.TECHNICUS) ? true : false;
+        const ui = this.loginService.userInfo?.Userinfo;
+        return !!(ui?.isBeheerder || ui?.isCIMT || ui?.isInstructeur || ui?.isTechnicus);
     }
 
     protected opslaanDisabled(): boolean {

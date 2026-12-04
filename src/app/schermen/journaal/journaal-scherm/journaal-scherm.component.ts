@@ -269,7 +269,7 @@ export class JournaalSchermComponent implements OnInit, OnDestroy {
         }
         else {
 
-            this.magVerwijderen = !!(ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isCIMT);
+            this.magVerwijderen = !!(ui?.isBeheerder || ui?.isTechnicus);   // gelijk aan Journaal.DeleteObject in Helios.js
             this.magWijzigen = !ui?.isDDWV;
             this.magExporten = !ui?.isDDWV;
         }
