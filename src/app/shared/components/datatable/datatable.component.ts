@@ -1,6 +1,7 @@
-import { Component, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
+import { Component, NgZone, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
 import {
     ColDef,
+    ColumnResizedEvent,
     GridApi,
     GridOptions,
     GridReadyEvent,
@@ -9,14 +10,17 @@ import {
     RowSelectedEvent,
 } from 'ag-grid-community';
 import { SharedService } from '../../../services/shared/shared.service';
+import { StorageService } from '../../../services/storage/storage.service';
 import { Subscription } from 'rxjs';
 import { AgGridAngular } from 'ag-grid-angular';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faRotateLeft, IconDefinition } from '@fortawesome/free-solid-svg-icons';
 
 @Component({
     selector: 'app-datatable',
     templateUrl: './datatable.component.html',
     styleUrls: ['./datatable.component.scss'],
-    imports: [AgGridAngular]
+    imports: [AgGridAngular, FaIconComponent]
 })
 export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     readonly columnDefs = input<ColDef[]>([]);
@@ -38,6 +42,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     readonly rowSelected = output<RowSelectedEvent>();
 
     // variablen in html formulier
+    protected readonly resetIcon: IconDefinition = faRotateLeft;
     protected options: GridOptions = {
         theme: 'legacy',
         rowHeight: 40,
@@ -47,6 +52,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         pagination: true,
         onRowDoubleClicked: this.onRowDoubleClicked.bind(this),
         onRowClicked: this.onRowSelected.bind(this),
+        onColumnResized: this.onColumnResized.bind(this),
         defaultColDef: {
             resizable: true,
             flex: 1
@@ -57,11 +63,14 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         autoHeight: this.autoHeight(),
         filter: 'agTextColumnFilter', // use 'text' leden-filter by default
     };
+    protected heeftEigenBreedtes = false;          // de gebruiker heeft kolombreedtes aangepast, toon de resetknop
     protected noRowsTemplate;
     protected loadingTemplate;
 
     // private variable voor ts script
     private readonly sharedService = inject(SharedService);
+    private readonly storageService = inject(StorageService);
+    private readonly zone = inject(NgZone);
 
     private api: GridApi | undefined;
     private columnStateTimer: number | null = null;
@@ -125,6 +134,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
 
         if (this.api) {
             this.api.setGridOption("columnDefs", this.columnDefs());
+            this.zetKolomBreedtes();
             this.api.setGridOption("rowData", this.rowData());
 
             if (Object.prototype.hasOwnProperty.call(changes, "loading")) {
@@ -147,7 +157,8 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         this.api = ready.api;
 
         this.api!.setGridOption("columnDefs", this.columnDefs());
-        this.api!.sizeColumnsToFit()
+        this.zetKolomBreedtes();
+        this.sizeColumnsToFit();
 
         this.columnStateTimer = window.setInterval(() => {
             this.sizeColumnsToFit()
@@ -155,7 +166,9 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     }
 
     private sizeColumnsToFit() {
-        if (this.api) {
+        // heeft de gebruiker zelf kolommen breder of smaller gemaakt, dan die breedtes houden; de overige kolommen
+        // vullen met flex de rest van de breedte
+        if (this.api && !this.kolomBreedtes()) {
             if (this.sizeToFit()) {
                 this.api.sizeColumnsToFit();
             }
@@ -163,6 +176,61 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
                 this.api.autoSizeAllColumns(false);
             }
         }
+    }
+
+    // De gebruiker heeft een kolom breder of smaller gemaakt: onthoud de breedte, per grid, lokaal in de browser
+    private onColumnResized(event: ColumnResizedEvent) {
+        if (!event.finished || event.source !== 'uiColumnResized' || !event.columns) {
+            return;
+        }
+        const breedtes = this.kolomBreedtes() ?? {};
+        for (const kolom of event.columns) {
+            breedtes[kolom.getColId()] = kolom.getActualWidth();
+        }
+        // ag-grid roept dit buiten de Angular zone aan; in de zone zodat de resetknop direct verschijnt
+        this.zone.run(() => this.heeftEigenBreedtes = true);
+        try {
+            this.storageService.opslaan(this.kolomBreedteSleutel(), breedtes, -1);   // -1 = blijft bewaard
+        } catch {
+            // geen opslag in de browser beschikbaar (bijv. privé venster), dan alleen voor deze sessie
+        }
+    }
+
+    // Resetknop: vergeet de eigen kolombreedtes en zet de kolommen terug zoals de schermcode ze definieert
+    protected resetKolomBreedtes() {
+        try {
+            this.storageService.verwijder(this.kolomBreedteSleutel());
+        } catch {
+            // geen opslag in de browser beschikbaar
+        }
+        this.heeftEigenBreedtes = false;
+        if (this.api) {
+            this.api.resetColumnState();
+            this.sizeColumnsToFit();
+        }
+    }
+
+    // Zet de onthouden kolombreedtes; een kolom met een eigen breedte doet niet meer mee met flex
+    private zetKolomBreedtes() {
+        const breedtes = this.kolomBreedtes();
+        this.heeftEigenBreedtes = !!breedtes;
+        if (this.api && breedtes) {
+            this.api.applyColumnState({
+                state: Object.entries(breedtes).map(([colId, width]) => ({colId, width, flex: null}))
+            });
+        }
+    }
+
+    private kolomBreedtes(): Record<string, number> | null {
+        try {
+            return this.storageService.ophalen<Record<string, number>>(this.kolomBreedteSleutel());
+        } catch {
+            return null;
+        }
+    }
+
+    private kolomBreedteSleutel(): string {
+        return `kolombreedte-${this.id()}`;
     }
 
     private onRowDoubleClicked(event: RowDoubleClickedEvent) {

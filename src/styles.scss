@@ -102,6 +102,12 @@ input.ng-dirty.ng-invalid {
   padding-right: 5px !important;
 }
 
+// de kolomkoppen zijn laag (headerHeight 20px); het label is daardoor maar 10px hoog en knipte de onderkant van
+// de tekst af (staarten van g, j, p). De tekst mag buiten het label lopen, binnen de kop is ruimte genoeg
+.ag-theme-material .ag-header-cell-label {
+  overflow: visible;
+}
+
 
 .card-body {
   padding-bottom: 0.5rem;
