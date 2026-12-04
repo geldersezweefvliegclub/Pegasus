@@ -1,6 +1,7 @@
 {
   "name": "pegasus",
   "version": "0.0.1",
+  "license": "MIT",
   "scripts": {
     "proxy": "ng serve --proxy-config proxy.conf.json",
     "types": "openapi-typescript http://localhost:3000/swagger.yaml --default-non-nullable false --output src/app/types/generated/HeliosJs.ts",
