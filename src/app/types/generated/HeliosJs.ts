@@ -4657,6 +4657,7 @@ export interface components {
             isStarttoren: boolean;
             isRapporteur: boolean;
             isDDWVCrew: boolean;
+            isTechnicus: boolean;
             isAangemeld: boolean;
             isClubVlieger: boolean;
             isDDWV: boolean;

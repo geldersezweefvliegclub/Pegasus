@@ -83,6 +83,10 @@ export class VliegtuigEditorComponent  implements  OnInit, OnDestroy {
     }
 
     openPopup(vliegtuig: HeliosVliegtuigenDataset | null) {
+        // clubkist aan of uit zetten mag alleen de beheerder of een technicus, zelfde regel als Helios.js
+        const rollen = this.loginService.userInfo?.Userinfo;
+        this.magClubkistWijzigen = (rollen?.isBeheerder || rollen?.isTechnicus) ?? false;
+
         if (vliegtuig) {
             // vul alvast de editor met starts uit het grid
             this.vliegtuig = {
@@ -112,7 +116,6 @@ export class VliegtuigEditorComponent  implements  OnInit, OnDestroy {
             // Foutieve invoer kan opgelost worden in toren of door beheerder
             const ui = this.loginService.userInfo?.Userinfo;
             this.magWijzigen = !!(ui?.isBeheerder || ui?.isStarttoren);
-            this.magClubkistWijzigen = (ui?.isBeheerder || ui?.isCIMT) ?? false;
         } else {
             this.formTitel = 'Vliegtuig aanmaken';
             this.vliegtuig = {};

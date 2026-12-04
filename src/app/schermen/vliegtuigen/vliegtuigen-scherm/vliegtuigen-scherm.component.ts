@@ -324,7 +324,8 @@ export class VliegtuigenSchermComponent implements OnInit, OnDestroy {
                     if (ui?.isBeheerder || v.CLUBKIST) {
                         v.toonLogboek = true;   // alle logboeken zichtbaar voor beheerder, logboek voor clubkisten zijn openbaar
                     }
-                    v.magWijzigen = (ui?.isBeheerder || !v.CLUBKIST) ? true : false;
+                    // een clubkist mag alleen de beheerder of een technicus wijzigen
+                    v.magWijzigen = (ui?.isBeheerder || ui?.isTechnicus || !v.CLUBKIST) ? true : false;
                 });
                 this.laatste6Mnd();
 
