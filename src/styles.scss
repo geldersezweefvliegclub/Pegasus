@@ -526,3 +526,8 @@ body > .ng-dropdown-panel,
 body > ngb-datepicker {
   z-index: 1060;
 }
+
+// een versleepte regel (Angular CDK drag and drop) hangt aan <body>; boven een popup (modal, z-index 1055) houden
+.cdk-drag-preview {
+  z-index: 1100 !important;
+}

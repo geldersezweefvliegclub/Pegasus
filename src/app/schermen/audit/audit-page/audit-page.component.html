@@ -3,13 +3,11 @@
 
 <app-pegasus-card class="scherm-vullend" titel="Audit"
                   subtitel="Een overzicht van alle wijzigingen"
-                  [icon]="iconCardIcon"
-                  [exportEnabled]="this.magExporten"
-                  (Exporting)="exportDataset()">
+                  [icon]="iconCardIcon">
     <div class="box scherm-kolom">
         <div class="d-flex scroll-vlak">
             <div class="col-9 h-100">
-                <app-datatable id='auditgrid'
+                <app-datatable [exportEnabled]="this.magExporten" (exporteren)="exportDataset()" id='auditgrid'
                         [rowData]="data"
                         [columnDefs]="dataColumns"
                         [frameworkComponents]="frameworkComponents"

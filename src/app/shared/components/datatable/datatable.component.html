@@ -9,10 +9,46 @@
             [overlayLoadingTemplate]="loadingTemplate"
             [overlayNoRowsTemplate]="noRowsTemplate"
                      (gridReady)='gridReady($event)'/>
-    @if (heeftEigenBreedtes) {
-        <button type="button" class="reset-breedte" title="Standaard kolombreedtes"
-                aria-label="Standaard kolombreedtes" (click)="resetKolomBreedtes()">
-            <fa-icon [icon]="resetIcon"/>
+
+    <!-- menu van het grid, rechts in de kolomkoppen -->
+    <div ngbDropdown class="grid-menu" placement="bottom-end" container="body">
+        <button type="button" class="grid-menu-knop" ngbDropdownToggle title="Kolommen en export"
+                aria-label="Kolommen en export">
+            <fa-icon [icon]="menuIcon"/>
         </button>
-    }
+        <div ngbDropdownMenu>
+            <button type="button" ngbDropdownItem [disabled]="!heeftEigenIndeling" (click)="resetKolommen()">
+                Standaard kolommen
+            </button>
+            <button type="button" ngbDropdownItem (click)="openKolomKiezer()">Kolommen kiezen</button>
+            @if (exportEnabled()) {
+                <div class="dropdown-divider"></div>
+                <button type="button" ngbDropdownItem (click)="exporteer()">Exporteren naar Excel</button>
+            }
+        </div>
+    </div>
+
 </div>
+
+<!-- kolommen kiezen: tonen ja/nee en de volgorde met drag and drop -->
+<app-modal titel="Kolommen kiezen" [scrollable]="true">
+    <div body>
+        <p class="kiezer-uitleg">Vink aan welke kolommen je wilt zien. Sleep een kolom aan het handvat om de volgorde
+            te wijzigen.</p>
+        <div class="kiezer-lijst" cdkDropList (cdkDropListDropped)="kolomVerplaatst($event)">
+            @for (kolom of kiezerKolommen; track kolom.colId) {
+                <div class="kiezer-regel" cdkDrag cdkDragLockAxis="y">
+                    <span class="handvat" cdkDragHandle title="Slepen om te verplaatsen">
+                        <fa-icon [icon]="sleepIcon"/>
+                    </span>
+                    <input class="form-check-input" type="checkbox" [id]="id() + '-kolom-' + kolom.colId"
+                           [checked]="kolom.zichtbaar" (change)="zetZichtbaar(kolom.colId, !kolom.zichtbaar)">
+                    <label class="naam" [for]="id() + '-kolom-' + kolom.colId">{{ kolom.naam }}</label>
+                </div>
+            }
+        </div>
+    </div>
+    <div footer class="d-flex justify-content-end w-100">
+        <button type="button" class="btn btn-primary" (click)="sluitKolomKiezer()">Sluiten</button>
+    </div>
+</app-modal>

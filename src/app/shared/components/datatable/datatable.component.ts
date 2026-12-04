@@ -1,7 +1,10 @@
-import { Component, NgZone, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
+import { Component, NgZone, viewChild, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
 import {
     ColDef,
+    ColumnMovedEvent,
     ColumnResizedEvent,
+    ColumnState,
+    ColumnVisibleEvent,
     GridApi,
     GridOptions,
     GridReadyEvent,
@@ -14,13 +17,16 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { Subscription } from 'rxjs';
 import { AgGridAngular } from 'ag-grid-angular';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faRotateLeft, IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faGripVertical, IconDefinition } from '@fortawesome/free-solid-svg-icons';
+import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList, moveItemInArray } from '@angular/cdk/drag-drop';
+import { ModalComponent } from '../modal/modal.component';
+import { NgbDropdown, NgbDropdownItem, NgbDropdownMenu, NgbDropdownToggle } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-datatable',
     templateUrl: './datatable.component.html',
     styleUrls: ['./datatable.component.scss'],
-    imports: [AgGridAngular, FaIconComponent]
+    imports: [AgGridAngular, FaIconComponent, NgbDropdown, NgbDropdownToggle, NgbDropdownMenu, NgbDropdownItem, ModalComponent, CdkDropList, CdkDrag, CdkDragHandle]
 })
 export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     readonly columnDefs = input<ColDef[]>([]);
@@ -40,9 +46,13 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     readonly rowId = input<string>();
     readonly rowDoubleClicked = output<RowDoubleClickedEvent>();
     readonly rowSelected = output<RowSelectedEvent>();
+    // export naar Excel in het menu van het grid. Het scherm doet de export zelf (soms eerst met een keuze)
+    readonly exportEnabled = input(false);
+    readonly exporteren = output<void>();
 
     // variablen in html formulier
-    protected readonly resetIcon: IconDefinition = faRotateLeft;
+    protected readonly menuIcon: IconDefinition = faBars;
+    protected readonly sleepIcon: IconDefinition = faGripVertical;
     protected options: GridOptions = {
         theme: 'legacy',
         rowHeight: 40,
@@ -52,7 +62,9 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         pagination: true,
         onRowDoubleClicked: this.onRowDoubleClicked.bind(this),
         onRowClicked: this.onRowSelected.bind(this),
-        onColumnResized: this.onColumnResized.bind(this),
+        onColumnResized: this.onKolomGewijzigd.bind(this),
+        onColumnMoved: this.onKolomGewijzigd.bind(this),
+        onColumnVisible: this.onKolomGewijzigd.bind(this),
         defaultColDef: {
             resizable: true,
             flex: 1
@@ -63,7 +75,8 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         autoHeight: this.autoHeight(),
         filter: 'agTextColumnFilter', // use 'text' leden-filter by default
     };
-    protected heeftEigenBreedtes = false;          // de gebruiker heeft kolombreedtes aangepast, toon de resetknop
+    protected heeftEigenIndeling = false;          // de gebruiker heeft de kolommen aangepast (breedte, volgorde, zichtbaar)
+    protected kiezerKolommen: { colId: string, naam: string, zichtbaar: boolean }[] = [];
     protected noRowsTemplate;
     protected loadingTemplate;
 
@@ -71,6 +84,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     private readonly sharedService = inject(SharedService);
     private readonly storageService = inject(StorageService);
     private readonly zone = inject(NgZone);
+    private readonly kiezer = viewChild.required(ModalComponent);
 
     private api: GridApi | undefined;
     private columnStateTimer: number | null = null;
@@ -134,7 +148,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
 
         if (this.api) {
             this.api.setGridOption("columnDefs", this.columnDefs());
-            this.zetKolomBreedtes();
+            this.zetKolomIndeling();
             this.api.setGridOption("rowData", this.rowData());
 
             if (Object.prototype.hasOwnProperty.call(changes, "loading")) {
@@ -156,8 +170,13 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         console.log(this.id(), "grid ready")
         this.api = ready.api;
 
+        try {
+            this.storageService.verwijder(`kolombreedte-${this.id()}`);   // oude opslag van alleen de breedtes
+        } catch {
+            // geen opslag in de browser beschikbaar
+        }
         this.api!.setGridOption("columnDefs", this.columnDefs());
-        this.zetKolomBreedtes();
+        this.zetKolomIndeling();
         this.sizeColumnsToFit();
 
         this.columnStateTimer = window.setInterval(() => {
@@ -168,7 +187,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     private sizeColumnsToFit() {
         // heeft de gebruiker zelf kolommen breder of smaller gemaakt, dan die breedtes houden; de overige kolommen
         // vullen met flex de rest van de breedte
-        if (this.api && !this.kolomBreedtes()) {
+        if (this.api && !this.kolomIndeling()) {
             if (this.sizeToFit()) {
                 this.api.sizeColumnsToFit();
             }
@@ -178,59 +197,124 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         }
     }
 
-    // De gebruiker heeft een kolom breder of smaller gemaakt: onthoud de breedte, per grid, lokaal in de browser
-    private onColumnResized(event: ColumnResizedEvent) {
-        if (!event.finished || event.source !== 'uiColumnResized' || !event.columns) {
+    // Menu: zet de kolommen terug zoals het scherm ze definieert (breedte, volgorde en welke kolommen zichtbaar zijn)
+    protected resetKolommen() {
+        try {
+            this.storageService.verwijder(this.kolomIndelingSleutel());
+        } catch {
+            // geen opslag in de browser beschikbaar
+        }
+        this.heeftEigenIndeling = false;
+        if (this.api) {
+            this.api.resetColumnState();
+            this.sizeColumnsToFit();
+        }
+        this.vulKiezer();
+    }
+
+    // Menu: open de popup om kolommen te tonen of te verbergen en de volgorde te wijzigen
+    protected openKolomKiezer() {
+        this.vulKiezer();
+        this.kiezer().open();
+    }
+
+    protected sluitKolomKiezer() {
+        this.kiezer().close();
+    }
+
+    // Kolomkiezer: kolom tonen of verbergen
+    protected zetZichtbaar(colId: string, zichtbaar: boolean) {
+        if (!this.api) {
             return;
         }
-        const breedtes = this.kolomBreedtes() ?? {};
-        for (const kolom of event.columns) {
-            breedtes[kolom.getColId()] = kolom.getActualWidth();
+        this.api.setColumnsVisible([colId], zichtbaar);
+        this.opslaanKolomIndeling();
+        this.vulKiezer();
+    }
+
+    // Kolomkiezer: een kolom is versleept naar een andere plaats; de kolommen in het grid krijgen dezelfde volgorde.
+    // Knoppenkolommen staan niet in de lijst en blijven vastgezet (pinned) aan de linkerkant
+    protected kolomVerplaatst(event: CdkDragDrop<unknown>) {
+        if (!this.api || event.previousIndex === event.currentIndex) {
+            return;
         }
-        // ag-grid roept dit buiten de Angular zone aan; in de zone zodat de resetknop direct verschijnt
-        this.zone.run(() => this.heeftEigenBreedtes = true);
+        moveItemInArray(this.kiezerKolommen, event.previousIndex, event.currentIndex);
+        this.api.applyColumnState({
+            state: this.kiezerKolommen.map(k => ({colId: k.colId})),
+            applyOrder: true
+        });
+        this.opslaanKolomIndeling();
+    }
+
+    // Menu: export naar Excel; het scherm bepaalt hoe
+    protected exporteer() {
+        this.exporteren.emit();
+    }
+
+    // De gebruiker heeft in het grid een kolom versleept, breder/smaller gemaakt of weggesleept: onthoud de indeling.
+    // Wijzigingen door de code zelf (source 'api', 'flex', 'sizeColumnsToFit' e.d.) tellen niet mee
+    private onKolomGewijzigd(event: ColumnResizedEvent | ColumnMovedEvent | ColumnVisibleEvent) {
+        if (!event.source.startsWith('ui') || ('finished' in event && !event.finished)) {
+            return;
+        }
+        this.opslaanKolomIndeling();
+    }
+
+    // Bewaar breedte, volgorde en zichtbaarheid van de kolommen, per grid, lokaal in de browser. Alleen kolommen met
+    // een veld: knoppenkolommen (verwijderen, herstellen, icons) hebben geen vaste sleutel en komen en gaan
+    private opslaanKolomIndeling() {
+        if (!this.api) {
+            return;
+        }
+        const state = this.api.getColumnState().filter(k => this.isDataKolom(k.colId));
+        // ag-grid roept dit soms buiten de Angular zone aan; in de zone zodat het menu direct bijgewerkt is
+        this.zone.run(() => this.heeftEigenIndeling = true);
         try {
-            this.storageService.opslaan(this.kolomBreedteSleutel(), breedtes, -1);   // -1 = blijft bewaard
+            this.storageService.opslaan(this.kolomIndelingSleutel(), state, -1);   // -1 = blijft bewaard
         } catch {
             // geen opslag in de browser beschikbaar (bijv. privé venster), dan alleen voor deze sessie
         }
     }
 
-    // Resetknop: vergeet de eigen kolombreedtes en zet de kolommen terug zoals de schermcode ze definieert
-    protected resetKolomBreedtes() {
-        try {
-            this.storageService.verwijder(this.kolomBreedteSleutel());
-        } catch {
-            // geen opslag in de browser beschikbaar
-        }
-        this.heeftEigenBreedtes = false;
-        if (this.api) {
-            this.api.resetColumnState();
-            this.sizeColumnsToFit();
+    // Zet de onthouden kolomindeling terug, na het zetten van de kolommen door het scherm
+    private zetKolomIndeling() {
+        const state = this.kolomIndeling();
+        this.heeftEigenIndeling = !!state;
+        if (this.api && state) {
+            this.api.applyColumnState({state, applyOrder: true});
         }
     }
 
-    // Zet de onthouden kolombreedtes; een kolom met een eigen breedte doet niet meer mee met flex
-    private zetKolomBreedtes() {
-        const breedtes = this.kolomBreedtes();
-        this.heeftEigenBreedtes = !!breedtes;
-        if (this.api && breedtes) {
-            this.api.applyColumnState({
-                state: Object.entries(breedtes).map(([colId, width]) => ({colId, width, flex: null}))
-            });
-        }
-    }
-
-    private kolomBreedtes(): Record<string, number> | null {
+    private kolomIndeling(): ColumnState[] | null {
         try {
-            return this.storageService.ophalen<Record<string, number>>(this.kolomBreedteSleutel());
+            return this.storageService.ophalen<ColumnState[]>(this.kolomIndelingSleutel());
         } catch {
             return null;
         }
     }
 
-    private kolomBreedteSleutel(): string {
-        return `kolombreedte-${this.id()}`;
+    private kolomIndelingSleutel(): string {
+        return `kolommen-${this.id()}`;
+    }
+
+    // de kolommen in de kiezer: alle kolommen met een veld, in de huidige volgorde
+    private vulKiezer() {
+        if (!this.api) {
+            this.kiezerKolommen = [];
+            return;
+        }
+        this.kiezerKolommen = this.api.getAllGridColumns()
+            .filter(c => this.isDataKolom(c.getColId()))
+            .map(c => ({
+                colId: c.getColId(),
+                naam: c.getColDef().headerName || c.getColId(),
+                zichtbaar: c.isVisible()
+            }));
+    }
+
+    private isDataKolom(colId: string): boolean {
+        const def = this.api?.getColumn(colId)?.getColDef();
+        return !!def?.field;
     }
 
     private onRowDoubleClicked(event: RowDoubleClickedEvent) {

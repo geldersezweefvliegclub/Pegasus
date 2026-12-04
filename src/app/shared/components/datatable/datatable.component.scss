@@ -1,19 +1,22 @@
 @use "../../../../variables" as *;
 
-// het grid met daar bovenop, rechts in de kolomkoppen, de knop om de kolombreedtes terug te zetten
+// het grid met daar bovenop, rechts in de kolomkoppen, het menu (kolommen en export)
 .grid-houder {
   position: relative;
   width: 100%;
   height: 100%;
 }
 
-.reset-breedte {
+// de kolomkoppen beginnen bovenaan de houder (het grid staat met mt-n2 hoger, maar dat deel valt buiten het
+// scroll-vlak) en zijn 20px hoog (headerHeight) plus 1px onderrand: de knop vult de kop, onderkant op de lijn
+.grid-menu {
   position: absolute;
-  // de kolomkoppen beginnen bovenaan de houder (het grid staat met mt-n2 hoger, maar dat deel valt buiten het
-  // scroll-vlak) en zijn 20px hoog (headerHeight) plus 1px onderrand: de knop vult de kop, onderkant op de lijn
   top: 0;
   right: 0;
   z-index: 10;              // boven het grid
+}
+
+.grid-menu-knop {
   width: 21px;              // vierkant
   height: 21px;
   padding: 0;
@@ -26,8 +29,60 @@
   color: #fff;
   background-color: getColor('primary');
   cursor: pointer;
+
+  &::after {
+    display: none;          // geen pijltje van bootstrap (dropdown-toggle)
+  }
+
+  &:hover {
+    opacity: 0.85;
+  }
 }
 
-.reset-breedte:hover {
-  opacity: 0.85;
+// kolommen kiezen (in een popup): een regel per kolom, te verslepen aan het handvat
+.kiezer-uitleg {
+  color: #666;
+  font-size: 13px;
+}
+
+.kiezer-lijst {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.kiezer-regel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  background-color: #fff;
+  border-bottom: 1px solid #eee;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .form-check-input {
+    margin-top: 0;
+    flex: none;
+  }
+
+  .naam {
+    flex: 1 1 auto;
+    cursor: pointer;
+  }
+}
+
+.handvat {
+  color: #999;
+  cursor: grab;
+}
+
+// tijdens het slepen
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+.cdk-drop-list-dragging .kiezer-regel:not(.cdk-drag-placeholder) {
+  transition: transform 200ms ease;
 }

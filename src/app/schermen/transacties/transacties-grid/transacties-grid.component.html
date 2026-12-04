@@ -2,12 +2,10 @@
 
 <app-pegasus-card class="scherm-vullend" titel="Transacties"
                   subtitel={{titel}}
-                  [icon]="iconCardIcon"
-                  [exportEnabled]="this.magExporteren"
-                  (Exporting)="exportDataset()">
+                  [icon]="iconCardIcon">
     <div class="box scherm-kolom">
         <div id="data" class="scroll-vlak">
-            <app-datatable id='transactiesgrid'
+            <app-datatable [exportEnabled]="this.magExporteren" (exporteren)="exportDataset()" id='transactiesgrid'
                     [pagination]="toonBladwijzer"
                     [rowData]="transacties"
                     [columnDefs]="columns"

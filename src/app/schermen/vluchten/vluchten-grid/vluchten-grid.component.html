@@ -4,13 +4,13 @@
 <app-pegasus-card class="scherm-vullend" titel="Vluchten"
                   subtitel="Een overzicht van de starts {{datum.day}}-{{datum.month}}-{{datum.year}}"
                   [icon]="iconCardIcon"
-                  [exportEnabled]="this.magExporteren"
+                  [exportEnabled]="this.magExporteren && toonStartlijstKlein"
                   (Exporting)="exporteerStartlijst()">
     <div class="box scherm-kolom">
         @if (!toonStartlijstKlein) {
             <div id="data" class="d-flex data scroll-vlak">
                 <div class="flex-row h-100 flex-grow-1">
-                    <app-datatable id='startlijstgrid'
+                    <app-datatable [exportEnabled]="this.magExporteren" (exporteren)="exporteerStartlijst()" id='startlijstgrid'
                             [rowData]="filteredStarts"
                             [columnDefs]="columns"
                             [loading]="isLoading"

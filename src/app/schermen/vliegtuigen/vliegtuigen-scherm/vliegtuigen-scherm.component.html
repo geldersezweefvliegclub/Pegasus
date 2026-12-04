@@ -4,12 +4,12 @@
 <app-pegasus-card class="scherm-vullend" titel="Vliegtuigen"
                   subtitel="Een overzicht van de vliegtuigen"
                   [icon]="iconCardIcon"
-                  [exportEnabled]="this.magExporten"
+                  [exportEnabled]="this.magExporten && toonKlein"
                   (Exporting)="exportDataset()">
     <div class="box scherm-kolom">
         @if (!toonKlein) {
             <div id="data" class="data scroll-vlak">
-                <app-datatable id='vliegtuiggrid'
+                <app-datatable [exportEnabled]="this.magExporten" (exporteren)="exportDataset()" id='vliegtuiggrid'
                         [pagination]="false"
                         [rowData]="data"
                         [columnDefs]="columns"

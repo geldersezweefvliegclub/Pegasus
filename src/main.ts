@@ -16,6 +16,7 @@ import {
   CellStyleModule,
   ClientSideRowModelApiModule,
   ClientSideRowModelModule,
+  ColumnApiModule,
   ColumnAutoSizeModule,
   ModuleRegistry,
   PaginationModule,
@@ -42,6 +43,7 @@ ModuleRegistry.registerModules([
   CellStyleModule,
   ClientSideRowModelApiModule,
   ClientSideRowModelModule,
+  ColumnApiModule,          // kolomindeling van de grids: lezen, bewaren en terugzetten (datatable.component.ts)
   ColumnAutoSizeModule,
   PaginationModule,
   RenderApiModule,
