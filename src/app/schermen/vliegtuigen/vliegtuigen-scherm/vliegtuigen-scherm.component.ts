@@ -102,7 +102,6 @@ export class VliegtuigenSchermComponent implements OnInit, OnDestroy {
         {field: 'FLARMCODE', headerName: 'Flarm', sortable: true},
         {field: 'ZELFSTART', headerName: 'Zelfstart', sortable: true, cellRenderer: 'checkboxRender'},
         {field: 'SLEEPKIST', headerName: 'Sleepkist', sortable: true, cellRenderer: 'checkboxRender'},
-        {field: 'TMG', headerName: 'TMG', sortable: true, cellRenderer: 'checkboxRender'},
         {field: 'OPMERKINGEN', headerName: 'Opmerkingen', sortable: true},
     ];
 
@@ -139,8 +138,8 @@ export class VliegtuigenSchermComponent implements OnInit, OnDestroy {
     // kolom om logboek te zien
     private iconColumn: ColDef[] = [{
         pinned: 'left',
-        maxWidth: 100,
-        initialWidth: 100,
+        maxWidth: 130,          // ruimte voor twee knoppen (logboek en journaal) naast elkaar
+        initialWidth: 130,
         resizable: false,
         suppressSizeToFit:true,
         hide: false,
@@ -294,9 +293,6 @@ export class VliegtuigenSchermComponent implements OnInit, OnDestroy {
         kolom.hide = this.sharedService.getSchermSize() == SchermGrootte.xs;
 
         kolom = this.columns.find(c => c.field == "SLEEPKIST") as ColDef;
-        kolom.hide = this.sharedService.getSchermSize() == SchermGrootte.xs;
-
-        kolom = this.columns.find(c => c.field == "TMG") as ColDef;
         kolom.hide = this.sharedService.getSchermSize() == SchermGrootte.xs;
 
         kolom = this.columns.find(c => c.field == "OPMERKINGEN") as ColDef;
