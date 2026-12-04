@@ -21,11 +21,15 @@ import { ImageCropComponent } from '../../image-crop/image-crop.component';
 import { WachtwoordMatchValidatorDirective } from './wachtwoord-match-validator.directive';
 import { TelefoonValidatorDirective } from './telefoon-validator.directive';
 import { IconButtonComponent } from '../../icon-button/icon-button.component';
-import { NgClass } from '@angular/common';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { WachtwoordSterkteValidatorDirective } from './wachtwoord-sterkte-validator.directive';
 import { LidInvoerComponent } from '../start-editor/lid-invoer/lid-invoer.component';
 import { LoaderComponent } from '../../loader/loader.component';
+
+// Rol voor accounts van koppelingen met andere systemen, zie Rol.SysteemKoppeling in Helios.js. Bestaat alleen in
+// ROLLEN_ID (er is geen boolean veld) en vraagt een wachtwoord van minimaal 32 tekens
+const ROL_SYSTEEM_KOPPELING = 2714;
 
 // Lidtypes die een Google Workspace account krijgen en met Google inloggen.
 // Gelijk houden met GOOGLE_LIDTYPES in Helios.js (login.service.ts) en helios-sync.
@@ -43,7 +47,7 @@ const GOOGLE_LIDTYPES: ReadonlySet<number> = new Set([
     templateUrl: './lid-editor.component.html',
     styleUrls: ['./lid-editor.component.scss'],
     providers: [{ provide: NgbDateParserFormatter, useClass: NgbDateFRParserFormatter }],
-    imports: [ErrorComponent, SuccessComponent, FormsModule, PegasusCardComponent, ImageCropComponent, WachtwoordMatchValidatorDirective, TelefoonValidatorDirective, NgbInputDatepicker, IconButtonComponent, NgClass, FaIconComponent, NgbPopover, WachtwoordSterkteValidatorDirective, LidInvoerComponent, LoaderComponent]
+    imports: [ErrorComponent, SuccessComponent, FormsModule, PegasusCardComponent, ImageCropComponent, WachtwoordMatchValidatorDirective, TelefoonValidatorDirective, NgbInputDatepicker, IconButtonComponent, NgClass, NgTemplateOutlet, FaIconComponent, NgbPopover, WachtwoordSterkteValidatorDirective, LidInvoerComponent, LoaderComponent]
 })
 export class LidEditorComponent implements OnInit, OnDestroy {
     readonly lidID = input.required<number>();
@@ -51,6 +55,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     readonly isRestoreMode = input(false);
 
     // variablen in html formulier
+    protected readonly ROL_SYSTEEM_KOPPELING = ROL_SYSTEEM_KOPPELING;
     protected readonly informatieIcon: IconDefinition = faInfo;
     protected readonly infoIcon: IconDefinition = faInfoCircle;
 
@@ -59,6 +64,7 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     protected lidTypes: HeliosType[];
     protected statusTypes: HeliosType[];
     protected lid: HeliosLid = {GMAIL_VOORKEUR: false};   // nieuw lid: standaard voorkeur voor het gewone email adres
+    protected googleIngeschakeld = true;     // inloggen met Google staat aan op de server, zie ngOnInit()
     protected wachtwoordVerborgen = true;
     protected oogIcon: IconDefinition = faEye;
     protected controleWachtwoord = '';
@@ -117,6 +123,9 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             this.onWindowResize();
         });
 
+        // staat Google uit (GOOGLE_CLIENT_ID leeg), dan heeft ieder lid een lokaal account, zie toonLokaal() / toonGoogle()
+        this.loginService.googleIngeschakeld().then(aan => this.googleIngeschakeld = aan);
+
         this.opvragen();
     }
 
@@ -167,9 +176,35 @@ export class LidEditorComponent implements OnInit, OnDestroy {
         }
     }
 
+    // Staat de rol in ROLLEN_ID (comma-separated lijst van rol ID's)
+    protected heeftRol(rolId: number): boolean {
+        return (this.lid.ROLLEN_ID ?? '').split(',').filter(Boolean).map(Number).includes(rolId);
+    }
+
+    // Rol toevoegen aan of verwijderen uit ROLLEN_ID
+    protected zetRol(rolId: number, aan: boolean): void {
+        const rollen = (this.lid.ROLLEN_ID ?? '').split(',').filter(Boolean).map(Number).filter(r => r !== rolId);
+        if (aan) {
+            rollen.push(rolId);
+        }
+        this.lid.ROLLEN_ID = rollen.length > 0 ? rollen.join(',') : null;
+    }
+
     // Heeft dit lidtype een lokaal account (inlognaam en wachtwoord)? false = Google account (GMail)
     protected lokaalAccount(lidType: number | null | undefined): boolean {
         return !GOOGLE_LIDTYPES.has(lidType as number);
+    }
+
+    // Velden van een lokaal account tonen: gebruiker, wachtwoord, systeem koppeling.
+    // Staat Google uit, dan logt ieder lid lokaal in en zijn deze velden er voor iedereen
+    protected toonLokaal(lidType: number | null | undefined): boolean {
+        return !this.googleIngeschakeld || this.lokaalAccount(lidType);
+    }
+
+    // Velden van een Google account tonen: GMail en voorkeur email. Staat Google uit, dan ook bij iedereen,
+    // zodat ze in de testomgeving ingesteld kunnen worden
+    protected toonGoogle(lidType: number | null | undefined): boolean {
+        return !this.googleIngeschakeld || !this.lokaalAccount(lidType);
     }
 
     // opslaan van starts
@@ -181,11 +216,13 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             this.lid.WACHTWOORD = this.wachtwoord;
         }
 
-        // verborgen velden niet meesturen: Google account geen inlognaam/wachtwoord, lokaal account geen GMail
-        if (this.lokaalAccount(this.lid.LIDTYPE_ID)) {
+        // verborgen velden niet meesturen: Google account geen inlognaam/wachtwoord, lokaal account geen GMail.
+        // Staat Google uit, dan zijn alle velden zichtbaar en wordt alles meegestuurd
+        if (!this.toonGoogle(this.lid.LIDTYPE_ID)) {
             this.lid.GMAIL = undefined;
             this.lid.GMAIL_VOORKEUR = false;      // geen GMail, dus altijd naar het gewone email adres
-        } else {
+        }
+        if (!this.toonLokaal(this.lid.LIDTYPE_ID)) {
             this.lid.INLOGNAAM = undefined;
             this.lid.WACHTWOORD = undefined;
         }

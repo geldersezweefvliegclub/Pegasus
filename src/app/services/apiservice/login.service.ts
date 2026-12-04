@@ -11,8 +11,8 @@ interface BearerToken {
     TOKEN: string;
 }
 
+// het refresh token zit niet in het antwoord, alleen in de httpOnly Refresh cookie
 interface HeliosJsLoginResponse {
-    Refresh: { AccessToken: string, ExpiresInMs: number };
     Authentication: { AccessToken: string, ExpiresInMs: number };
 }
 
@@ -44,6 +44,7 @@ export class LoginService  {
     private readonly sharedService = inject(SharedService);
     private readonly storageService = inject(StorageService);
     private readonly userInfoStore = new BehaviorSubject(this.userInfo);
+    private googleIngeschakeldCache: Promise<boolean> | null = null;
 
     // afgeleid van bovenstaande variabelen, moet daarom na de declaratie ervan staan
     public readonly userInfoChange = this.userInfoStore.asObservable();      // nieuwe userInfo beschikbaar
@@ -134,6 +135,21 @@ export class LoginService  {
             return {Google: false, Lokaal: true};
         }
         throw {responseCode: response.status, beschrijving: `De server geeft een fout (${response.status}), probeer het later opnieuw`} as ErrorMessage;
+    }
+
+    // Staat inloggen met Google aan op de server (GOOGLE_CLIENT_ID gezet)? Eén keer opgevraagd via Login/Methoden.
+    // Staat Google uit, dan heeft ieder lid een lokaal account (inlognaam en wachtwoord), handig voor testen.
+    // Is de server niet bereikbaar, dan nemen we aan dat Google aan staat (de strengste situatie)
+    googleIngeschakeld(): Promise<boolean> {
+        if (!this.googleIngeschakeldCache) {
+            this.googleIngeschakeldCache = this.methoden()
+                .then(m => m.Google)
+                .catch(() => {
+                    this.googleIngeschakeldCache = null;     // volgende keer opnieuw proberen
+                    return true;
+                });
+        }
+        return this.googleIngeschakeldCache;
     }
 
     // Inloggen met Google: de browser gaat naar Google en komt via de api terug op /login/callback

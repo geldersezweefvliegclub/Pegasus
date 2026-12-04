@@ -211,7 +211,7 @@
                                 }
                             </div>
                         </div>
-                        @if (isVisible('wachtwoorden') && lokaalAccount(lid.LIDTYPE_ID)) {
+                        @if (isVisible('wachtwoorden') && toonLokaal(lid.LIDTYPE_ID)) {
                             <div class="row mt-2">
                                 <div class="col-12 col-md-6 col-xl-5 col-xxl-4">
                                     <label class="form-label" for="wachtwoord">
@@ -265,8 +265,8 @@
                                        [(ngModel)]="lid.BEROEP">
                             </div>
                             <!-- onder Privacy (zelfde kolom). De opties tonen de adressen, die volgen Email en GMail meteen.
-                                 Alleen voor een Google account, een lokaal account heeft geen GMail -->
-                            @if (!lokaalAccount(lid.LIDTYPE_ID)) {
+                                 Alleen voor een Google account (of als Google uit staat), een lokaal account heeft geen GMail -->
+                            @if (toonGoogle(lid.LIDTYPE_ID)) {
                             <div class="col-12 col-md-4 ms-md-auto">
                                 <label for="GMAIL_VOORKEUR" class="form-label">Voorkeur email</label>
                                 <select class="form-select" id="GMAIL_VOORKEUR" name="GMAIL_VOORKEUR" required
@@ -287,17 +287,8 @@
                               subtitel="Toegekende functies en andere informatie over het lidmaatschap"
                               [icon]="informatieIcon">
                 <div #informatieGroup="ngModelGroup" ngModelGroup="informatieGroup">
-                    <!-- GMail (Google account) of Gebruiker (lokaal account) op dezelfde plek, zie lokaalAccount() -->
-                    <div class="row">
-                        @if (lokaalAccount(lid.LIDTYPE_ID)) {
-                        <div class="col-8">
-                            <label for="gebruiker" class="form-label"
-                                   [ngClass]="disabledClass('gebruiker')">Gebruiker</label>
-                            <input type="text" name="gebruiker" class="form-control" id="gebruiker"
-                                   [disabled]="isDisabled('gebruiker')"
-                                   [(ngModel)]="lid.INLOGNAAM">
-                        </div>
-                        } @else {
+                    <!-- GMail veld, op twee plekken gebruikt hieronder -->
+                    <ng-template #gmailVeld>
                         <div class="col-8">
                             <label for="gmail" class="form-label"
                                    [ngClass]="disabledClass('GMAIL')">GMail</label>
@@ -310,6 +301,21 @@
                                 <span class="input-group-text">&#64;gezc.org</span>
                             </div>
                         </div>
+                    </ng-template>
+
+                    <!-- GMail (Google account) of Gebruiker (lokaal account) op dezelfde plek, zie toonLokaal() / toonGoogle().
+                         Staat Google uit, dan zijn beide er: Gebruiker hier en GMail op de regel eronder -->
+                    <div class="row">
+                        @if (toonLokaal(lid.LIDTYPE_ID)) {
+                        <div class="col-8">
+                            <label for="gebruiker" class="form-label"
+                                   [ngClass]="disabledClass('gebruiker')">Gebruiker</label>
+                            <input type="text" name="gebruiker" class="form-control" id="gebruiker"
+                                   [disabled]="isDisabled('gebruiker')"
+                                   [(ngModel)]="lid.INLOGNAAM">
+                        </div>
+                        } @else {
+                            <ng-container [ngTemplateOutlet]="gmailVeld"/>
                         }
                         <div class="col-4">
                             <label for="lidmaatschap" class="form-label"
@@ -326,6 +332,11 @@
                             </select>
                         </div>
                     </div>
+                    @if (toonLokaal(lid.LIDTYPE_ID) && toonGoogle(lid.LIDTYPE_ID)) {
+                    <div class="row mt-2">
+                        <ng-container [ngTemplateOutlet]="gmailVeld"/>
+                    </div>
+                    }
                     <div class="row mt-2">
                         <div class="col-8">
                             <label for="STATUS" class="form-label"
@@ -499,6 +510,20 @@
                                     Sleepvlieger
                                 </label>
                             </div>
+                            <!-- alleen via ROLLEN_ID, geen eigen veld. Voor accounts van koppelingen (helios-sync e.d.) -->
+                            @if (toonLokaal(lid.LIDTYPE_ID)) {
+                                <div class="vinkje">
+                                    <input class="form-check-inline" type="checkbox" id="SYSTEEM_KOPPELING"
+                                           name="SYSTEEM_KOPPELING"
+                                           [disabled]="isDisabled('BEHEERDER')"
+                                           [ngModel]="heeftRol(ROL_SYSTEEM_KOPPELING)"
+                                           (ngModelChange)="zetRol(ROL_SYSTEEM_KOPPELING, $event)">
+                                    <label class="form-check-label" for="SYSTEEM_KOPPELING"
+                                           [ngClass]="disabledClass('BEHEERDER')">
+                                        Systeem koppeling
+                                    </label>
+                                </div>
+                            }
                         </div>
                     </div>
                     <hr>
