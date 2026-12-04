@@ -122,8 +122,10 @@ export class APIService {
     }
 
     // Aanroepen post request om het aanmaken van nieuw record
-    // Dit is een string voor JSON, of FormData voor foto's
-    async post(url: string, body: string|FormData, headers?: Headers): Promise<Response> {
+    // Dit is een string voor JSON, of FormData voor foto's. Geeft het antwoord van Helios.js als object terug; het
+    // antwoord wordt maar één keer van JSON omgezet, voor de aanroeper en voor het event (issue #8)
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async post<T = any>(url: string, body: string|FormData, headers?: Headers): Promise<T> {
         const apiHeaders: Headers =  (headers) ? headers : new Headers();
         const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
         if (eigenBearer) {
@@ -142,21 +144,14 @@ export class APIService {
         if (!response.ok) {     // elke 2xx is goed, Helios.js geeft 201 bij aanmaken record
             this.handleError(response);
         }
-        try {
-            response.clone().json().then((d) => {
-                this.sharedService.fireHeliosEvent({actie: HeliosActie.Add, tabel: url.split('/')[0], data: d});
-            });
-        }
-        catch (e)
-        {
-            console.error(url, e)
-        }
-
-        return response;
+        const data = await this.leesJson<T>(response);
+        this.sharedService.fireHeliosEvent({actie: HeliosActie.Add, tabel: url.split('/')[0], data: data});
+        return data;
     }
 
-    // Aanroepen put request om record te wijzigen
-    async put(url: string, body: string, headers?: Headers): Promise<Response> {
+    // Aanroepen put request om record te wijzigen. Geeft het antwoord van Helios.js als object terug, zie post()
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async put<T = any>(url: string, body: string, headers?: Headers): Promise<T> {
 
         const apiHeaders: Headers =  (headers) ? headers : new Headers();
         const eigenBearer = !apiHeaders.has('Authorization') && !!this.BearerToken;
@@ -175,10 +170,9 @@ export class APIService {
         if (!response.ok) {     // elke 2xx is goed
             this.handleError(response);
         }
-        response.clone().json().then((d) => {
-            this.sharedService.fireHeliosEvent({actie: HeliosActie.Update, tabel: url.split('/')[0], data: d});
-        });
-        return response;
+        const data = await this.leesJson<T>(response);
+        this.sharedService.fireHeliosEvent({actie: HeliosActie.Update, tabel: url.split('/')[0], data: data});
+        return data;
     }
 
     // Aanroepen delete request om record te verwijderen
@@ -226,6 +220,13 @@ export class APIService {
             this.handleError(response);
         }
         this.sharedService.fireHeliosEvent({actie: HeliosActie.Restore, tabel: url.split('/')[0], data: params});   // params bevat het ID
+    }
+
+    // Zet het antwoord één keer om van JSON naar een object. Een leeg antwoord (bijv. 202 of 204) wordt undefined,
+    // in plaats van een fout
+    private async leesJson<T>(response: Response): Promise<T> {
+        const tekst = await response.text();
+        return (tekst ? JSON.parse(tekst) : undefined) as T;
     }
 
     private prepareEndpoint(url: string, params: KeyValueArray): string {

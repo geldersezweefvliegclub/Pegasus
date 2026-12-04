@@ -159,25 +159,21 @@ export class DaginfoService {
 
     // opslaan van een nieuw daginfo record
     async addDagInfo(daginfo: HeliosDagInfo) {
-        const response: Response = await this.apiService.post('Daginfo/SaveObject', JSON.stringify(daginfo));
+        const dagInfo: HeliosDagInfo = await this.apiService.post('Daginfo/SaveObject', JSON.stringify(daginfo));
 
         // opslaan als class variable en fire event
-        response.clone().json().then((di) => {
-            this.dagInfo = di;
-            this.dagInfoStore.next(this.dagInfo)
-        });
-        return response.json();
+        this.dagInfo = dagInfo;
+        this.dagInfoStore.next(this.dagInfo);
+        return dagInfo;
     }
 
     // update een bestaand daginfo record
     async updateDagInfo(daginfo: HeliosDagInfo) {
-        const response: Response = await this.apiService.put('Daginfo/SaveObject', JSON.stringify(daginfo, CustomJsonSerializer));
+        const dagInfo: HeliosDagInfo = await this.apiService.put('Daginfo/SaveObject', JSON.stringify(daginfo, CustomJsonSerializer));
 
         // opslaan als class variable en fire event
-        response.clone().json().then((di) => {
-            this.dagInfo = di;
-            this.dagInfoStore.next(this.dagInfo)
-        });
-        return response.json();
+        this.dagInfo = dagInfo;
+        this.dagInfoStore.next(this.dagInfo);
+        return dagInfo;
     }
 }

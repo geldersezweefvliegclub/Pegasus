@@ -126,13 +126,11 @@ export class TypesService {
     }
 
     async addType(t: HeliosType) {
-        const response: Response = await this.apiService.post('Types/SaveObject', JSON.stringify(this.decimalVeldenAlsString(t)));
-        return response.json();
+        return this.apiService.post('Types/SaveObject', JSON.stringify(this.decimalVeldenAlsString(t)));
     }
 
     async updateType(t: HeliosType) {
-        const response: Response = await this.apiService.put('Types/SaveObject', JSON.stringify(this.decimalVeldenAlsString(t)));
-        return response.json();
+        return this.apiService.put('Types/SaveObject', JSON.stringify(this.decimalVeldenAlsString(t)));
     }
 
     // BEDRAG en EENHEDEN zijn Decimal velden in de API en moeten als string verstuurd worden,

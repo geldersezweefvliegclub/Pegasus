@@ -45,8 +45,7 @@ export class ReserveringService {
     }
 
     async addReservering(reservering: HeliosReservering) {
-        const response: Response = await this.apiService.post('Reservering/SaveObject', JSON.stringify(reservering));
-        return response.json();
+        return this.apiService.post('Reservering/SaveObject', JSON.stringify(reservering));
     }
 
     async deleteReservering(id: number) {

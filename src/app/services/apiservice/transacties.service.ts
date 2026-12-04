@@ -68,14 +68,11 @@ export class TransactiesService {
     }
 
     async addTransactie(transactie: HeliosTransactie) {
-        const response: Response = await this.apiService.post('Transacties/SaveObject', JSON.stringify(this.naarApiFormaat(transactie)));
-        return response.json();
+        return this.apiService.post('Transacties/SaveObject', JSON.stringify(this.naarApiFormaat(transactie)));
     }
 
     async updateTransactie(transactie: HeliosTransactie) {
-        const response: Response = await this.apiService.put('Transacties/SaveObject', JSON.stringify(this.naarApiFormaat(transactie), CustomJsonSerializer));
-
-        return response.json();
+        return this.apiService.put('Transacties/SaveObject', JSON.stringify(this.naarApiFormaat(transactie), CustomJsonSerializer));
     }
 
     // TYPE_ID is een integer FK en moet als getal verstuurd worden (een <select> levert via ngModel altijd een

@@ -62,15 +62,12 @@ export class TracksService {
     }
 
     async addTrack(trk: HeliosTrack) {
-        const response: Response = await this.apiService.post('Tracks/SaveObject', JSON.stringify(trk));
-        return response.json();
+        return this.apiService.post('Tracks/SaveObject', JSON.stringify(trk));
     }
 
     async updateTrack(trk: HeliosTrack) {
         trk.INGEVOERD = undefined;
-        const response: Response = await this.apiService.put('Tracks/SaveObject', JSON.stringify(trk));
-
-        return response.json();
+        return this.apiService.put('Tracks/SaveObject', JSON.stringify(trk));
     }
 
     async deleteTrack(id: number) {

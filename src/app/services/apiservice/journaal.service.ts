@@ -81,14 +81,11 @@ export class JournaalService {
     }
 
     async addJournaal(melding: HeliosJournaal) {
-        const response: Response = await this.apiService.post('Journaal/SaveObject', JSON.stringify(melding));
-        return response.json();
+        return this.apiService.post('Journaal/SaveObject', JSON.stringify(melding));
     }
 
     async updateJournaal(melding: HeliosJournaal) {
-        const response: Response = await this.apiService.put('Journaal/SaveObject', JSON.stringify(melding));
-
-        return response.json();
+        return this.apiService.put('Journaal/SaveObject', JSON.stringify(melding));
     }
 
     async deleteJournaal(id: number) {

@@ -63,14 +63,11 @@ export class FacturenService {
   }
 
   async addFactuur(factuur: HeliosFactuur) {
-    const response: Response = await this.apiService.post('Facturen/SaveObject', JSON.stringify(this.naarApiFormaat(factuur)));
-    return response.json();
+    return this.apiService.post('Facturen/SaveObject', JSON.stringify(this.naarApiFormaat(factuur)));
   }
 
   async updateFactuur(factuur: HeliosFactuur) {
-    const response: Response = await this.apiService.put('Facturen/SaveObject', JSON.stringify(this.naarApiFormaat(factuur)));
-
-    return response.json();
+    return this.apiService.put('Facturen/SaveObject', JSON.stringify(this.naarApiFormaat(factuur)));
   }
 
   async deleteFactuur(id: number) {
@@ -83,20 +80,17 @@ export class FacturenService {
 
   async aanmakenFacturen(Jaar: number, ledenID: number[]) {
 
-    const response: Response = await this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_ID: ledenID}));
-    return response.json();
+    return this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_ID: ledenID}));
   }
 
   async uploadFactuur(factuurID: number) {
     const f = {ID: factuurID}
-    const response: Response = await this.apiService.post('Facturen/UploadFactuur', JSON.stringify(f));
-    return response.json();
+    return this.apiService.post('Facturen/UploadFactuur', JSON.stringify(f));
   }
 
   async uploadTransactieFactuur(LidID: number, datum: DateTime) {
     const f = {LID_ID: LidID, DATUM: datum.toISODate()}
-    const response: Response = await this.apiService.post('Facturen/UploadTransactieFactuur', JSON.stringify(f));
-    return response.json();
+    return this.apiService.post('Facturen/UploadTransactieFactuur', JSON.stringify(f));
   }
 
   // NAAM komt uit GetObject/GetObjects (de naam van het lid) en mag niet meegestuurd worden (onbekende velden geven HTTP 400)

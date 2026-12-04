@@ -137,16 +137,13 @@ export class DienstenService {
     }
 
     async addDienst(dienst: HeliosDienst) {
-        const response: Response = await this.apiService.post('Diensten/SaveObject', JSON.stringify(dienst));
-        return response.json();
+        return this.apiService.post('Diensten/SaveObject', JSON.stringify(dienst));
     }
 
     async updateDienst(dienst: HeliosDienst) {
         // ROOSTER_ID mag niet gewijzigd worden, de overige velden komen uit GetObjects en kunnen niet opgeslagen worden
         const {ROOSTER_ID, INGEVOERD_DOOR, INGEVOERD_DOOR_ID, NAAM, TYPE_DIENST, UITBETAALD, ...data} = dienst as HeliosDienst & Partial<HeliosDienstenDataset>;
-        const response: Response = await this.apiService.put('Diensten/SaveObject', JSON.stringify(data, CustomJsonSerializer));
-
-        return response.json();
+        return this.apiService.put('Diensten/SaveObject', JSON.stringify(data, CustomJsonSerializer));
     }
 
     async deleteDienst(id: number) {

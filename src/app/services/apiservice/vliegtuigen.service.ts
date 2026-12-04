@@ -139,13 +139,11 @@ export class VliegtuigenService {
     }
 
     async addVliegtuig(vliegtuig: HeliosVliegtuig) {
-        const response: Response = await this.apiService.post('Vliegtuigen/SaveObject', JSON.stringify(vliegtuig));
-        return response.json();
+        return this.apiService.post('Vliegtuigen/SaveObject', JSON.stringify(vliegtuig));
     }
 
     async updateVliegtuig(vliegtuig: HeliosVliegtuig) {
-        const response: Response = await this.apiService.put('Vliegtuigen/SaveObject', JSON.stringify(vliegtuig, CustomJsonSerializer));
-        return response.json();
+        return this.apiService.put('Vliegtuigen/SaveObject', JSON.stringify(vliegtuig, CustomJsonSerializer));
     }
 
     async deleteVliegtuig(id: number) {

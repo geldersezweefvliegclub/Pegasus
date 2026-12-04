@@ -37,9 +37,7 @@ export class RoosterService {
     }
 
     async updateRoosterdag(roosterDag: HeliosRoosterDag) {
-        const response: Response = await this.apiService.put('Rooster/SaveObject', JSON.stringify(roosterDag, CustomJsonSerializer));
-
-        return response.json();
+        return this.apiService.put('Rooster/SaveObject', JSON.stringify(roosterDag, CustomJsonSerializer));
     }
 
     // als dezelfde maand al opgevraagd wordt, wachten we op dat verzoek in plaats van een nieuw verzoek te sturen

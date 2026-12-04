@@ -59,14 +59,11 @@ export class AgendaService {
     }
 
     async addActiviteit(activiteit: HeliosAgendaActiviteit) {
-        const response: Response = await this.apiService.post('Agenda/SaveObject', JSON.stringify(this.naarApiFormaat(activiteit)));
-        return response.json();
+        return this.apiService.post('Agenda/SaveObject', JSON.stringify(this.naarApiFormaat(activiteit)));
     }
 
     async updateActiviteit(activiteit: HeliosAgendaActiviteit) {
-        const response: Response = await this.apiService.put('Agenda/SaveObject', JSON.stringify(this.naarApiFormaat(activiteit)));
-
-        return response.json();
+        return this.apiService.put('Agenda/SaveObject', JSON.stringify(this.naarApiFormaat(activiteit)));
     }
 
     async deleteActiviteit(id: number) {

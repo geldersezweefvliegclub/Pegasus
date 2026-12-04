@@ -29,8 +29,7 @@ export class ToegangsrechtenService {
     }
 
     async addToegangsrecht(rolId: number, endpoint: string): Promise<HeliosToegangsrecht> {
-        const response = await this.apiService.post('Permissie/SaveObject', JSON.stringify({ROL_ID: rolId, ENDPOINT: endpoint}));
-        return response.json();
+        return this.apiService.post('Permissie/SaveObject', JSON.stringify({ROL_ID: rolId, ENDPOINT: endpoint}));
     }
 
     async deleteToegangsrecht(id: number): Promise<void> {

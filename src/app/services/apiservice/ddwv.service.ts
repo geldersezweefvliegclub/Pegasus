@@ -24,8 +24,6 @@ export class DdwvService {
     }
 
     async maakTransacties(datum: DateTime) {
-        const response: Response = await this.apiService.post('DDWV/MaakTransacties', JSON.stringify({DATUM: datum.toISODate()}));
-
-        return response.json();
+        return this.apiService.post('DDWV/MaakTransacties', JSON.stringify({DATUM: datum.toISODate()}));
     }
 }

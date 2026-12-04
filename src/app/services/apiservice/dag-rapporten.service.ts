@@ -70,13 +70,11 @@ export class DagRapportenService {
     }
 
     async addDagRapport(dr: HeliosDagRapport) {
-        const response: Response = await this.apiService.post('DagRapporten/SaveObject', JSON.stringify(this.naarApiFormaat(dr)));
-        return response.json();
+        return this.apiService.post('DagRapporten/SaveObject', JSON.stringify(this.naarApiFormaat(dr)));
     }
 
     async updateDagRapport(dr: HeliosDagRapport) {
-        const response: Response = await this.apiService.put('DagRapporten/SaveObject', JSON.stringify(this.naarApiFormaat(dr)));
-        return response.json();
+        return this.apiService.put('DagRapporten/SaveObject', JSON.stringify(this.naarApiFormaat(dr)));
     }
 
     async deleteDagRapport(id: number) {

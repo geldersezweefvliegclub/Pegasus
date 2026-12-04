@@ -69,13 +69,11 @@ export class DocumentenService {
     }
 
     async addDocument(doc: HeliosDocument) {
-        const response: Response = await this.apiService.post('Documenten/SaveObject', JSON.stringify(this.naarApiFormaat(doc)));
-        return response.json();
+        return this.apiService.post('Documenten/SaveObject', JSON.stringify(this.naarApiFormaat(doc)));
     }
 
     async updateDocument(doc: HeliosDocument) {
-        const response: Response = await this.apiService.put('Documenten/SaveObject', JSON.stringify(this.naarApiFormaat(doc)));
-        return response.json();
+        return this.apiService.put('Documenten/SaveObject', JSON.stringify(this.naarApiFormaat(doc)));
     }
 
     async deleteDocument(id: number) {

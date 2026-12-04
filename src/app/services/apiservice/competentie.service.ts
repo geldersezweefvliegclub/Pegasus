@@ -137,15 +137,13 @@ export class CompetentieService {
     }
 
     async addCompetentie(competentie: HeliosCompetentie) {
-        const response: Response = await this.apiService.post('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie)));
-        const result = await response.json();
+        const result = await this.apiService.post('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie)));
         await this.verversen();
         return result;
     }
 
     async updateCompetentie(competentie: HeliosCompetentie) {
-        const response: Response = await this.apiService.put('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie), CustomJsonSerializer));
-        const result = await response.json();
+        const result = await this.apiService.put('Competenties/SaveObject', JSON.stringify(this.naarApiFormaat(competentie), CustomJsonSerializer));
         await this.verversen();
         return result;
     }

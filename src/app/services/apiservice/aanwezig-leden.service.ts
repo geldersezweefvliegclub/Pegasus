@@ -171,8 +171,7 @@ export class AanwezigLedenService {
     }
 
     async aanmelden(record: HeliosAanwezigLedenDataset): Promise<any> {
-        const response: Response = await this.apiService.post('AanwezigLeden/Aanmelden', JSON.stringify(this.naarAanmeldenFormaat(record)));
-        return response.json();
+        return this.apiService.post('AanwezigLeden/Aanmelden', JSON.stringify(this.naarAanmeldenFormaat(record)));
     }
 
     async aanmeldingVerwijderen(id: number) {
@@ -180,13 +179,11 @@ export class AanwezigLedenService {
     }
 
     async afmelden(lidID: number): Promise<any> {
-        const response: Response = await this.apiService.post('AanwezigLeden/Afmelden', JSON.stringify({ LID_ID: lidID }));
-        return response.json();
+        return this.apiService.post('AanwezigLeden/Afmelden', JSON.stringify({ LID_ID: lidID }));
     }
 
     async updateAanmelding(record: HeliosAanwezigLedenDataset): Promise<any> {
-        const response: Response = await this.apiService.put('AanwezigLeden/SaveObject', JSON.stringify(this.naarUpdateFormaat(record)));
-        return response.json();
+        return this.apiService.put('AanwezigLeden/SaveObject', JSON.stringify(this.naarUpdateFormaat(record)));
     }
 
     async deleteAanmelding(id: number) {

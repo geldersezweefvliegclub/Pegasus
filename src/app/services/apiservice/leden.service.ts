@@ -122,13 +122,11 @@ export class LedenService {
     }
 
     async addLid(lid: HeliosLid) {
-        const response: Response  = await this.apiService.post('Leden/SaveObject', JSON.stringify(lid));
-        return response.json();
+        return this.apiService.post('Leden/SaveObject', JSON.stringify(lid));
     }
 
     async updateLid(lid: HeliosLid) {
-        const response: Response = await this.apiService.put('Leden/SaveObject', JSON.stringify(lid, CustomJsonSerializer));
-        return response.json();
+        return this.apiService.put('Leden/SaveObject', JSON.stringify(lid, CustomJsonSerializer));
     }
 
     async deleteLid(id: number) {

@@ -139,8 +139,7 @@ export class AanwezigVliegtuigService {
             VELD_ID: vliegveld,
             DATUM: datum.year + "-" + datum.month + "-" + datum.day
         }
-        const response: Response = await this.apiService.post('AanwezigVliegtuigen/Aanmelden', JSON.stringify(record));
-        return response.json();
+        return this.apiService.post('AanwezigVliegtuigen/Aanmelden', JSON.stringify(record));
     }
 
     async aanmeldingVerwijderen(id: number) {
@@ -148,7 +147,6 @@ export class AanwezigVliegtuigService {
     }
 
     async afmelden(vliegtuigID: number): Promise<any> {
-        const response: Response = await this.apiService.post('AanwezigVliegtuigen/Afmelden', JSON.stringify({ VLIEGTUIG_ID: vliegtuigID }));
-        return response.json();
+        return this.apiService.post('AanwezigVliegtuigen/Afmelden', JSON.stringify({ VLIEGTUIG_ID: vliegtuigID }));
     }
 }

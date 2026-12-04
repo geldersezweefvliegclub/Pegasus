@@ -260,14 +260,11 @@ export class StartlijstService {
     }
 
     async addStart(start: HeliosStart) {
-        const response: Response = await this.apiService.post('Startlijst/SaveObject', JSON.stringify(this.naarApiFormaat(start)));
-        return response.json();
+        return this.apiService.post('Startlijst/SaveObject', JSON.stringify(this.naarApiFormaat(start)));
     }
 
     async updateStart(start: HeliosStart) {
-        const response: Response = await this.apiService.put('Startlijst/SaveObject', JSON.stringify(this.naarApiFormaat(start), CustomJsonSerializer));
-
-        return response.json();
+        return this.apiService.put('Startlijst/SaveObject', JSON.stringify(this.naarApiFormaat(start), CustomJsonSerializer));
     }
 
     async deleteStart(id: number) {
@@ -279,15 +276,11 @@ export class StartlijstService {
     }
 
     async startTijd(id: number, datum: string, tijd: string) {
-        const response: Response = await this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, STARTTIJD: naarApiTijd(datum, tijd)}));
-
-        return response.json();
+        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, STARTTIJD: naarApiTijd(datum, tijd)}));
     }
 
     async landingsTijd(id: number, datum: string, tijd: string) {
-        const response: Response = await this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, LANDINGSTIJD: naarApiTijd(datum, tijd)}));
-
-        return response.json();
+        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, LANDINGSTIJD: naarApiTijd(datum, tijd)}));
     }
 
     // DAGNUMMER bepaalt Helios.js zelf en mag niet meegestuurd worden (onbekende velden geven HTTP 400)

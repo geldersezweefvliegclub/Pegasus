@@ -59,13 +59,11 @@ export class ProgressieService {
     }
 
     async addProgressie(progressie: HeliosProgressie):Promise<HeliosBehaaldeProgressieDataset> {
-        const response: Response = await this.apiService.post('Progressie/SaveObject', JSON.stringify(progressie));
-        return await response.json();
+        return this.apiService.post('Progressie/SaveObject', JSON.stringify(progressie));
     }
 
     async updateProgressie(dr: HeliosDagRapport) {
-        const response: Response = await this.apiService.put('Progressie/SaveObject', JSON.stringify(dr));
-        return await response.json();
+        return this.apiService.put('Progressie/SaveObject', JSON.stringify(dr));
     }
 
     async deleteProgressie(id: number) {

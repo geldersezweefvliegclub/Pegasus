@@ -19,8 +19,6 @@ export class ImageService {
     formEmulated.append('ID', ID.toString());
     formEmulated.append('FILE', base64string);
 
-    const response = await this.apiService.post('Leden/UploadAvatar', formEmulated);
-
-    return response.json();
+    return this.apiService.post('Leden/UploadAvatar', formEmulated);
   }
 }

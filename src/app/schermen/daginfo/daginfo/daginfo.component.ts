@@ -179,7 +179,7 @@ export class DaginfoComponent implements OnInit, OnDestroy{
             this.daginfoService.addDagInfo(this.dagInfo).then((di) => {
                 this.dagInfo = di;
                 this.error = undefined;
-                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM) + " is toegevoegd"}
+                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM!) + " is toegevoegd"}
             }).catch(e => {
                 this.error = e;
             });
@@ -187,7 +187,7 @@ export class DaginfoComponent implements OnInit, OnDestroy{
             this.daginfoService.updateDagInfo(this.dagInfo).then((di) => {
                 this.dagInfo = di;
                 this.error = undefined
-                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM)  + " is aangepast"}
+                this.success = {titel: "Dag info", beschrijving: this.sharedService.datumDMJ(di.DATUM!) + " is aangepast"}
             }).catch(e => {
                 this.error = e;
             });
