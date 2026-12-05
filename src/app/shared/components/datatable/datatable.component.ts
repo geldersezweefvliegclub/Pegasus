@@ -1,4 +1,4 @@
-import { Component, NgZone, viewChild, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
+import { Component, ElementRef, NgZone, viewChild, OnChanges, OnDestroy, OnInit, SimpleChanges, Type, inject, input, output } from '@angular/core';
 import {
     ColDef,
     ColumnMovedEvent,
@@ -85,6 +85,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     private readonly storageService = inject(StorageService);
     private readonly zone = inject(NgZone);
     private readonly kiezer = viewChild.required(ModalComponent);
+    private readonly gridHouder = viewChild.required<ElementRef<HTMLElement>>('gridHouder');
 
     private api: GridApi | undefined;
     private columnStateTimer: number | null = null;
@@ -175,8 +176,13 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         } catch {
             // geen opslag in de browser beschikbaar
         }
+        // ngOnChanges kan al geweest zijn voordat het grid klaar was (bijv. als het grid pas verschijnt nadat de
+        // data al opgehaald is, zoals bij het vergroten van het scherm): dan hier de rijen en laadstatus zetten,
+        // anders blijft het grid leeg met de spinner
         this.api!.setGridOption("columnDefs", this.columnDefs());
         this.zetKolomIndeling();
+        this.api!.setGridOption("rowData", this.rowData());
+        this.api!.setGridOption("loading", this.loading());
         this.sizeColumnsToFit();
 
         this.columnStateTimer = window.setInterval(() => {
@@ -186,8 +192,9 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
 
     private sizeColumnsToFit() {
         // heeft de gebruiker zelf kolommen breder of smaller gemaakt, dan die breedtes houden; de overige kolommen
-        // vullen met flex de rest van de breedte
-        if (this.api && !this.kolomIndeling()) {
+        // vullen met flex de rest van de breedte. Een verborgen grid (bijv. in een gesloten popup of een andere tab)
+        // heeft geen breedte: dan overslaan, anders geeft AG Grid waarschuwing #29
+        if (this.api && !this.kolomIndeling() && this.gridHouder().nativeElement.clientWidth > 0) {
             if (this.sizeToFit()) {
                 this.api.sizeColumnsToFit();
             }
