@@ -210,7 +210,7 @@
                                                                     <div>
                                                                         <a aria-label="Naar dashboard"
                                                                            [routerLink]="['/dashboard']"
-                                                                           [queryParams]="{lidID: lid.LID_ID}">{{ lid.NAAM }}</a>
+                                                                           [queryParams]="{lid: lid.LID_ID | lidGuid}">{{ lid.NAAM }}</a>
                                                                     </div>
                                                                 }
                                                             </div>
@@ -373,7 +373,7 @@
                                                                     <div>
                                                                         <a aria-label="Naar dashboard"
                                                                            [routerLink]="['/dashboard']"
-                                                                           [queryParams]="{lidID: lid.LID_ID}">{{ lid.NAAM }}</a>
+                                                                           [queryParams]="{lid: lid.LID_ID | lidGuid}">{{ lid.NAAM }}</a>
                                                                     </div>
                                                                 }
                                                             </div>

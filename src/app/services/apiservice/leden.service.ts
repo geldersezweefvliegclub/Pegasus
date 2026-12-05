@@ -19,6 +19,7 @@ export class LedenService {
     private ledenCache: HeliosLeden  = { dataset: []};       // return waarde van API call
     private overslaan = false;
     private ledenStore = new BehaviorSubject(this.ledenCache.dataset);
+    private guidPerId = new Map<number, string>();             // ID → GUID van ieder opgehaald lid, verandert nooit
 
     // afgeleid van bovenstaande variabelen, moet daarom na de declaratie ervan staan
     public readonly ledenChange = this.ledenStore.asObservable();      // nieuwe leden beschikbaar
@@ -104,6 +105,9 @@ export class LedenService {
             const response: Response = await this.apiService.get('Leden/GetObjects', getParams);
 
             this.ledenCache = await response.json();
+            this.ledenCache.dataset?.forEach(l => {
+                if (l.ID && l.GUID) this.guidPerId.set(l.ID, l.GUID);
+            });
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -121,10 +125,39 @@ export class LedenService {
         return response.json();
     }
 
+    // Een lid ophalen met zijn GUID, bijv. uit de URL (/dashboard?lid=<GUID>)
+    async getLidOpGuid(guid: string): Promise<HeliosLid> {
+        // kunnen alleen data ophalen als we ingelogd zijn
+        if (!this.loginService.isIngelogd()) {
+            return {};
+        }
+        const response: Response = await this.apiService.get('Leden/GetObject', {'GUID': guid});
+        return response.json();
+    }
+
+    // De GUID van een lid uit de leden die al opgehaald zijn, zonder API aanroep; undefined als het lid (nog) niet
+    // bekend is. Voor links in een template, zie LidGuidPipe
+    lidGuid(id: number | null | undefined): string | undefined {
+        return id ? this.guidPerId.get(id) : undefined;
+    }
+
+    // Het ID van een lid met deze GUID: eerst in de opgehaalde leden, anders via de API (ook een verwijderd lid)
+    async idVanLidGuid(guid: string): Promise<number> {
+        for (const [id, g] of this.guidPerId) {
+            if (g === guid) return id;
+        }
+        const lid = await this.getLidOpGuid(guid);
+        return lid.ID!;
+    }
+
     // De GUID van een lid. Helios.js vraagt een record op met de GUID, Pegasus werkt intern met het ID (de foreign
     // keys zoals VLIEGER_ID blijven integer). Eerst in de lijst in het geheugen, anders opnieuw ophalen, en als laatste
     // bij de verwijderde leden (zonder de lijst in het geheugen te overschrijven)
     async guidVanLid(id: number): Promise<string> {
+        const bekend = this.guidPerId.get(id);
+        if (bekend) {
+            return bekend;
+        }
         let lid = this.ledenCache?.dataset?.find(l => l.ID === id);
         if (!lid?.GUID) {
             await this.getLeden();

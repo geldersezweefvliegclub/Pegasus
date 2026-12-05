@@ -3,6 +3,7 @@ import { ICellRendererParams } from 'ag-grid-community';
 import { AgRendererComponent } from 'ag-grid-angular';
 import { LoginService } from '../../../services/apiservice/login.service';
 import { RouterLink } from '@angular/router';
+import { LedenService } from '../../../services/apiservice/leden.service';
 
 @Component({
     selector: 'app-vlieger-render',
@@ -12,13 +13,14 @@ import { RouterLink } from '@angular/router';
 })
 export class VoorinRenderComponent implements AgRendererComponent {
     // variablen in html formulier
-    protected lidID: string;
+    protected lidGuid = '';          // GUID van het lid voor de link naar het dashboard
     protected grid_vliegernaam: string;
     protected naarDashboard = false;
     protected error = false;
 
     // private variable voor ts script
     private readonly loginService = inject(LoginService);
+    private readonly ledenService = inject(LedenService);
 
     // Als de vlieger geen clublid is, dan is de naam handmatig ingevoerd
     agInit(params: ICellRendererParams): void {
@@ -30,7 +32,7 @@ export class VoorinRenderComponent implements AgRendererComponent {
             {
                 const ui = this.loginService.userInfo?.Userinfo;
 
-                this.lidID = params.data.VLIEGER_ID;
+                this.lidGuid = this.ledenService.lidGuid(params.data.VLIEGER_ID) ?? '';
                 this.naarDashboard = (ui?.isBeheerder || ui?.isCIMT || ui?.isInstructeur) as boolean;
             }
             this.grid_vliegernaam = params.data.VLIEGERNAAM_LID;

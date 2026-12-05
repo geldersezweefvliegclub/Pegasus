@@ -35,7 +35,7 @@
                                     }
                                     <div class="naam text-nowrap"><a aria-label="Naar dashboard"
                                                                      [routerLink]="['/dashboard']"
-                                                                     [queryParams]='{lidID: trk.LID_ID}'>{{ trk.LID_NAAM }}</a>
+                                                                     [queryParams]='{lid: trk.LID_ID | lidGuid}'>{{ trk.LID_NAAM }}</a>
                                     </div>
                                 </div>
                             </td>
@@ -48,7 +48,7 @@
                                         }
                                         <div class="naam text-nowrap"><a aria-label="Naar dashboard"
                                                                          [routerLink]="['/dashboard']"
-                                                                         [queryParams]='{lidID: trk.LID_ID}'>{{ trk.LID_NAAM }}</a>
+                                                                         [queryParams]='{lid: trk.LID_ID | lidGuid}'>{{ trk.LID_NAAM }}</a>
                                         </div>
                                     </div>
                                 }

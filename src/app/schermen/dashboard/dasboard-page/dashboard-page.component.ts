@@ -132,7 +132,7 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
             });      // status types (DBO, solo, brevet)```````
         });
 
-        // Als lidID is meegegeven in URL, moeten we de lidData ophalen
+        // Als een lid is meegegeven in de URL, moeten we de lidData ophalen
         this.activatedRoute.queryParams.subscribe(params => {
             // niet ingelogd, app component stuurt ons door naar de login pagina
             const hl = this.loginService.userInfo?.LidData as HeliosLid | undefined;
@@ -140,14 +140,13 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
                 return;
             }
 
-            let lidID = hl.ID!
-            if (params['lidID']) {
-                lidID = params['lidID'];
-            }
-
-            this.ledenService.getLid(lidID).then((l) => {
+            // ?lid=<GUID>: het dashboard van dat lid (de GUID is niet te raden), anders het eigen dashboard
+            const ophalen = (params['lid'] !== undefined) ? this.ledenService.getLidOpGuid(params['lid']) : this.ledenService.getLid(hl.ID!);
+            ophalen.then((l) => {
                 this.lidData = l
                 this.isDDWVer = (this.lidData.LIDTYPE_ID == 625);
+            }).catch(e => {
+                this.error = e;      // bijv. een onbekende of lege GUID in de URL
             });
         });
 

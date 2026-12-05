@@ -1,3 +1,4 @@
+import { LidGuidPipe } from '../../../shared/pipes/lid-guid.pipe';
 import { Component, OnDestroy, OnInit, inject, viewChild } from '@angular/core';
 import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { faInfoCircle, faStreetView } from '@fortawesome/free-solid-svg-icons';
@@ -51,7 +52,7 @@ export type HeliosAanwezigLedenDatasetExtended = HeliosAanwezigLedenDataset & {
     host: { class: 'scherm-pagina' },
     templateUrl: './aanmelden-page.component.html',
     styleUrls: ['./aanmelden-page.component.scss'],
-    imports: [ErrorComponent, IconButtonComponent, LidAanwezigEditorComponent, ModalComponent, FormsModule, NgTemplateOutlet, PegasusCardComponent, SamenvattingComponent, FaIconComponent, RouterLink, NgClass]
+    imports: [ErrorComponent, IconButtonComponent, LidAanwezigEditorComponent, ModalComponent, FormsModule, NgTemplateOutlet, PegasusCardComponent, SamenvattingComponent, FaIconComponent, RouterLink, NgClass, LidGuidPipe]
 })
 class AanmeldenPageComponent implements OnInit, OnDestroy {
     // variablen in html formulier

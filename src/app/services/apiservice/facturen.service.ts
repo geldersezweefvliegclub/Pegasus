@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HeliosFacturen, HeliosFacturenDataset, HeliosFactuur } from '../../types/Helios';
 import { APIService } from './api.service';
+import { LedenService } from './leden.service';
 import { KeyValueArray } from '../../types/Utils';
 import {DateTime} from "luxon";
 
@@ -9,6 +10,7 @@ import {DateTime} from "luxon";
 })
 export class FacturenService {
   private readonly apiService = inject(APIService);
+  private readonly ledenService = inject(LedenService);
 
   private facturenCache: HeliosFacturen = {dataset: []};      // return waarde van API call
   private teDoenCache: HeliosFacturen = {dataset: []};
@@ -80,7 +82,8 @@ export class FacturenService {
 
   async aanmakenFacturen(Jaar: number, ledenID: number[]) {
 
-    return this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_ID: ledenID}));
+    const ledenGuid = await Promise.all(ledenID.map(id => this.ledenService.guidVanLid(id)));
+    return this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_GUID: ledenGuid}));
   }
 
   async uploadFactuur(guid: string) {
@@ -89,7 +92,7 @@ export class FacturenService {
   }
 
   async uploadTransactieFactuur(LidID: number, datum: DateTime) {
-    const f = {LID_ID: LidID, DATUM: datum.toISODate()}
+    const f = {LID_GUID: await this.ledenService.guidVanLid(LidID), DATUM: datum.toISODate()}
     return this.apiService.post('Facturen/UploadTransactieFactuur', JSON.stringify(f));
   }
 

@@ -1,3 +1,6 @@
-<app-lid-editor class="scroll-vlak scroll-vlak-rijen" [lidID]="lidID"
-                [isRestoreMode]="isRestoreMode"
-                [isVerwijderMode]='isVerwijderMode'/>
+<app-error [error]='error'/>
+@if (lidID !== undefined) {
+    <app-lid-editor class="scroll-vlak scroll-vlak-rijen" [lidID]="lidID"
+                    [isRestoreMode]="isRestoreMode"
+                    [isVerwijderMode]='isVerwijderMode'/>
+}

@@ -21,7 +21,7 @@
                             } @if (naarDashboard) {
                             <div>
                                 <a aria-label="Naar dashboard" [routerLink]="['/dashboard']"
-                                   [queryParams]="{lidID: lid.ID}">{{ lid.NAAM }}</a>
+                                   [queryParams]="{lid: lid.GUID}">{{ lid.NAAM }}</a>
                             </div>
                         } @if ((lid.EMAIL !== undefined) && (lid.EMAIL !== null)) {
                             <div class="ms-1">

@@ -14,6 +14,7 @@ import { BehaviorSubject } from 'rxjs';
 import { SharedService } from '../shared/shared.service';
 import { debounceTime } from 'rxjs/operators';
 import { LoginService } from './login.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +22,7 @@ import { LoginService } from './login.service';
 export class AanwezigLedenService {
     private readonly apiService = inject(APIService);
     private readonly loginService = inject(LoginService);
+    private readonly ledenService = inject(LedenService);
     private readonly sharedService = inject(SharedService);
 
     private aanwezigCache = new Map<string, HeliosAanwezigLeden>(); // return waarde van API call, per opgevraagde periode/selectie
@@ -179,7 +181,7 @@ export class AanwezigLedenService {
     }
 
     async afmelden(lidID: number): Promise<any> {
-        return this.apiService.post('AanwezigLeden/Afmelden', JSON.stringify({ LID_ID: lidID }));
+        return this.apiService.post('AanwezigLeden/Afmelden', JSON.stringify({ LID_GUID: await this.ledenService.guidVanLid(lidID) }));
     }
 
     async updateAanmelding(record: HeliosAanwezigLedenDataset): Promise<any> {

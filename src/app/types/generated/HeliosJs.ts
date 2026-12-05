@@ -4256,7 +4256,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-04T21:39:38.137Z
+             * @default 2026-12-05T19:25:59.912Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4317,7 +4317,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-04T21:39:38.138Z
+             * @default 2026-12-05T19:25:59.914Z
              */
             INGEVOERD?: string | null;
             /**
@@ -5136,11 +5136,8 @@ export interface components {
         AfmeldenRequest: {
             /** @description GUID van de aanmelding, indien bekend */
             GUID?: string;
-            /**
-             * Format: int32
-             * @description Lid dat zich afmeldt
-             */
-            LID_ID: number;
+            /** @description GUID van het lid dat zich afmeldt */
+            LID_GUID: string;
             /** Format: date-time */
             VERTREK?: string | null;
         };
@@ -6844,11 +6841,8 @@ export interface components {
         AfmeldenVliegtuigRequest: {
             /** @description GUID van de aanmelding, indien bekend */
             GUID?: string;
-            /**
-             * Format: int32
-             * @description Vliegtuig dat wordt afgemeld
-             */
-            VLIEGTUIG_ID: number;
+            /** @description GUID van het vliegtuig dat wordt afgemeld */
+            VLIEGTUIG_GUID: string;
             /** Format: date-time */
             VERTREK?: string | null;
         };
@@ -7001,7 +6995,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-04T21:39:38.254Z
+             * @default 2026-12-05T19:26:00.202Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7052,7 +7046,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-04T21:39:38.257Z
+             * @default 2026-12-05T19:26:00.203Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7357,7 +7351,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-04T21:39:38.267Z
+             * @default 2026-12-05T19:26:00.217Z
              */
             DATUM?: string;
             /**
@@ -7425,7 +7419,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-04T21:39:38.268Z
+             * @default 2026-12-05T19:26:00.217Z
              */
             DATUM?: string;
             /**
@@ -8529,7 +8523,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-04T21:39:38.288Z
+             * @default 2026-12-05T19:26:00.267Z
              */
             DATUM?: string;
             /**
@@ -8616,7 +8610,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-04T21:39:38.289Z
+             * @default 2026-12-05T19:26:00.269Z
              */
             DATUM?: string;
             /**
@@ -9008,16 +9002,16 @@ export interface components {
         AanmakenFacturenRequest: {
             /** @description Jaar waarvoor de facturen aangemaakt worden */
             JAAR: number;
-            /** @description Lid IDs waarvoor een factuur aangemaakt wordt */
-            LID_ID: number[];
+            /** @description GUIDs van de leden waarvoor een factuur aangemaakt wordt */
+            LID_GUID: string[];
         };
         UploadFactuurRequest: {
             /** @description GUID van de factuur waarvoor de factuurgegevens op de MQTT bus gepubliceerd worden */
             GUID: string;
         };
         UploadTransactieFactuurRequest: {
-            /** @description LID_ID van de vlieger waarvan de DDWV-transacties gefactureerd worden */
-            LID_ID: number;
+            /** @description GUID van de vlieger waarvan de DDWV-transacties gefactureerd worden */
+            LID_GUID: string;
             /**
              * Format: date-time
              * @description Vliegdag waarvoor de DDWV-transacties gefactureerd worden
@@ -9136,7 +9130,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-04T21:39:38.298Z
+             * @default 2026-12-05T19:26:00.293Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9182,7 +9176,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-04T21:39:38.299Z
+             * @default 2026-12-05T19:26:00.294Z
              */
             INGEVOERD?: string | null;
             /**
@@ -12630,8 +12624,8 @@ export interface operations {
                 DATUM?: string;
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
-                /** @description CSV lijst van LID_IDs die opgehaald moeten worden */
-                IN?: string;
+                /** @description Alleen de aanmeldingen van deze leden, CSV lijst van GUIDs */
+                LID_GUID?: string;
                 /** @description Zoek in de naam van het lid */
                 SELECTIE?: string;
                 /** @description CSV lijst van IDs van lidtypes (601,602) */
@@ -13041,6 +13035,13 @@ export interface operations {
             };
             /** @description Geen toegang. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Lid of aanmelding met deze GUID niet gevonden. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -15570,6 +15571,13 @@ export interface operations {
             };
             /** @description Geen toegang. */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Vliegtuig of aanmelding met deze GUID niet gevonden. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

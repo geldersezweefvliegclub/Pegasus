@@ -154,8 +154,8 @@ export class LedenSchermComponent implements OnInit, OnDestroy {
         hide: false,
         cellRenderer: 'deleteAction', headerName: '', sortable: false,
         cellRendererParams: {
-            onDeleteClicked: (ID: number) => {
-                this.router.navigate(['profiel'], {queryParams: {lidID: ID, delete: true}});
+            onDeleteClicked: (_ID: number, GUID: string) => {
+                this.router.navigate(['profiel'], {queryParams: {lid: GUID, delete: true}});
             }
         },
     }];
@@ -169,8 +169,8 @@ export class LedenSchermComponent implements OnInit, OnDestroy {
         hide: false,
         cellRenderer: 'restoreAction', headerName: '', sortable: false,
         cellRendererParams: {
-            onRestoreClicked: (ID: number) => {
-                this.router.navigate(['profiel'], {queryParams: {lidID: ID, restore: true}});
+            onRestoreClicked: (_ID: number, GUID: string) => {
+                this.router.navigate(['profiel'], {queryParams: {lid: GUID, restore: true}});
             }
         },
     }];
@@ -245,7 +245,7 @@ export class LedenSchermComponent implements OnInit, OnDestroy {
 
     // openen van popup om lid starts van een nieuw lid te kunnen invoeren
     protected addLid(): void {
-        this.router.navigate(['profiel'], {queryParams: {lidID: -1}}).then();
+        this.router.navigate(['profiel'], {queryParams: {nieuw: true}}).then();
     }
 
     // schakelen tussen deleteMode JA/NEE. In deleteMode kun je leden verwijderen
@@ -458,7 +458,7 @@ export class LedenSchermComponent implements OnInit, OnDestroy {
     protected bewerkLid($event: RowDoubleClickedEvent) {
         const ui = this.loginService.userInfo?.Userinfo;
         if (ui?.isBeheerder || ui?.isBeheerderDDWV || ui?.isInstructeur || ui?.isCIMT || ui!.isRooster) {
-            this.router.navigate(['profiel'], {queryParams: {lidID: $event.data.ID}});
+            this.router.navigate(['profiel'], {queryParams: {lid: $event.data.GUID}});
         }
     }
 }

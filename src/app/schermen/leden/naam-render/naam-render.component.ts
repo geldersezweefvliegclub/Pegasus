@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
 export class NaamRenderComponent implements AgRendererComponent {
   // variablen in html formulier
   protected naam: string;
-  protected lidID: string;
+  protected lidGuid = '';          // GUID van het lid voor de link naar het dashboard
   protected naarDashboard = false;
 
   // private variable voor ts script
@@ -24,7 +24,7 @@ export class NaamRenderComponent implements AgRendererComponent {
 
     this.naarDashboard = (ui?.isBeheerder || ui?.isCIMT || ui?.isInstructeur) as boolean;
     this.naam = params.value;
-    this.lidID = params.data.ID;
+    this.lidGuid = params.data.GUID;
   }
 
   refresh(_: ICellRendererParams): boolean {

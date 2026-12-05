@@ -2,6 +2,6 @@
     <div>{{ naam }}</div>
 } @if (naarDashboard) {
     <div>
-    <a aria-label="Naar dashboard" [routerLink]="['/dashboard']" [queryParams]="{lidID: lidID}">{{naam}}</a>
+    <a aria-label="Naar dashboard" [routerLink]="['/dashboard']" [queryParams]="{lid: lidGuid}">{{naam}}</a>
     </div>
 }

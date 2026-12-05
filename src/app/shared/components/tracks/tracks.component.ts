@@ -1,3 +1,4 @@
+import { LidGuidPipe } from '../../pipes/lid-guid.pipe';
 import { Component, OnChanges, OnDestroy, OnInit, SimpleChanges, inject, input, viewChild } from '@angular/core';
 import { HeliosLedenDataset, HeliosTrack, HeliosTracksDataset } from '../../../types/Helios';
 import { TracksService } from '../../../services/apiservice/tracks.service';
@@ -40,7 +41,7 @@ export interface TracksLedenDataset extends HeliosTracksDataset {
     selector: 'app-tracks',
     templateUrl: './tracks.component.html',
     styleUrls: ['./tracks.component.scss'],
-    imports: [ErrorComponent, SuccessComponent, FaIconComponent, AvatarComponent, RouterLink, IconButtonComponent, StatusButtonComponent, PegasusCardComponent, StatusComponent, PvbComponent, RecencyComponent, VliegerLogboekTotalenComponent, TrackEditorComponent]
+    imports: [ErrorComponent, SuccessComponent, FaIconComponent, AvatarComponent, RouterLink, IconButtonComponent, StatusButtonComponent, PegasusCardComponent, StatusComponent, PvbComponent, RecencyComponent, VliegerLogboekTotalenComponent, TrackEditorComponent, LidGuidPipe]
 })
 export class TracksComponent implements OnInit, OnDestroy, OnChanges {
     readonly VliegerID = input<number>();

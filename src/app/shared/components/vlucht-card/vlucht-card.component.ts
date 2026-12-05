@@ -1,3 +1,4 @@
+import { LidGuidPipe } from '../../pipes/lid-guid.pipe';
 import { Component, Input, OnInit, inject, input, viewChild } from '@angular/core';
 import { HeliosLogboekDataset, HeliosStartDataset } from '../../../types/Helios';
 import { LoginService } from '../../../services/apiservice/login.service';
@@ -17,7 +18,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     selector: 'app-vlucht-card',
     templateUrl: './vlucht-card.component.html',
     styleUrls: ['./vlucht-card.component.scss'],
-    imports: [RouterLink, IconButtonComponent, FaIconComponent, TijdInvoerComponent, StartEditorComponent, TrackEditorComponent]
+    imports: [RouterLink, IconButtonComponent, FaIconComponent, TijdInvoerComponent, StartEditorComponent, TrackEditorComponent, LidGuidPipe]
 })
 export class VluchtCardComponent implements OnInit {
     readonly logboek = input<HeliosLogboekDataset>();

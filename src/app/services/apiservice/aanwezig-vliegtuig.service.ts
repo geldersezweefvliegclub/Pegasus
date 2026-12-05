@@ -10,6 +10,7 @@ import { BehaviorSubject } from 'rxjs';
 import { SharedService } from '../shared/shared.service';
 import { debounceTime } from 'rxjs/operators';
 import { LoginService } from './login.service';
+import { VliegtuigenService } from './vliegtuigen.service';
 
 @Injectable({
     providedIn: 'root'
@@ -18,6 +19,7 @@ export class AanwezigVliegtuigService {
     private readonly apiService = inject(APIService);
     private readonly loginService = inject(LoginService);
     private readonly sharedService = inject(SharedService);
+    private readonly vliegtuigenService = inject(VliegtuigenService);
 
     private aanwezigCache: HeliosAanwezigVliegtuigen = { dataset: []};   // return waarde van API call
     private aanwezigDagCache: HeliosAanwezigVliegtuigenDataset[] = [];       // vliegtuigen aanwezig op de geselecteerde dag
@@ -147,6 +149,6 @@ export class AanwezigVliegtuigService {
     }
 
     async afmelden(vliegtuigID: number): Promise<any> {
-        return this.apiService.post('AanwezigVliegtuigen/Afmelden', JSON.stringify({ VLIEGTUIG_ID: vliegtuigID }));
+        return this.apiService.post('AanwezigVliegtuigen/Afmelden', JSON.stringify({ VLIEGTUIG_GUID: await this.vliegtuigenService.guidVanVliegtuig(vliegtuigID) }));
     }
 }

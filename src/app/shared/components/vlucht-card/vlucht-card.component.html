@@ -47,7 +47,7 @@
                 </td>
             } @if (naarDashboard(true)) {
             <td><a aria-label="Naar dashboard" [routerLink]="['/dashboard']"
-                   [queryParams]="{lidID: start.VLIEGER_ID}">{{ start.VLIEGERNAAM_LID }}</a>
+                   [queryParams]="{lid: start.VLIEGER_ID | lidGuid}">{{ start.VLIEGERNAAM_LID }}</a>
             </td>
         } @if (!this.inTijdspan || !start.STARTTIJD) {
             <td class="tijd rechts">{{ start.STARTTIJD }}</td>
@@ -108,7 +108,7 @@
                         </div>
                     } @if (naarDashboard(false)) {
                     <div><a aria-label="Naar dashboard" [routerLink]="['/dashboard']"
-                            [queryParams]="{lidID: start.INZITTENDE_ID}">{{ start.INZITTENDENAAM_LID }}</a></div>
+                            [queryParams]="{lid: start.INZITTENDE_ID | lidGuid}">{{ start.INZITTENDENAAM_LID }}</a></div>
                 }
                 </td>
             } @if (!this.inTijdspan || !start.LANDINGSTIJD) {

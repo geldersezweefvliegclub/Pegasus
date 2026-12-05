@@ -4,7 +4,7 @@
             <div>{{ grid_inzittendenaam }}</div>
         } @if (naarDashboard) {
         <div>
-        <a aria-label="Naar dashboard" [routerLink]="['/dashboard']" [queryParams]="{lidID: lidID}">{{grid_inzittendenaam}}</a>
+        <a aria-label="Naar dashboard" [routerLink]="['/dashboard']" [queryParams]="{lid: lidGuid}">{{grid_inzittendenaam}}</a>
         </div>
     }
     </div>
