@@ -1,4 +1,4 @@
-import { Component, OnChanges, OnDestroy, OnInit, SimpleChanges, inject, input, viewChild } from '@angular/core';
+import { Component, OnChanges, OnDestroy, OnInit, SimpleChanges, inject, input, output, viewChild } from '@angular/core';
 import { ColDef, RowClassParams } from 'ag-grid-community';
 import { HeliosLogboekDataset, HeliosStartDataset, HeliosTrack } from '../../../types/Helios';
 import { DateTime, Interval } from 'luxon';
@@ -44,6 +44,9 @@ export class VliegerLogboekComponent implements OnInit, OnChanges, OnDestroy {
     readonly deleteMode = input(false);
     readonly Kolommen = input("");
     readonly MaxItems = input(1000);
+    // export naar Excel in het menu van het grid; het scherm doet de export zelf
+    readonly exportEnabled = input(false);
+    readonly exporteren = output<void>();
 
     // variablen in html formulier
     protected toonLogboekKlein = false;     // Klein formaat van het vliegerlogboek

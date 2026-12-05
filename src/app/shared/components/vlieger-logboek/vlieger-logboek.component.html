@@ -11,6 +11,8 @@
             [frameworkComponents]="frameworkComponents"
             (rowDoubleClicked)="openStartEditor($event.data)"
             [pagination]="true"
+            [exportEnabled]="exportEnabled()"
+            (exporteren)="exporteren.emit()"
                        class='h-100'/>
     </div>
 } @if (toonLogboekKlein) {

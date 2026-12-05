@@ -217,13 +217,12 @@
     <app-modal #logboekPopup popupClass="popupLarge" titel="Logboek van {{lidData.NAAM}}">
         <div body>
         <div class="popupLargeWrapper">
-            <div class="excel">
-                <img class="logo" src="/assets/img/excel-logo.png" alt="excel logo" (click)="this.exportLogboek()"/>
-            </div>
-            <div class="d-flex flex-column justify-content-between h-100">
-                <app-vlieger-logboek class="maxHoogte"
+            <div class="d-flex flex-column h-100">
+                <app-vlieger-logboek class="logboekGroot"
                         id="vliegerlogboekgrid-groot"
                         Kolommen="OPMERKINGEN,VELD,STARTMETHODE"
+                        [exportEnabled]="true"
+                        (exporteren)="exportLogboek()"
                         [VliegerID]="lidData.ID!"
                                      [deleteMode]='verwijderMode'/>
             </div>

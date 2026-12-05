@@ -31,17 +31,6 @@
 }
 
 
-.excel {
-  position: absolute;
-  right: 12px;
-  top: 10px;
-  z-index: 10;
-
-  .logo {
-    height: 35px;
-  }
-}
-
 .toolbar {
   z-index: 5;
   margin-top: -30px;    // over grid footer heen leggen
@@ -68,7 +57,10 @@
   margin-top: 5px;
 }
 
-.maxHoogte {
-  overflow: scroll;
+// het logboek in de popup vult de hele hoogte; het grid scrolt zelf
+.logboekGroot {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
