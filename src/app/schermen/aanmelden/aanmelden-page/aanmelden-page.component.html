@@ -382,14 +382,11 @@
                                                                      style="white-space: pre;">{{ lid.STATUS }}
                                                                 </div>
                                                             }
-                                                            @if (DateDiff(dagInRooster.DATUM) <= 0 && (isBeheerder || isBeheerderDDWV) && !lid.ZELFSTART_ABONNEMENT && !lid.TRANSACTIE_ID && dagInRooster.DDWV && (lid.LIDTYPE_ID === 625 || !dagInRooster.CLUB_BEDRIJF) && !dagInRooster.WINTER_WERK) {
+                                                            @if (DateDiff(dagInRooster.DATUM) <= 0 && (isBeheerder || isBeheerderDDWV) && !lid.TRANSACTIE_ID && dagInRooster.DDWV && (lid.LIDTYPE_ID === 625 || !dagInRooster.CLUB_BEDRIJF) && !dagInRooster.WINTER_WERK) {
                                                                 <div class="fas fa-exclamation-triangle niet-betaald ms-1"
                                                                      data-toggle="tooltip" title="DDWV nog niet betaald"
                                                                 >
                                                                 </div>
-                                                            }
-                                                            @if (DateDiff(dagInRooster.DATUM) <= 0 && lid.ZELFSTART_ABONNEMENT && (isBeheerder || isBeheerderDDWV) && !dagInRooster.WINTER_WERK) {
-                                                                <div>&nbsp;ZSA</div>
                                                             }
                                                         </div>
                                                     </td>

@@ -3440,8 +3440,6 @@ export interface components {
             TECHNICUS: boolean;
             /** @description Clubblad wordt per post verstuurd */
             CLUBBLAD_POST: boolean;
-            /** @description Zelfstarts afbetaald voor lopende seizoen */
-            ZELFSTART_ABONNEMENT: boolean;
             /**
              * Format: date-time
              * @description Geldigheid medische keuring
@@ -3583,8 +3581,6 @@ export interface components {
             TECHNICUS: boolean;
             /** @description Clubblad wordt per post verstuurd */
             CLUBBLAD_POST: boolean;
-            /** @description Zelfstarts afbetaald voor lopende seizoen */
-            ZELFSTART_ABONNEMENT: boolean;
             /**
              * Format: date-time
              * @description Geldigheid medische keuring
@@ -3789,11 +3785,6 @@ export interface components {
              * @default false
              */
             CLUBBLAD_POST?: boolean;
-            /**
-             * @description Zelfstarts afbetaald voor lopende seizoen
-             * @default false
-             */
-            ZELFSTART_ABONNEMENT?: boolean;
             /**
              * Format: date-time
              * @description Geldigheid medische keuring
@@ -4002,11 +3993,6 @@ export interface components {
              * @default false
              */
             CLUBBLAD_POST?: boolean;
-            /**
-             * @description Zelfstarts afbetaald voor lopende seizoen
-             * @default false
-             */
-            ZELFSTART_ABONNEMENT?: boolean;
             /**
              * Format: date-time
              * @description Geldigheid medische keuring
@@ -4256,7 +4242,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:29:59.909Z
+             * @default 2026-12-05T20:45:06.317Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4317,7 +4303,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:29:59.910Z
+             * @default 2026-12-05T20:45:06.319Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4887,8 +4873,6 @@ export interface components {
             STARTLEIDER?: boolean;
             /** @description Is het lid lierist */
             LIERIST?: boolean;
-            /** @description Heeft het lid een zelfstart abonnement */
-            ZELFSTART_ABONNEMENT?: boolean;
             /** @description Vliegstatus type ID van het lid */
             STATUSTYPE_ID?: number;
             /** @description Code van de vliegstatus van het lid */
@@ -6931,7 +6915,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:30:00.030Z
+             * @default 2026-12-05T20:45:06.741Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6982,7 +6966,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:30:00.031Z
+             * @default 2026-12-05T20:45:06.742Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7287,7 +7271,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:30:00.038Z
+             * @default 2026-12-05T20:45:06.768Z
              */
             DATUM?: string;
             /**
@@ -7355,7 +7339,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:30:00.038Z
+             * @default 2026-12-05T20:45:06.769Z
              */
             DATUM?: string;
             /**
@@ -8459,7 +8443,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:30:00.065Z
+             * @default 2026-12-05T20:45:06.834Z
              */
             DATUM?: string;
             /**
@@ -8546,7 +8530,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:30:00.065Z
+             * @default 2026-12-05T20:45:06.863Z
              */
             DATUM?: string;
             /**
@@ -8873,8 +8857,6 @@ export interface components {
             TECHNICUS: boolean;
             /** @description Clubblad wordt per post verstuurd */
             CLUBBLAD_POST: boolean;
-            /** @description Zelfstarts afbetaald voor lopende seizoen */
-            ZELFSTART_ABONNEMENT: boolean;
             /**
              * Format: date-time
              * @description Geldigheid medische keuring
@@ -9066,7 +9048,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:30:00.075Z
+             * @default 2026-12-05T20:45:06.921Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9112,7 +9094,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:30:00.076Z
+             * @default 2026-12-05T20:45:06.923Z
              */
             INGEVOERD?: string | null;
             /**
