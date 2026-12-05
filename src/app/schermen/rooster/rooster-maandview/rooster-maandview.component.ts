@@ -374,7 +374,7 @@ export class RoosterMaandviewComponent implements OnInit {
             console.error("Datum " + roosterdag.DATUM + " onbekend");  // dat mag nooit voorkomen
             return false;
         }
-        this.dienstenService.deleteDienst(roosterdag.Diensten[typeDienstID].ID!).then(() => delete this.rooster[roosterIndex].Diensten[typeDienstID]);
+        this.dienstenService.deleteDienst(roosterdag.Diensten[typeDienstID].GUID!).then(() => delete this.rooster[roosterIndex].Diensten[typeDienstID]);
 
         // totalen aanpassen als het een clubdag is, sleepdiensten tellen niet mee
         if ((roosterdag.CLUB_BEDRIJF) && (typeDienstID != this.configService.SLEEPVLIEGER_TYPE_ID)) {
@@ -400,6 +400,7 @@ export class RoosterMaandviewComponent implements OnInit {
         const ingevoerd = this.rooster[roosterIndex]
         const rooster: HeliosRoosterDag = {
             ID: ingevoerd.ID,
+            GUID: ingevoerd.GUID,
             DDWV: ingevoerd.DDWV,
             CLUB_BEDRIJF: ingevoerd.CLUB_BEDRIJF,
             WINTER_WERK: ingevoerd.WINTER_WERK,

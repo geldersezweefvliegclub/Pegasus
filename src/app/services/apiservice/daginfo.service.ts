@@ -113,7 +113,7 @@ export class DaginfoService {
     }
 
     // haal de daginfo op van een enkele dag
-    private async getDagInfo(id: number | undefined, datum: DateTime | undefined): Promise<HeliosDagInfo> {
+    private async getDagInfo(guid: string | undefined, datum: DateTime | undefined): Promise<HeliosDagInfo> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
@@ -121,8 +121,8 @@ export class DaginfoService {
 
         try {
             // we halen de starts op met een ID
-            if (id) {
-                const response: Response = await this.apiService.get('Daginfo/GetObject', {'ID': id.toString()});
+            if (guid) {
+                const response: Response = await this.apiService.get('Daginfo/GetObject', {'GUID': guid});
                 this.dagInfo = await response.json();
             }
 

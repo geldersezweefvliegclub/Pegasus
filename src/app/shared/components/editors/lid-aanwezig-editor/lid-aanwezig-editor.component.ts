@@ -101,7 +101,7 @@ export class LidAanwezigEditorComponent implements OnInit, OnDestroy {
         // Ophalen uit de database, er kan iets veranderd zijn. Alleen als we bestaand record aanpassen
         if (record.ID) {
             this.isLoading = true
-            this.aanwezigLedenService.getAanwezigLid(record.ID!).then((a) => {
+            this.aanwezigLedenService.getAanwezigLid(record.GUID!).then((a) => {
                 this.isLoading = false;
                 this.aanwezig = a;
                 this.vliegtuigType2Vinkjes(this.aanwezig!.VOORKEUR_VLIEGTUIG_TYPE);

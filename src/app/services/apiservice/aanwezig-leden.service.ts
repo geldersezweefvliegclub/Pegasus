@@ -161,12 +161,12 @@ export class AanwezigLedenService {
         return response.json();
     }
 
-    async getAanwezigLid(id: number): Promise<HeliosAanwezigLedenDataset> {
+    async getAanwezigLid(guid: string): Promise<HeliosAanwezigLedenDataset> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('AanwezigLeden/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('AanwezigLeden/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -174,8 +174,8 @@ export class AanwezigLedenService {
         return this.apiService.post('AanwezigLeden/Aanmelden', JSON.stringify(this.naarAanmeldenFormaat(record)));
     }
 
-    async aanmeldingVerwijderen(id: number) {
-        await this.apiService.delete('AanwezigLeden/DeleteObject', {'ID': id.toString()});
+    async aanmeldingVerwijderen(guid: string) {
+        await this.apiService.delete('AanwezigLeden/DeleteObject', {'GUID': guid});
     }
 
     async afmelden(lidID: number): Promise<any> {
@@ -186,8 +186,8 @@ export class AanwezigLedenService {
         return this.apiService.put('AanwezigLeden/SaveObject', JSON.stringify(this.naarUpdateFormaat(record)));
     }
 
-    async deleteAanmelding(id: number) {
-        await this.apiService.delete('AanwezigLeden/DeleteObject', {'ID': id.toString()});
+    async deleteAanmelding(guid: string) {
+        await this.apiService.delete('AanwezigLeden/DeleteObject', {'GUID': guid});
     }
 
     // Aanmelden accepteert alleen de velden van AanmeldenRequest. Het record komt uit de GetObjects dataset en bevat
@@ -203,7 +203,7 @@ export class AanwezigLedenService {
     // SaveObject accepteert alleen de velden van UpdateOperAanwezigLidDto, onbekende velden uit de dataset geven HTTP 400.
     // AANKOMST en VERTREK komen als "HH:mm:ss" uit GetObjects, Helios.js wil een ISO 8601 datum string
     private naarUpdateFormaat(record: HeliosAanwezigLedenDataset): HeliosAanwezigLidUpdate {
-        const velden: (keyof HeliosAanwezigLidUpdate)[] = ['ID', 'DATUM', 'POSITIE', 'LID_ID', 'VOORAANMELDING', 'AANKOMST',
+        const velden: (keyof HeliosAanwezigLidUpdate)[] = ['ID', 'GUID', 'DATUM', 'POSITIE', 'LID_ID', 'VOORAANMELDING', 'AANKOMST',
             'VERTREK', 'OVERLAND_VLIEGTUIG_ID', 'VOORKEUR_VLIEGTUIG_TYPE', 'TRANSACTIE_ID', 'VELD_ID', 'OPMERKINGEN'];
 
         const data = record as Record<string, unknown>;

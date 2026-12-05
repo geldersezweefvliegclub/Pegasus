@@ -37,7 +37,7 @@ export class TypeEditorComponent  {
         this.type = type;   // vul alvast de editor met starts uit het grid
         if (type.ID) {
             this.formTitel = 'Bewerken';
-            this.haalTypeOp(type.ID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
+            this.haalTypeOp(type.GUID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
         } else {
             this.formTitel = "Toevoegen"
         }
@@ -52,11 +52,11 @@ export class TypeEditorComponent  {
     }
 
     // ophalen van type uit de database (via API)
-    private haalTypeOp(id: number): void {
+    private haalTypeOp(guid: string): void {
         this.isLoading = true;
 
         try {
-            this.typesService.getType(id).then((t) => {
+            this.typesService.getType(guid).then((t) => {
                 this.type = t;
                 this.isLoading = false;
             });
@@ -66,8 +66,8 @@ export class TypeEditorComponent  {
     }
 
     // Toon popup om type te verwijderen
-    openVerwijderPopup(id: number) {
-        this.haalTypeOp(id);
+    openVerwijderPopup(guid: string) {
+        this.haalTypeOp(guid);
         this.formTitel = 'Verwijderen';
 
         this.isSaving = false;
@@ -77,8 +77,8 @@ export class TypeEditorComponent  {
     }
 
     // Toon popup om type uit de prullenbak te halen
-    openRestorePopup(id: number) {
-        this.haalTypeOp(id);
+    openRestorePopup(guid: string) {
+        this.haalTypeOp(guid);
         this.formTitel = 'Herstellen';
 
         this.isSaving = false;
@@ -131,6 +131,7 @@ export class TypeEditorComponent  {
         else {
             t = {
                 ID: type.ID,
+                GUID: type.GUID,
                 EXT_REF: type.EXT_REF,
                 BEDRAG: type.BEDRAG,
                 EENHEDEN: type.EENHEDEN,
@@ -151,7 +152,7 @@ export class TypeEditorComponent  {
 
     // markeer een type als verwijderd
     protected Verwijderen(type: HeliosType) {
-        this.typesService.deleteType(type.ID!).then(() => {
+        this.typesService.deleteType(type.GUID!).then(() => {
             this.success = {
                 titel: "Type",
                 beschrijving: "Item is verwijderd"
@@ -165,7 +166,7 @@ export class TypeEditorComponent  {
 
     // het type herstellen, haal de markering 'verwijderd' weg
     protected Herstellen(type: HeliosType) {
-        this.typesService.restoreType(type.ID!).then(() => {
+        this.typesService.restoreType(type.GUID!).then(() => {
             this.success = {
                 titel: "Type",
                 beschrijving: "Item is weer beschikbaar"

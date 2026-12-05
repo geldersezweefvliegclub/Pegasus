@@ -32,11 +32,11 @@ export class ToegangsrechtenService {
         return this.apiService.post('Permissie/SaveObject', JSON.stringify({ROL_ID: rolId, ENDPOINT: endpoint}));
     }
 
-    async deleteToegangsrecht(id: number): Promise<void> {
-        await this.apiService.delete('Permissie/DeleteObject', {'ID': id.toString()});
+    async deleteToegangsrecht(guid: string): Promise<void> {
+        await this.apiService.delete('Permissie/DeleteObject', {'GUID': guid});
     }
 
-    async restoreToegangsrecht(id: number): Promise<void> {
-        await this.apiService.patch('Permissie/RestoreObject', {'ID': id.toString()});
+    async restoreToegangsrecht(guid: string): Promise<void> {
+        await this.apiService.patch('Permissie/RestoreObject', {'GUID': guid});
     }
 }

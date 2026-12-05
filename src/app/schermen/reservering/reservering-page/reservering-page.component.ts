@@ -314,7 +314,7 @@ export class ReserveringPageComponent implements OnInit, OnDestroy {
         })
 
         if (idx >= 0) {
-            this.reserveringenService.deleteReservering(this.data[idx].ID!).then(() => {
+            this.reserveringenService.deleteReservering(this.data[idx].GUID!).then(() => {
                 // we hebben een reservering verwijderd, dus we moeten opnieuw bepalen of er nog reserveringen gemaakt mogen worden
                 this.reserveringenService.MagNogReserveren().then((magNogReserveren) => {
                     this.magNogReserveren = magNogReserveren;

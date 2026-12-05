@@ -83,9 +83,9 @@ export class ProgressieEditorComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     // ophalen van een dag rapport
-    private async ophalen(id:number): Promise<HeliosBehaaldeProgressieDataset> {
+    private async ophalen(guid: string): Promise<HeliosBehaaldeProgressieDataset> {
         this.isLoading = true;
-        this.progressieService.getProgressie(id).then ((p) => {
+        this.progressieService.getProgressie(guid).then ((p) => {
             this.progressie = p;
             this.isLoading = false;
         }).catch(_ => {
@@ -129,12 +129,12 @@ export class ProgressieEditorComponent implements OnInit, OnDestroy, OnChanges {
     }
 
     // Openen van popup scherm voor nieuwe invoer
-    openVerwijderWijzigPopup(progressieID: number) {
+    openVerwijderWijzigPopup(progressieGuid: string) {
         this.isVerwijderMode = true;
         this.isLoading = false;
         this.isSaving = false;
 
-        this.ophalen(progressieID).then ((p: HeliosBehaaldeProgressieDataset) => {
+        this.ophalen(progressieGuid).then ((p: HeliosBehaaldeProgressieDataset) => {
             this.competentie = this.competenties().find((c) => c.ID == p.COMPETENTIE_ID);
 
             if (!this.competentie) {
@@ -228,7 +228,7 @@ export class ProgressieEditorComponent implements OnInit, OnDestroy, OnChanges {
     // markeer een track als verwijderd
     protected Verwijderen() {
         this.isSaving = true;
-        this.progressieService.deleteProgressie(this.progressie.ID!).then(() => {
+        this.progressieService.deleteProgressie(this.progressie.GUID!).then(() => {
             this.isSaving = false;
             this.success = {
                 titel: "Progressie",

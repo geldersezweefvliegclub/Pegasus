@@ -311,14 +311,19 @@ export class CompetentiesPageComponent implements OnInit, OnDestroy
       {
          return;
       }
+      const competentie = this.competenties.find(c => c.ID == item.competentieID);
+      if (!competentie?.GUID)
+      {
+         return;
+      }
       const aantalOnderliggend = this.competenties.filter(c => c.OUDER_ID == item.competentieID).length;
-      this.editor().openVerwijderPopup(item.competentieID, aantalOnderliggend);
+      this.editor().openVerwijderPopup(competentie.GUID, aantalOnderliggend);
    }
 
    // herstel popup van de editor voor een competentie uit het archief
    protected herstellen(competentie: HeliosCompetentiesDataset)
    {
-      this.editor().openRestorePopup(competentie.ID!);
+      this.editor().openRestorePopup(competentie.GUID!);
    }
 
    // Verplaats een competentie één plek omlaag (+1) of omhoog (-1) binnen zijn blok, door de plek te wisselen met de

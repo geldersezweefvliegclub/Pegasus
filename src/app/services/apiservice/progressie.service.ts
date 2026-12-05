@@ -10,12 +10,14 @@ import {
 } from '../../types/Helios';
 import { KeyValueArray } from '../../types/Utils';
 import { LoginService } from './login.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class ProgressieService {
     private readonly apiService = inject(APIService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
 
     private progressieCache: HeliosBehaaldeProgressie = { dataset: []};  // return waarde van API call
@@ -29,7 +31,7 @@ export class ProgressieService {
         }
 
         const getParams: KeyValueArray = {};
-        getParams['LID_ID'] = lidID.toString();
+        getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
 
         if ((this.progressieCache != undefined)  && (this.progressieCache.hash != undefined)) { // we hebben eerder de lijst opgehaald
             getParams['HASH'] = this.progressieCache.hash;
@@ -49,12 +51,12 @@ export class ProgressieService {
         return this.progressieCache?.dataset as [];
     }
 
-    async getProgressie(id: number): Promise<HeliosBehaaldeProgressieDataset> {
+    async getProgressie(guid: string): Promise<HeliosBehaaldeProgressieDataset> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Progressie/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Progressie/GetObject', {'GUID': guid});
         return await response.json();
     }
 
@@ -66,17 +68,17 @@ export class ProgressieService {
         return this.apiService.put('Progressie/SaveObject', JSON.stringify(dr));
     }
 
-    async deleteProgressie(id: number) {
-        await this.apiService.delete('Progressie/DeleteObject', {'ID': id.toString()});
+    async deleteProgressie(guid: string) {
+        await this.apiService.delete('Progressie/DeleteObject', {'GUID': guid});
     }
 
-    async restoreProgressie(id: number) {
-        await this.apiService.patch('Progressie/RestoreObject', {'ID': id.toString()});
+    async restoreProgressie(guid: string) {
+        await this.apiService.patch('Progressie/RestoreObject', {'GUID': guid});
     }
 
     async getBoom(lidID:number): Promise<HeliosProgressieBoom[]> {
         const getParams: KeyValueArray = {};
-        getParams['LID_ID'] = lidID.toString();
+        getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
 
         // starttoren heeft geen progressie nodig
         if (this.loginService.userInfo?.Userinfo!.isStarttoren) {
@@ -91,7 +93,7 @@ export class ProgressieService {
 
     async getProgressieKaart(lidID:number):Promise<HeliosProgressieKaartDataset[]> {
         const getParams: KeyValueArray = {};
-        getParams['LID_ID'] = lidID.toString();
+        getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
 
         // starttoren heeft geen progressie nodig
         if (this.loginService.userInfo?.Userinfo!.isStarttoren) {

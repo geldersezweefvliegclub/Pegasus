@@ -198,6 +198,7 @@ export class StartEditorComponent implements OnInit, OnDestroy {
             // vul alvast de editor met starts uit het grid
             this.start = {
                 ID: start.ID,
+                GUID: start.GUID,
                 DATUM: start.DATUM,
                 DAGNUMMER: start.DAGNUMMER,
                 VLIEGTUIG_ID: start.VLIEGTUIG_ID,
@@ -221,7 +222,7 @@ export class StartEditorComponent implements OnInit, OnDestroy {
             };
             if (start.ID) {
                 this.formTitel = 'Start bewerken';
-                this.haalStartOp(start.ID as number); // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
+                this.haalStartOp(start.GUID!); // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
             }
             else
             {
@@ -300,11 +301,11 @@ export class StartEditorComponent implements OnInit, OnDestroy {
     }
 
     // Ophalen van de start uit de database (via API)
-    private haalStartOp(id: number): void {
+    private haalStartOp(guid: string): void {
         this.isLoading = true;
 
         try {
-            this.startlijstService.getStart(id).then((start) => {
+            this.startlijstService.getStart(guid).then((start) => {
                 this.start = start;
                 this.isLoading = false;
 
@@ -450,8 +451,8 @@ export class StartEditorComponent implements OnInit, OnDestroy {
     }
 
     // toon popup om vlucht te verwijderen
-    openVerwijderPopup(id: number) {
-        this.haalStartOp(id);
+    openVerwijderPopup(guid: string) {
+        this.haalStartOp(guid);
         this.formTitel = 'Start verwijderen';
 
         this.isSaving = false;
@@ -461,8 +462,8 @@ export class StartEditorComponent implements OnInit, OnDestroy {
     }
 
     // toon popup om eerder verwijderde vlucht weer terug ui de prullenbak te halen
-    openRestorePopup(id: number) {
-        this.haalStartOp(id);
+    openRestorePopup(guid: string) {
+        this.haalStartOp(guid);
         this.formTitel = 'Start herstellen';
 
         this.isSaving = false;
@@ -562,7 +563,7 @@ export class StartEditorComponent implements OnInit, OnDestroy {
 
     // markeer een start als verwijderd
     protected Verwijderen() {
-        this.startlijstService.deleteStart(this.start.ID!).then(() => {
+        this.startlijstService.deleteStart(this.start.GUID!).then(() => {
             this.success = {
                 titel: "Startlijst",
                 beschrijving: `Vlucht #${this.start.DAGNUMMER} is verwijderd`
@@ -576,7 +577,7 @@ export class StartEditorComponent implements OnInit, OnDestroy {
 
     // de start moet hersteld worden, haal de markering 'verwijderd' weg
     protected Herstellen() {
-        this.startlijstService.restoreStart(this.start.ID!).then(() => {
+        this.startlijstService.restoreStart(this.start.GUID!).then(() => {
             this.success = {
                 titel: "Startlijst",
                 beschrijving: `Vlucht #${this.start.DAGNUMMER} is hersteld`

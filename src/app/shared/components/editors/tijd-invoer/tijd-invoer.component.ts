@@ -22,7 +22,7 @@ enum TypeTijdInvoer {
 }
 
 // de velden die we nodig hebben, de popup wordt geopend vanuit de startlijst en vanuit het logboek
-type TijdInvoerRecord = Pick<HeliosStartDataset, 'ID'> & {
+type TijdInvoerRecord = Pick<HeliosStartDataset, 'ID' | 'GUID'> & {
     DAGNUMMER?: number | null;
     REG_CALL?: string | null;
     DATUM?: string | null;
@@ -86,7 +86,7 @@ export class TijdInvoerComponent {
         this.isSaving = false;
         this.Invoer = TypeTijdInvoer.Starttijd;                 // dan weten we later dat we een starttijd aan het invoeren zijn
 
-        this.haalStartOp(record.ID as number).then(() => {
+        this.haalStartOp(record.GUID!).then(() => {
             this.vullenOverdag(this.vanTijd(), this.totTijd())
             if (this.start.STARTTIJD) {
                 this.tijdIngevoerd = this.start.STARTTIJD;      // starttijd kan ondertussen gewijzigd zijn
@@ -125,7 +125,7 @@ export class TijdInvoerComponent {
         this.isSaving = false;
         this.Invoer = TypeTijdInvoer.Landingstijd;                 // dan weten we later dat we een landingstijd aan het invoeren zijn
 
-        this.haalStartOp(record.ID as number).then(() => {
+        this.haalStartOp(record.GUID!).then(() => {
             this.vullenOverdag(this.vanTijd(), this.totTijd())
             if (this.start.LANDINGSTIJD) {
                 this.tijdIngevoerd = this.start.LANDINGSTIJD;       // landingstijd kan ondertussen gewijzigd zijn
@@ -162,12 +162,12 @@ export class TijdInvoerComponent {
     }
 
     // ophalen van de start, zodat we altijd met de laatste starts werken
-    private async haalStartOp(id: number): Promise<void> {
+    private async haalStartOp(guid: string): Promise<void> {
         this.isLoading = true;
         this.isSaving = false;
 
         try {
-            await this.startlijstService.getStart(id).then((start) => {
+            await this.startlijstService.getStart(guid).then((start) => {
                 this.start = start;
                 this.isLoading = false;
             });
@@ -200,7 +200,7 @@ export class TijdInvoerComponent {
     // De starttijd is ingevoerd/aangepast. Opslaan van de starttijd
     private opslaanStartTijd(start: HeliosStart) {
         this.isSaving = true;
-        this.startlijstService.startTijd(start.ID as number, start.DATUM as string, start.STARTTIJD as string).then((s) => {
+        this.startlijstService.startTijd(start.GUID as string, start.DATUM as string, start.STARTTIJD as string).then((s) => {
             const b = (s.STARTTIJD) ? `Starttijd ${s.STARTTIJD} opgeslagen` : 'Starttijd verwijderd'
             this.success = {
                 titel: "Startlijst",
@@ -217,7 +217,7 @@ export class TijdInvoerComponent {
     // De landingstijd is ingevoerd/aangepast. Opslaan van de landingstijd
     private opslaanLandingsTijd(start: HeliosStart) {
         this.isSaving = true;
-        this.startlijstService.landingsTijd(start.ID as number, start.DATUM as string, start.LANDINGSTIJD as string).then((s) =>
+        this.startlijstService.landingsTijd(start.GUID as string, start.DATUM as string, start.LANDINGSTIJD as string).then((s) =>
         {
             const b = (s.LANDINGSTIJD) ? `Landingstijd ${s.LANDINGSTIJD} opgeslagen` : 'Landingstijd verwijderd'
             this.success = {

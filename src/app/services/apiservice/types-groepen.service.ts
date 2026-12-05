@@ -24,7 +24,7 @@ export class TypesGroepenService {
     constructor() {
 
         // We hebben misschien eerder de types groepen opgehaald. Die gebruiken we totdat de API ze heeft opgehaald
-        const opgeslagen = this.storageService.ophalen<HeliosTypesGroepen>('typesGroepen');
+        const opgeslagen = this.storageService.ophalen<HeliosTypesGroepen>('typesGroepen-guid');
         if (opgeslagen) {
             this.typesGroepenCache = opgeslagen;
             this.typesGroepenStore.next(this.typesGroepenCache.dataset!)    // afvuren event met opgeslagen groepen dataset
@@ -46,7 +46,7 @@ export class TypesGroepenService {
         try {
             const response = await this.apiService.get('TypesGroepen/GetObjects', getParams);
             this.typesGroepenCache = await response.json();
-            this.storageService.opslaan('typesGroepen', this.typesGroepenCache);
+            this.storageService.opslaan('typesGroepen-guid', this.typesGroepenCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);

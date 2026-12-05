@@ -28,7 +28,8 @@ export class FactuurUploadenComponent implements OnInit {
   private readonly facturenService = inject(FacturenService);
   private readonly popup = viewChild.required(ModalComponent);
 
-  private IDs: number[] = [];
+  private IDs: number[] = [];                 // leden, voor de DDWV transactie facturen
+  private factuurGuids: string[] = [];        // facturen, voor de contributie facturen
   private transacties: HeliosTransactiesDataset[] = [];
 
   ngOnInit(): void {
@@ -37,11 +38,11 @@ export class FactuurUploadenComponent implements OnInit {
   }
 
   // Contributie en facturen factuur-uploaden
-  showPopupAndUploadFacturen(IDs: number[]) {
+  showPopupAndUploadFacturen(GUIDs: string[]) {
     this.popup().open();
-    this.IDs = IDs;
+    this.factuurGuids = GUIDs;
     this.counter = 0;
-    this.max = IDs.length;
+    this.max = GUIDs.length;
     this.isBezig = true;
     this.isKlaar = false;
 
@@ -77,8 +78,8 @@ export class FactuurUploadenComponent implements OnInit {
   private uploadEnkeleFactuur(sequence: number)
   {
     this.counter = sequence + 1;
-    this.facturenService.uploadFactuur(this.IDs[sequence]).then(() => {
-      if (this.counter < this.IDs.length) {
+    this.facturenService.uploadFactuur(this.factuurGuids[sequence]).then(() => {
+      if (this.counter < this.factuurGuids.length) {
         this.uploadEnkeleFactuur(this.counter)
       }
       else {

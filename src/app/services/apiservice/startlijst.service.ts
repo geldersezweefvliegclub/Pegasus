@@ -18,6 +18,8 @@ import { KeyValueArray } from '../../types/Utils';
 import { DateTime } from 'luxon';
 import { LoginService } from './login.service';
 import { CustomJsonSerializer, naarApiTijd } from '../../utils/Utils';
+import { LedenService } from './leden.service';
+import { VliegtuigenService } from './vliegtuigen.service';
 
 type parameters = Record<string, string>;
 
@@ -26,6 +28,8 @@ type parameters = Record<string, string>;
 })
 export class StartlijstService {
     private readonly apiService = inject(APIService);
+    private readonly vliegtuigenService = inject(VliegtuigenService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
 
     private startsCache: HeliosStarts = { dataset: []};                      // return waarde van API call
@@ -82,7 +86,7 @@ export class StartlijstService {
             getParams['HASH'] = this.logboekCache.hash;
         }
 
-        getParams['LID_ID'] = id.toString();
+        getParams['LID_GUID'] = await this.ledenService.guidVanLid(id);
         getParams['BEGIN_DATUM'] = startDatum.toISODate() as string;
         getParams['EIND_DATUM'] = eindDatum.toISODate() as string;
 
@@ -115,7 +119,7 @@ export class StartlijstService {
         }
 
         const getParams: parameters = {};
-        getParams['LID_ID'] = id.toString();
+        getParams['LID_GUID'] = await this.ledenService.guidVanLid(id);
         getParams['JAAR'] = jaar.toString();
 
         const response: Response = await this.apiService.get('Startlijst/GetLogboekTotalen', getParams);
@@ -126,7 +130,7 @@ export class StartlijstService {
 
     async getVliegtuigLogboek(id: number, startDatum: DateTime, eindDatum: DateTime, limit?: number): Promise<HeliosVliegtuigLogboekDataset[]> {
         const getParams: parameters = {};
-        getParams['ID'] = id.toString();
+        getParams['GUID'] = await this.vliegtuigenService.guidVanVliegtuig(id);
         getParams['BEGIN_DATUM'] = startDatum.toISODate() as string;
         getParams['EIND_DATUM'] = eindDatum.toISODate() as string;
 
@@ -157,7 +161,7 @@ export class StartlijstService {
 
     async getVliegtuigLogboekTotalen(id: number, jaar:number): Promise<HeliosVliegtuigLogboekTotalen> {
         const getParams: parameters = {};
-        getParams['ID'] = id.toString();
+        getParams['GUID'] = await this.vliegtuigenService.guidVanVliegtuig(id);
         getParams['JAAR'] = jaar.toString();
 
         // kunnen alleen data ophalen als we ingelogd zijn
@@ -207,6 +211,8 @@ export class StartlijstService {
         return this.startsCache?.dataset as [];
     }
 
+    // De start met dit ID (Flarm.js kent alleen het START_ID). Helios.js zoekt niet op ID, dus zoeken we hem in de
+    // starts van vandaag: Flarm gegevens zijn altijd van vandaag
     async getStartDetails(id: number): Promise< HeliosStartDataset | undefined> {
         const getParams: KeyValueArray = {};
 
@@ -215,12 +221,12 @@ export class StartlijstService {
             return;
         }
 
-        getParams['ID'] = id;
+        getParams['DATUM'] = DateTime.now().toISODate() as string;
 
         try {
             const response: Response = await this.apiService.get('Startlijst/GetObjects', getParams );
             const obj = await response.json();
-            return obj.dataset[0];
+            return obj.dataset.find((s: HeliosStartDataset) => s.ID === id);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw (e);
@@ -228,18 +234,18 @@ export class StartlijstService {
         }
     }
 
-    async getStart(id: number): Promise<HeliosStart> {
+    async getStart(guid: string): Promise<HeliosStart> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Startlijst/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Startlijst/GetObject', {'GUID': guid});
         return response.json();
     }
 
     async getRecency(lidID: number, datum?: DateTime): Promise<HeliosRecency> {
         const getParams: KeyValueArray = {};
-        getParams['VLIEGER_ID'] = lidID.toString();
+        getParams['VLIEGER_GUID'] = await this.ledenService.guidVanLid(lidID);
 
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
@@ -267,20 +273,20 @@ export class StartlijstService {
         return this.apiService.put('Startlijst/SaveObject', JSON.stringify(this.naarApiFormaat(start), CustomJsonSerializer));
     }
 
-    async deleteStart(id: number) {
-        await this.apiService.delete('Startlijst/DeleteObject', {'ID': id.toString()});
+    async deleteStart(guid: string) {
+        await this.apiService.delete('Startlijst/DeleteObject', {'GUID': guid});
     }
 
-    async restoreStart(id: number) {
-        await this.apiService.patch('Startlijst/RestoreObject', {'ID': id.toString()});
+    async restoreStart(guid: string) {
+        await this.apiService.patch('Startlijst/RestoreObject', {'GUID': guid});
     }
 
-    async startTijd(id: number, datum: string, tijd: string) {
-        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, STARTTIJD: naarApiTijd(datum, tijd)}));
+    async startTijd(guid: string, datum: string, tijd: string) {
+        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({GUID: guid, STARTTIJD: naarApiTijd(datum, tijd)}));
     }
 
-    async landingsTijd(id: number, datum: string, tijd: string) {
-        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({ID: id, LANDINGSTIJD: naarApiTijd(datum, tijd)}));
+    async landingsTijd(guid: string, datum: string, tijd: string) {
+        return this.apiService.put('Startlijst/SaveObject', JSON.stringify({GUID: guid, LANDINGSTIJD: naarApiTijd(datum, tijd)}));
     }
 
     // DAGNUMMER bepaalt Helios.js zelf en mag niet meegestuurd worden (onbekende velden geven HTTP 400)

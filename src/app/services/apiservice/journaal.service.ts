@@ -3,6 +3,7 @@ import { APIService } from './api.service';
 import { HeliosJournaal, HeliosJournaalDataset, HeliosJournaals } from '../../types/Helios';
 import { KeyValueArray } from '../../types/Utils';
 import { DateTime } from 'luxon';
+import { VliegtuigenService } from './vliegtuigen.service';
 
 export interface journaalFilter {
     alleenVliegtuigen: boolean;
@@ -19,6 +20,7 @@ export interface journaalFilter {
 })
 export class JournaalService {
     private readonly apiService = inject(APIService);
+    private readonly vliegtuigenService = inject(VliegtuigenService);
 
     private meldingenCache: HeliosJournaals = {dataset: []};
 
@@ -33,7 +35,7 @@ export class JournaalService {
         }
 
         if (filter.selectedVliegtuigen.length > 0) {
-            getParams['VLIEGTUIG_ID']  = filter.selectedVliegtuigen.join(',');
+            getParams['VLIEGTUIG_GUID'] = (await Promise.all(filter.selectedVliegtuigen.map(id => this.vliegtuigenService.guidVanVliegtuig(id)))).join(',');
         }
 
         if (filter.selectedRollend.length > 0) {
@@ -75,8 +77,8 @@ export class JournaalService {
         return this.meldingenCache?.dataset as HeliosJournaalDataset[];
     }
 
-    async getJournaal(id: number): Promise<HeliosJournaal> {
-        const response: Response = await this.apiService.get('Journaal/GetObject', {'ID': id.toString()});
+    async getJournaal(guid: string): Promise<HeliosJournaal> {
+        const response: Response = await this.apiService.get('Journaal/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -88,11 +90,11 @@ export class JournaalService {
         return this.apiService.put('Journaal/SaveObject', JSON.stringify(melding));
     }
 
-    async deleteJournaal(id: number) {
-        await this.apiService.delete('Journaal/DeleteObject', {'ID': id.toString()});
+    async deleteJournaal(guid: string) {
+        await this.apiService.delete('Journaal/DeleteObject', {'GUID': guid});
     }
 
-    async restoreJournaal(id: number) {
-        await this.apiService.patch('Journaal/RestoreObject', {'ID': id.toString()});
+    async restoreJournaal(guid: string) {
+        await this.apiService.patch('Journaal/RestoreObject', {'GUID': guid});
     }
 }

@@ -79,9 +79,9 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
     }
 
     // ophalen van een dag rapport
-    private ophalen(id:number) {
+    private ophalen(guid: string) {
         this.isLoading = true;
-        this.dagRapportenService.getDagRapport(id).then ((dr) => {
+        this.dagRapportenService.getDagRapport(guid).then ((dr) => {
             this.dagRapport = dr
             this.isLoading = false;
         }).catch(_ => {
@@ -97,7 +97,7 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
 
         if (dagRapport) {
             this.dagRapport = dagRapport;
-            this.ophalen(dagRapport.ID!)
+            this.ophalen(dagRapport.GUID!)
             this.formTitel = "Aanpassen dag rapport voor " + this.sharedService.datumDMJ(dagRapport.DATUM!)
         }
         else {
@@ -112,7 +112,7 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
 
     // Toon popup om dagrapport te verwijderen
     openVerwijderPopup(dagRapport: HeliosDagRapport) {
-        this.ophalen(dagRapport.ID!);
+        this.ophalen(dagRapport.GUID!);
         this.formTitel = "Dag rapport verwijderen voor " + this.sharedService.datumDMJ(dagRapport.DATUM!)
 
         this.isSaving = false;
@@ -123,7 +123,7 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
 
     // Toon popup om dagrapport uit de prullenbak te halen
     openRestorePopup(dagRapport: HeliosDagRapport) {
-        this.ophalen(dagRapport.ID!);
+        this.ophalen(dagRapport.GUID!);
         this.formTitel = "Dag rapport herstellen voor " + this.sharedService.datumDMJ(dagRapport.DATUM!)
 
         this.isSaving = false;
@@ -185,7 +185,7 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
 
     // markeer een track als verwijderd
     protected Verwijderen(dr:HeliosDagRapport) {
-        this.dagRapportenService.deleteDagRapport(dr.ID!).then(() => {
+        this.dagRapportenService.deleteDagRapport(dr.GUID!).then(() => {
             this.isSaving = false;
             this.success = {
                 titel: "Dag rapporten",
@@ -201,7 +201,7 @@ export class DagRapportEditorComponent implements OnInit, OnDestroy {
     // de track herstellen, haal de markering 'verwijderd' weg
     // markeer een track als verwijderd
     protected Herstellen(dr:HeliosDagRapport) {
-        this.dagRapportenService.restoreRapport (dr.ID!).then(() => {
+        this.dagRapportenService.restoreRapport (dr.GUID!).then(() => {
             this.isSaving = false;
             this.success = {
                 titel: "Dag rapporten",

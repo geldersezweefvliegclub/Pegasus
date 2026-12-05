@@ -22,6 +22,7 @@ export interface ProgressieTreeviewItem {
     expanded: boolean;
     children?: ProgressieTreeviewItem[];
     ProgresssieID: number | undefined;
+    ProgressieGuid: string | undefined;      // om de behaalde competentie te verwijderen
     Instructeur: string | undefined;
     Behaald: string | undefined;
     Score: number | undefined;
@@ -154,6 +155,7 @@ export class ProgressieBoomComponent implements OnInit, OnDestroy, OnChanges {
             value: (boomTak.ID === -1) ? undefined : boomTak.ID,       // Helios.js geeft de wortel (leerfase) ID -1
             expanded: false,
             ProgresssieID: undefined,
+            ProgressieGuid: undefined,
             Instructeur: undefined,
             Behaald: undefined,
             Score: undefined,
@@ -167,6 +169,7 @@ export class ProgressieBoomComponent implements OnInit, OnDestroy, OnChanges {
 
             nieuwetak.Instructeur = boomTak.INSTRUCTEUR_NAAM!;
             nieuwetak.ProgresssieID = boomTak.PROGRESSIE_ID!;
+            nieuwetak.ProgressieGuid = boomTak.PROGRESSIE_GUID ?? undefined;
             nieuwetak.Behaald = datum;
             nieuwetak.Score = boomTak.SCORE ?? undefined;
             nieuwetak.GeldigTot = (boomTak.GELDIG_TOT) ? this.sharedService.datumDMJ(boomTak.GELDIG_TOT) : undefined;
@@ -196,9 +199,9 @@ export class ProgressieBoomComponent implements OnInit, OnDestroy, OnChanges {
             return;
         }
 
-        if (item.ProgresssieID) {
+        if (item.ProgressieGuid) {
 
-            this.editor().openVerwijderWijzigPopup(item.ProgresssieID);
+            this.editor().openVerwijderWijzigPopup(item.ProgressieGuid);
         } else if (item.value !== undefined) {
             this.editor().openNieuwPopup(item.value);
         }

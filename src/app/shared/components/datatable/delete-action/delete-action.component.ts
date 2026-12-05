@@ -6,7 +6,7 @@ import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 export interface DeleteButton {
-    onDeleteClicked(id: number): void;
+    onDeleteClicked(id: number, guid: string): void;    // ID voor de schermen, GUID voor de API
 }
 
 @Component({
@@ -31,6 +31,6 @@ export class DeleteActionComponent implements AgRendererComponent {
     }
 
     protected buttonClicked() {
-        this.params.onDeleteClicked(this.params.data.ID);
+        this.params.onDeleteClicked(this.params.data.ID, this.params.data.GUID);
     }
 }

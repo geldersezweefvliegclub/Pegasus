@@ -14,6 +14,7 @@ import { SharedService } from '../shared/shared.service';
 import { CustomJsonSerializer, getBeginEindDatumVanMaand } from '../../utils/Utils';
 import { debounceTime } from 'rxjs/operators';
 import { LoginService } from './login.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
@@ -21,6 +22,7 @@ import { LoginService } from './login.service';
 
 export class DienstenService {
     private readonly apiService = inject(APIService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
     private readonly sharedService = inject(SharedService);
 
@@ -92,7 +94,7 @@ export class DienstenService {
             getParams['HASH'] = this.dienstenCache.hash;
         }
         if (lidID != undefined) {
-            getParams['LID_ID'] = lidID.toString();
+            getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
         }
         if (dienstType != undefined) {
             getParams['TYPES'] = dienstType.toString();
@@ -119,7 +121,7 @@ export class DienstenService {
         }
 
         if (lidID) {
-            getParams['LID_ID'] = lidID.toString();
+            getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
         }
 
         try {
@@ -146,11 +148,11 @@ export class DienstenService {
         return this.apiService.put('Diensten/SaveObject', JSON.stringify(data, CustomJsonSerializer));
     }
 
-    async deleteDienst(id: number) {
-        await this.apiService.delete('Diensten/DeleteObject', {'ID': id.toString()});
+    async deleteDienst(guid: string) {
+        await this.apiService.delete('Diensten/DeleteObject', {'GUID': guid});
     }
 
-    async restoreDienst(id: number) {
-        await this.apiService.patch('Diensten/RestoreObject', {'ID': id.toString()});
+    async restoreDienst(guid: string) {
+        await this.apiService.patch('Diensten/RestoreObject', {'GUID': guid});
     }
 }

@@ -79,6 +79,7 @@ export class DagRoosterComponent {
 
                 const update: HeliosDienst = {
                     ID: dienst.ID,
+                    GUID: dienst.GUID,
                     AANWEZIG: dienst.AANWEZIG,
                     AFWEZIG: dienst.AFWEZIG
                 }

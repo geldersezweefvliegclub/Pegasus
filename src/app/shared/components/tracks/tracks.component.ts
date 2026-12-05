@@ -162,12 +162,12 @@ export class TracksComponent implements OnInit, OnDestroy, OnChanges {
 
     // openen van popup om track te verwijderen
     protected openVerwijderPopup(trk: TracksLedenDataset) {
-        this.trackEditor().openVerwijderPopup(trk.ID as number, trk.LID_NAAM as string);
+        this.trackEditor().openVerwijderPopup(trk.GUID as string, trk.LID_NAAM as string);
     }
 
     // openen van popup om track te hestellen
     protected openRestorePopup(trk: TracksLedenDataset) {
-        this.trackEditor().openRestorePopup(trk.ID as number, trk.LID_NAAM as string);
+        this.trackEditor().openRestorePopup(trk.GUID as string, trk.LID_NAAM as string);
     }
 
     // schakelen tussen deleteMode JA/NEE. In deleteMode kun je vliegtuigen verwijderen

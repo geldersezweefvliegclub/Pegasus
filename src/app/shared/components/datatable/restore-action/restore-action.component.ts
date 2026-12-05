@@ -6,7 +6,7 @@ import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 export interface RestoreButton {
-    onRestoreClicked(id: number): void;
+    onRestoreClicked(id: number, guid: string): void;    // ID voor de schermen, GUID voor de API
 }
 
 @Component({
@@ -31,6 +31,6 @@ export class RestoreActionComponent implements AgRendererComponent {
   }
 
   protected buttonClicked() {
-    this.params.onRestoreClicked(this.params.data.ID);
+    this.params.onRestoreClicked(this.params.data.ID, this.params.data.GUID);
   }
 }

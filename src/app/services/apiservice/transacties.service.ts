@@ -9,12 +9,14 @@ import {
 import { KeyValueArray } from '../../types/Utils';
 import { DateTime } from 'luxon';
 import {CustomJsonSerializer} from "../../utils/Utils";
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class TransactiesService {
     private readonly apiService = inject(APIService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
 
     private transactiesCache: HeliosTransacties = { dataset: []};
@@ -31,7 +33,7 @@ export class TransactiesService {
             getParams['HASH'] = this.transactiesCache.hash;
         }
         if (lidID && lidID >= 0) {
-            getParams['LID_ID'] = lidID.toString();
+            getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
         }
         if (startDatum) {
             getParams['BEGIN_DATUM'] = startDatum.toISODate() as string;
@@ -58,12 +60,12 @@ export class TransactiesService {
         return this.transactiesCache?.dataset as HeliosTransactiesDataset[];
     }
 
-    async getTransactie(id: number): Promise<HeliosTransactie> {
+    async getTransactie(guid: string): Promise<HeliosTransactie> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Transacties/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Transacties/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -86,7 +88,7 @@ export class TransactiesService {
         return result as HeliosTransactie;
     }
 
-    async deleteTransactie(id: number) {
-        await this.apiService.delete('Transacties/DeleteObject', {'ID': id.toString()});
+    async deleteTransactie(guid: string) {
+        await this.apiService.delete('Transacties/DeleteObject', {'GUID': guid});
     }
 }

@@ -48,8 +48,8 @@ export class ReserveringService {
         return this.apiService.post('Reservering/SaveObject', JSON.stringify(reservering));
     }
 
-    async deleteReservering(id: number) {
-        await this.apiService.delete('Reservering/DeleteObject', {'ID': id.toString()});
+    async deleteReservering(guid: string) {
+        await this.apiService.delete('Reservering/DeleteObject', {'GUID': guid});
     }
 
     async MagNogReserveren(): Promise<boolean> {

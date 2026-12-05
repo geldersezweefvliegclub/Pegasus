@@ -120,9 +120,9 @@ export class ToegangsrechtenPageComponent implements OnInit {
         let actie: Promise<unknown>;
         if (aan) {
             const oud = this.zoek(this.verwijderd, endpoint);   // eerder verwijderd: herstellen, rol + endpoint is uniek
-            actie = oud ? this.toegangsrechtenService.restoreToegangsrecht(oud.ID) : this.toegangsrechtenService.addToegangsrecht(this.rolId, endpoint);
+            actie = oud ? this.toegangsrechtenService.restoreToegangsrecht(oud.GUID) : this.toegangsrechtenService.addToegangsrecht(this.rolId, endpoint);
         } else {
-            actie = this.toegangsrechtenService.deleteToegangsrecht(this.zoek(this.toegangsrechten, endpoint)!.ID);
+            actie = this.toegangsrechtenService.deleteToegangsrecht(this.zoek(this.toegangsrechten, endpoint)!.GUID);
         }
 
         actie.then(() => this.opvragen())

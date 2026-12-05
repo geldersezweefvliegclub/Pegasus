@@ -53,8 +53,8 @@ export class AgendaService {
         return this.agendaCache!.dataset as HeliosRoosterDataset[];
     }
 
-    async getActiviteit(id: number): Promise<HeliosAgendaActiviteit> {
-        const response: Response = await this.apiService.get('Agenda/GetObject', {'ID': id.toString()});
+    async getActiviteit(guid: string): Promise<HeliosAgendaActiviteit> {
+        const response: Response = await this.apiService.get('Agenda/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -66,12 +66,12 @@ export class AgendaService {
         return this.apiService.put('Agenda/SaveObject', JSON.stringify(this.naarApiFormaat(activiteit)));
     }
 
-    async deleteActiviteit(id: number) {
-        await this.apiService.delete('Agenda/DeleteObject', {'ID': id.toString()});
+    async deleteActiviteit(guid: string) {
+        await this.apiService.delete('Agenda/DeleteObject', {'GUID': guid});
     }
 
-    async restoreActiviteit(id: number) {
-        await this.apiService.patch('Agenda/RestoreObject', {'ID': id.toString()});
+    async restoreActiviteit(guid: string) {
+        await this.apiService.patch('Agenda/RestoreObject', {'GUID': guid});
     }
 
     // TIJD komt als "HH:mm" uit de timepicker of "HH:mm:ss" uit GetObjects, Helios.js wil een ISO 8601 datum string.

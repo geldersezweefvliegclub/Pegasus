@@ -51,7 +51,7 @@ export class DagRapportenService {
         return this.rapportenCache?.dataset as HeliosDagRapportenDataset[];
     }
 
-    async getDagRapport(id: number): Promise<HeliosDagRapport> {
+    async getDagRapport(guid: string): Promise<HeliosDagRapport> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
@@ -64,7 +64,7 @@ export class DagRapportenService {
             throw {beschrijving: "Niet gemachtigd om tracks te laden"};
         }
 
-        const response: Response = await this.apiService.get('DagRapporten/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('DagRapporten/GetObject', {'GUID': guid});
 
         return response.json();
     }
@@ -77,12 +77,12 @@ export class DagRapportenService {
         return this.apiService.put('DagRapporten/SaveObject', JSON.stringify(this.naarApiFormaat(dr)));
     }
 
-    async deleteDagRapport(id: number) {
-        await this.apiService.delete('DagRapporten/DeleteObject', {'ID': id.toString()});
+    async deleteDagRapport(guid: string) {
+        await this.apiService.delete('DagRapporten/DeleteObject', {'GUID': guid});
     }
 
-    async restoreRapport(id: number) {
-        await this.apiService.patch('DagRapporten/RestoreObject', {'ID': id.toString()});
+    async restoreRapport(guid: string) {
+        await this.apiService.patch('DagRapporten/RestoreObject', {'GUID': guid});
     }
 
     // haal op, op welke dag er daginfo ingevoerd is

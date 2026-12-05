@@ -3,12 +3,14 @@ import { APIService } from './api.service';
 import { HeliosTrack, HeliosTracks, HeliosTracksDataset } from '../../types/Helios';
 import { KeyValueArray } from '../../types/Utils';
 import { LoginService } from './login.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class TracksService {
     private readonly apiService = inject(APIService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
 
     private tracksCache: HeliosTracks = {dataset: []};
@@ -27,7 +29,7 @@ export class TracksService {
             getParams['HASH'] = this.tracksCache.hash;
         }
         if (lidID && lidID >= 0) {
-            getParams['LID_ID'] = lidID.toString();
+            getParams['LID_GUID'] = await this.ledenService.guidVanLid(lidID);
         }
         if ((max) && (max > 0)) {
             getParams['MAX'] = max.toString();
@@ -48,7 +50,7 @@ export class TracksService {
         return this.tracksCache?.dataset as HeliosTracksDataset[];
     }
 
-    async getTrack(id: number): Promise<HeliosTrack> {
+    async getTrack(guid: string): Promise<HeliosTrack> {
 
         // Alleen als we onderstaande rollen nie hebben, gaan we ook geen starts proberen op te halen
         const ui = this.loginService.userInfo?.Userinfo;
@@ -56,7 +58,7 @@ export class TracksService {
             throw {beschrijving: "Niet gemachtigd om tracks te laden"};
         }
 
-        const response: Response = await this.apiService.get('Tracks/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Tracks/GetObject', {'GUID': guid});
 
         return response.json();
     }
@@ -70,11 +72,11 @@ export class TracksService {
         return this.apiService.put('Tracks/SaveObject', JSON.stringify(trk));
     }
 
-    async deleteTrack(id: number) {
-        await this.apiService.delete('Tracks/DeleteObject', {'ID': id.toString()});
+    async deleteTrack(guid: string) {
+        await this.apiService.delete('Tracks/DeleteObject', {'GUID': guid});
     }
 
-    async restoreTrack(id: number) {
-        await this.apiService.patch('Tracks/RestoreObject', {'ID': id.toString()});
+    async restoreTrack(guid: string) {
+        await this.apiService.patch('Tracks/RestoreObject', {'GUID': guid});
     }
 }

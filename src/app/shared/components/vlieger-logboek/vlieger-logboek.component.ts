@@ -150,8 +150,8 @@ export class VliegerLogboekComponent implements OnInit, OnChanges, OnDestroy {
         hide: false,
         cellRenderer: 'deleteAction', headerName: '', sortable: false,
         cellRendererParams: {
-            onDeleteClicked: (ID: number) => {
-                this.startEditor().openVerwijderPopup(ID);
+            onDeleteClicked: (_ID: number, GUID: string) => {
+                this.startEditor().openVerwijderPopup(GUID);
             }
         },
     }];
@@ -265,7 +265,7 @@ export class VliegerLogboekComponent implements OnInit, OnChanges, OnDestroy {
     // openen van popup om bestaande start te kunnen aanpassen
     protected openStartEditor(vlucht: HeliosLogboekDatasetExtended) {
         if (vlucht.inTijdspan) {
-            this.startEditor().openPopup({ID: vlucht.ID} as HeliosStartDataset);    // de editor haalt de start op via ID
+            this.startEditor().openPopup({ID: vlucht.ID, GUID: vlucht.GUID} as HeliosStartDataset);    // de editor haalt de start op via ID
         }
     }
 

@@ -25,8 +25,8 @@ export class TypesService {
         const loginService = this.loginService;
 
         // We hebben misschien eerder de lidTypes opgehaald. Die gebruiken we totdat de API starts heeft opgehaald
-        if (this.storageService.ophalen('types') != null) {
-            this.typesCache = this.storageService.ophalen('types') as HeliosTypes;
+        if (this.storageService.ophalen('types-guid') != null) {
+            this.typesCache = this.storageService.ophalen('types-guid') as HeliosTypes;
             if (this.typesCache) {
                 this.typesStore.next(this.typesCache.dataset!)    // afvuren event met opgeslagen type dataset
             }
@@ -83,7 +83,7 @@ export class TypesService {
         try {
             const response = await this.apiService.get('Types/GetObjects', getParams);
             this.typesCache = await response.json();
-            this.storageService.opslaan('types', this.typesCache);
+            this.storageService.opslaan('types-guid', this.typesCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -107,7 +107,7 @@ export class TypesService {
         try {
             const response = await this.apiService.get('Types/GetClubVliegtuigenTypes', getParams);
             this.cvTypesCache = await response.json();
-            this.storageService.opslaan('cvTypes', this.cvTypesCache);
+            this.storageService.opslaan('cvTypes-guid', this.cvTypesCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -116,12 +116,12 @@ export class TypesService {
         return this.cvTypesCache?.dataset as HeliosType[];
     }
 
-    async getType(id: number): Promise<HeliosType> {
+    async getType(guid: string): Promise<HeliosType> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Types/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Types/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -142,11 +142,11 @@ export class TypesService {
         return result as HeliosType;
     }
 
-    async deleteType(id: number) {
-        await this.apiService.delete('Types/DeleteObject', {'ID': id.toString()});
+    async deleteType(guid: string) {
+        await this.apiService.delete('Types/DeleteObject', {'GUID': guid});
     }
 
-    async restoreType(id: number) {
-        await this.apiService.patch('Types/RestoreObject', {'ID': id.toString()});
+    async restoreType(guid: string) {
+        await this.apiService.patch('Types/RestoreObject', {'GUID': guid});
     }
 }

@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { APIService } from './api.service';
 
 import { HeliosLeden, HeliosLedenDataset, HeliosLid, HeliosVerjaardag } from '../../types/Helios';
-import { KeyValueArray } from '../../types/Utils';
+import { ErrorMessage, KeyValueArray } from '../../types/Utils';
 import { BehaviorSubject } from 'rxjs';
 import { SharedService } from '../shared/shared.service';
 import { LoginService } from './login.service';
@@ -117,8 +117,28 @@ export class LedenService {
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Leden/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Leden/GetObject', {'GUID': await this.guidVanLid(id)});
         return response.json();
+    }
+
+    // De GUID van een lid. Helios.js vraagt een record op met de GUID, Pegasus werkt intern met het ID (de foreign
+    // keys zoals VLIEGER_ID blijven integer). Eerst in de lijst in het geheugen, anders opnieuw ophalen, en als laatste
+    // bij de verwijderde leden (zonder de lijst in het geheugen te overschrijven)
+    async guidVanLid(id: number): Promise<string> {
+        let lid = this.ledenCache?.dataset?.find(l => l.ID === id);
+        if (!lid?.GUID) {
+            await this.getLeden();
+            lid = this.ledenCache?.dataset?.find(l => l.ID === id);
+        }
+        if (!lid?.GUID) {
+            const response: Response = await this.apiService.get('Leden/GetObjects', {'VERWIJDERD': 'true'});
+            const verwijderd: HeliosLeden = await response.json();
+            lid = verwijderd.dataset?.find(l => l.ID === id);
+        }
+        if (!lid?.GUID) {
+            throw {responseCode: 404, beschrijving: `Lid ${id} niet gevonden`} as ErrorMessage;
+        }
+        return lid.GUID;
     }
 
     async addLid(lid: HeliosLid) {
@@ -130,11 +150,11 @@ export class LedenService {
     }
 
     async deleteLid(id: number) {
-        await this.apiService.delete('Leden/DeleteObject', {'ID': id.toString()});
+        await this.apiService.delete('Leden/DeleteObject', {'GUID': await this.guidVanLid(id)});
     }
 
     async restoreLid(id: number) {
-        await this.apiService.patch('Leden/RestoreObject', {'ID': id.toString()});
+        await this.apiService.patch('Leden/RestoreObject', {'GUID': await this.guidVanLid(id)});
     }
 
     // Een nieuw, nog niet gebruikt lidnummer (jaar + volgnummer). Alleen voor beheerder en beheerder DDWV

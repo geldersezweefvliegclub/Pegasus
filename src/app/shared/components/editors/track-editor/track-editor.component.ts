@@ -66,7 +66,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
             };
 
             this.formTitel = 'Track bewerken van ' + NAAM;
-            this.haalTrackOp(track.ID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
+            this.haalTrackOp(track.GUID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
         } else {
             const ui = this.loginService.userInfo?.LidData;
 
@@ -89,11 +89,11 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
     }
 
     // ophalen van track uit de database (via API)
-    private haalTrackOp(id: number): void {
+    private haalTrackOp(guid: string): void {
         this.isLoading = true;
 
         try {
-            this.trackService.getTrack(id).then((trk) => {
+            this.trackService.getTrack(guid).then((trk) => {
                 this.track = trk;
                 this.isLoading = false;
             });
@@ -103,8 +103,8 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
     }
 
     // Toon popup om track te verwijderen
-    openVerwijderPopup(id: number, NAAM: string) {
-        this.haalTrackOp(id);
+    openVerwijderPopup(guid: string, NAAM: string) {
+        this.haalTrackOp(guid);
         this.formTitel = 'Track verwijderen van ' + NAAM;
         this.toonLidSelectie = false;
 
@@ -115,8 +115,8 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
     }
 
     // Toon popup om track uit de prullenbak te halen
-    openRestorePopup(id: number, NAAM: string) {
-        this.haalTrackOp(id);
+    openRestorePopup(guid: string, NAAM: string) {
+        this.haalTrackOp(guid);
         this.formTitel = 'Track herstellen voor ' + NAAM;
         this.toonLidSelectie = false;
 
@@ -176,7 +176,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
 
     // markeer een track als verwijderd
     protected Verwijderen(track: HeliosTrack) {
-        this.trackService.deleteTrack(track.ID!).then(() => {
+        this.trackService.deleteTrack(track.GUID!).then(() => {
             this.success = {
                 titel: "Track",
                 beschrijving: "Bericht is verwijderd"
@@ -190,7 +190,7 @@ export class TrackEditorComponent implements OnInit, OnDestroy {
 
     // de track herstellen, haal de markering 'verwijderd' weg
     protected Herstellen(track: HeliosTrack) {
-        this.trackService.restoreTrack(track.ID!).then(() => {
+        this.trackService.restoreTrack(track.GUID!).then(() => {
             this.success = {
                 titel: "Track",
                 beschrijving: "Bericht is weer beschikbaar"

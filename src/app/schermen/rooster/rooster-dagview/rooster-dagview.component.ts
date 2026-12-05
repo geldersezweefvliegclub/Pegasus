@@ -107,6 +107,7 @@ export class RoosterDagviewComponent implements OnInit {
         const ingevoerd = this.rooster[roosterIndex]
         const rooster: HeliosRoosterDag = {
             ID: ingevoerd.ID,
+            GUID: ingevoerd.GUID,
             DDWV: ingevoerd.DDWV,
             CLUB_BEDRIJF: ingevoerd.CLUB_BEDRIJF,
             WINTER_WERK: ingevoerd.WINTER_WERK,
@@ -146,7 +147,7 @@ export class RoosterDagviewComponent implements OnInit {
             console.error("Datum " + roosterdag.DATUM + " onbekend");  // dat mag nooit voorkomen
             return false;
         }
-        this.dienstenService.deleteDienst(roosterdag.Diensten[typeDienstID].ID!).then(() => delete this.rooster[roosterIndex].Diensten[typeDienstID]);
+        this.dienstenService.deleteDienst(roosterdag.Diensten[typeDienstID].GUID!).then(() => delete this.rooster[roosterIndex].Diensten[typeDienstID]);
     }
 
     protected lidInRoosterDagClass(dienst: HeliosDienstenDataset, dag: HeliosRoosterDag) {

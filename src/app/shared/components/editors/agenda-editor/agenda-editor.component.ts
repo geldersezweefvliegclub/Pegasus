@@ -41,6 +41,7 @@ export class AgendaEditorComponent  {
       // vul alvast de editor met starts uit het grid
       this.activiteit = {
         ID: activiteit.ID,
+        GUID: activiteit.GUID,
         DATUM: activiteit.DATUM,
         TIJD: activiteit.TIJD,
         KORT: activiteit.KORT,
@@ -48,7 +49,7 @@ export class AgendaEditorComponent  {
       }
 
       this.formTitel = 'Activiteit bewerken';
-      this.haalAktiviteitOp(activiteit.ID!); // maar activiteit kan gewijzigd zijn, dus toch even starts ophalen van API
+      this.haalAktiviteitOp(activiteit.GUID!); // maar activiteit kan gewijzigd zijn, dus toch even starts ophalen van API
     } else {
       this.activiteit = {
         ID: undefined,
@@ -71,11 +72,11 @@ export class AgendaEditorComponent  {
     this.popup().close();
   }
 
-  private haalAktiviteitOp(id: number): void {
+  private haalAktiviteitOp(guid: string): void {
     this.isLoading = true;
 
     try {
-      this.agendaService.getActiviteit(id).then((activiteit) => {
+      this.agendaService.getActiviteit(guid).then((activiteit) => {
         this.activiteit = activiteit;
 
         const datum = DateTime.fromSQL(activiteit.DATUM!);
@@ -87,8 +88,8 @@ export class AgendaEditorComponent  {
     }
   }
 
-  openVerwijderPopup(id: number) {
-    this.haalAktiviteitOp(id);
+  openVerwijderPopup(guid: string) {
+    this.haalAktiviteitOp(guid);
     this.formTitel = 'Activiteit verwijderen';
 
     this.isSaving = false;
@@ -97,8 +98,8 @@ export class AgendaEditorComponent  {
     this.popup().open();
   }
 
-  openRestorePopup(id: number) {
-    this.haalAktiviteitOp(id);
+  openRestorePopup(guid: string) {
+    this.haalAktiviteitOp(guid);
     this.formTitel = 'Activiteit herstellen';
 
     this.isSaving = false;
@@ -188,7 +189,7 @@ export class AgendaEditorComponent  {
 
   // markeer een vliegtuig als verwijderd
   protected Verwijderen(activiteit: HeliosAgendaActiviteit) {
-    this.agendaService.deleteActiviteit(activiteit.ID!).then(() => {
+    this.agendaService.deleteActiviteit(activiteit.GUID!).then(() => {
       this.success = {
         titel: "Agenda",
         beschrijving: "Activiteit is verwijderd"
@@ -202,7 +203,7 @@ export class AgendaEditorComponent  {
 
   // de vliegtuig is weer terug, haal de markering 'verwijderd' weg
   protected Herstellen(activiteit: HeliosAgendaActiviteit) {
-    this.agendaService.restoreActiviteit(activiteit.ID!).then(() => {
+    this.agendaService.restoreActiviteit(activiteit.GUID!).then(() => {
       this.success = {
         titel: "Activiteit",
         beschrijving: "Activiteit is weer beschikbaar"

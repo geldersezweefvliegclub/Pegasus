@@ -91,6 +91,7 @@ export class VliegtuigEditorComponent  implements  OnInit, OnDestroy {
             // vul alvast de editor met starts uit het grid
             this.vliegtuig = {
                 ID: vliegtuig.ID,
+                GUID: vliegtuig.GUID,
                 REGISTRATIE: vliegtuig.REGISTRATIE,
                 CALLSIGN: vliegtuig.CALLSIGN,
                 FLARMCODE: vliegtuig.FLARMCODE,

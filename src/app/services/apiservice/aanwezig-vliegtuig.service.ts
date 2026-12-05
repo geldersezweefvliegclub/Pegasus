@@ -142,8 +142,8 @@ export class AanwezigVliegtuigService {
         return this.apiService.post('AanwezigVliegtuigen/Aanmelden', JSON.stringify(record));
     }
 
-    async aanmeldingVerwijderen(id: number) {
-        await this.apiService.delete('AanwezigVliegtuigen/DeleteObject', {'ID': id.toString()});
+    async aanmeldingVerwijderen(guid: string) {
+        await this.apiService.delete('AanwezigVliegtuigen/DeleteObject', {'GUID': guid});
     }
 
     async afmelden(vliegtuigID: number): Promise<any> {

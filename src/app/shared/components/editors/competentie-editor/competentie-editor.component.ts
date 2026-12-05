@@ -69,7 +69,7 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
         this.competentie = competentie;   // vul alvast de editor met starts uit het grid
         if (competentie.ID) {
             this.formTitel = 'Bewerken';
-            this.haalCompetentieOp(competentie.ID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
+            this.haalCompetentieOp(competentie.GUID!);    // maar starts kan gewijzigd zijn, dus toch even starts ophalen van API
         } else {
             this.formTitel = "Toevoegen"
         }
@@ -85,11 +85,11 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
     }
 
     // ophalen van type uit de database (via API)
-    private haalCompetentieOp(id: number): void {
+    private haalCompetentieOp(guid: string): void {
         this.isLoading = true;
 
         try {
-            this.competentieService.getCompetentie(id).then((competentie: HeliosCompetentie) => {
+            this.competentieService.getCompetentie(guid).then((competentie: HeliosCompetentie) => {
                 this.competentie = competentie;
                 this.isLoading = false;
             });
@@ -100,8 +100,8 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
 
     // Toon popup om type te verwijderen
     // aantalOnderliggend: het aantal competenties direct onder deze, die verdwijnen dan ook uit de boom
-    openVerwijderPopup(id: number, aantalOnderliggend = 0) {
-        this.haalCompetentieOp(id);
+    openVerwijderPopup(guid: string, aantalOnderliggend = 0) {
+        this.haalCompetentieOp(guid);
         this.formTitel = 'Verwijderen';
         this.aantalOnderliggend = aantalOnderliggend;
 
@@ -112,8 +112,8 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
     }
 
     // Toon popup om type uit de archief te halen
-    openRestorePopup(id: number) {
-        this.haalCompetentieOp(id);
+    openRestorePopup(guid: string) {
+        this.haalCompetentieOp(guid);
         this.formTitel = 'Herstellen';
 
         this.isSaving = false;
@@ -172,7 +172,7 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
 
     // markeer een type als verwijderd
     protected Verwijderen(competentie: HeliosCompetentie) {
-        this.competentieService.deleteCompetentie(competentie.ID!).then(() => {
+        this.competentieService.deleteCompetentie(competentie.GUID!).then(() => {
             this.success = {
                 titel: "Competentie",
                 beschrijving: "Competentie is verwijderd"
@@ -186,7 +186,7 @@ export class CompetentieEditorComponent implements OnInit, OnDestroy {
 
     // het type herstellen, haal de markering 'verwijderd' weg
     protected Herstellen(competentie: HeliosCompetentie) {
-        this.competentieService.restoreCompetentie(competentie.ID!).then(() => {
+        this.competentieService.restoreCompetentie(competentie.GUID!).then(() => {
             this.success = {
                 titel: "Competentie",
                 beschrijving: "Competentie is weer beschikbaar"

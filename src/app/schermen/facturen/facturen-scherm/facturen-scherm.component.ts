@@ -96,9 +96,9 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
     hide: false,
     cellRenderer: 'deleteAction', headerName: '', sortable: false,
     cellRendererParams: {
-      onDeleteClicked: (ID: number) => {
+      onDeleteClicked: (ID: number, GUID: string) => {
         if (ID != null) {
-          this.facturenService.deleteFactuur(ID).catch((e) => this.error = e)
+          this.facturenService.deleteFactuur(GUID).catch((e) => this.error = e)
         }
       }
     },
@@ -258,16 +258,16 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
   }
 
   protected uploadenFacturen() {
-    const IDs: number[] = [];
+    const GUIDs: string[] = [];
 
     this.grid().selectedRecords().forEach(row => {
-      if (row.ID && !row.FACTUUR_NUMMER) {
-        IDs.push(row.ID);
+      if (row.GUID && !row.FACTUUR_NUMMER) {
+        GUIDs.push(row.GUID);
       }
     })
 
-    if (IDs.length > 0) {
-      this.uploaden().showPopupAndUploadFacturen(IDs);
+    if (GUIDs.length > 0) {
+      this.uploaden().showPopupAndUploadFacturen(GUIDs);
     }
   }
 }

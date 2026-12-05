@@ -78,8 +78,8 @@ export class AgendaSchermComponent implements OnInit, OnDestroy {
     hide: false,
     cellRenderer: 'deleteAction', headerName: '', sortable: false,
     cellRendererParams: {
-      onDeleteClicked: (ID: number) => {
-        this.editor().openVerwijderPopup(ID);
+      onDeleteClicked: (_ID: number, GUID: string) => {
+        this.editor().openVerwijderPopup(GUID);
       }
     },
   }];
@@ -93,8 +93,8 @@ export class AgendaSchermComponent implements OnInit, OnDestroy {
     hide: false,
     cellRenderer: 'restoreAction', headerName: '', sortable: false,
     cellRendererParams: {
-      onRestoreClicked: (ID: number) => {
-        this.editor().openRestorePopup(ID);
+      onRestoreClicked: (_ID: number, GUID: string) => {
+        this.editor().openRestorePopup(GUID);
       }
     },
   }];

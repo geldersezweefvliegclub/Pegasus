@@ -11,7 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["TypesGroepenController_GetObject"];
         put?: never;
         post?: never;
@@ -46,7 +46,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["TypesGroepenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["TypesGroepenController_AddObject"];
@@ -114,7 +114,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["PermissieController_GetObject"];
         put?: never;
         post?: never;
@@ -149,7 +149,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["PermissieController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["PermissieController_AddObject"];
@@ -234,7 +234,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["TypesController_GetObject"];
         put?: never;
         post?: never;
@@ -269,7 +269,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["TypesController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["TypesController_AddObject"];
@@ -354,7 +354,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["LedenController_GetObject"];
         put?: never;
         post?: never;
@@ -389,7 +389,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["LedenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["LedenController_AddObject"];
@@ -508,7 +508,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["ProgressieController_GetObject"];
         put?: never;
         post?: never;
@@ -543,7 +543,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["ProgressieController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["ProgressieController_AddObject"];
@@ -679,7 +679,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["CompetentiesController_GetObject"];
         put?: never;
         post?: never;
@@ -714,7 +714,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["CompetentiesController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["CompetentiesController_AddObject"];
@@ -799,7 +799,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["AuditController_GetObject"];
         put?: never;
         post?: never;
@@ -929,7 +929,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["AanwezigLedenController_GetObject"];
         put?: never;
         post?: never;
@@ -964,7 +964,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["AanwezigLedenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["AanwezigLedenController_AddObject"];
@@ -1083,7 +1083,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["StartlijstController_GetObject"];
         put?: never;
         post?: never;
@@ -1118,7 +1118,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["StartlijstController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["StartlijstController_AddObject"];
@@ -1305,7 +1305,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["VliegtuigenController_GetObject"];
         put?: never;
         post?: never;
@@ -1340,7 +1340,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["VliegtuigenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["VliegtuigenController_AddObject"];
@@ -1408,7 +1408,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["RoosterController_GetObject"];
         put?: never;
         post?: never;
@@ -1443,7 +1443,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["RoosterController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["RoosterController_AddObject"];
@@ -1511,7 +1511,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["DienstenController_GetObject"];
         put?: never;
         post?: never;
@@ -1546,7 +1546,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["DienstenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["DienstenController_AddObject"];
@@ -1631,7 +1631,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["AanwezigVliegtuigenController_GetObject"];
         put?: never;
         post?: never;
@@ -1666,7 +1666,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["AanwezigVliegtuigenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["AanwezigVliegtuigenController_AddObject"];
@@ -1768,7 +1768,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["BrandstofController_GetObject"];
         put?: never;
         post?: never;
@@ -1803,7 +1803,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["BrandstofController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["BrandstofController_AddObject"];
@@ -1871,7 +1871,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["AgendaController_GetObject"];
         put?: never;
         post?: never;
@@ -1906,7 +1906,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["AgendaController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["AgendaController_AddObject"];
@@ -1974,7 +1974,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["JournaalController_GetObject"];
         put?: never;
         post?: never;
@@ -2009,7 +2009,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["JournaalController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["JournaalController_AddObject"];
@@ -2077,7 +2077,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["DocumentenController_GetObject"];
         put?: never;
         post?: never;
@@ -2112,7 +2112,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["DocumentenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["DocumentenController_AddObject"];
@@ -2180,7 +2180,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["WinterwerkController_GetObject"];
         put?: never;
         post?: never;
@@ -2215,7 +2215,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["WinterwerkController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["WinterwerkController_AddObject"];
@@ -2283,7 +2283,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["DagInfoController_GetObject"];
         put?: never;
         post?: never;
@@ -2318,7 +2318,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["DagInfoController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["DagInfoController_AddObject"];
@@ -2386,7 +2386,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["DagRapportenController_GetObject"];
         put?: never;
         post?: never;
@@ -2421,7 +2421,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["DagRapportenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["DagRapportenController_AddObject"];
@@ -2489,7 +2489,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["TransactiesController_GetObject"];
         put?: never;
         post?: never;
@@ -2524,7 +2524,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["TransactiesController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["TransactiesController_AddObject"];
@@ -2592,7 +2592,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["FacturenController_GetObject"];
         put?: never;
         post?: never;
@@ -2627,7 +2627,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["FacturenController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["FacturenController_AddObject"];
@@ -2763,7 +2763,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["TracksController_GetObject"];
         put?: never;
         post?: never;
@@ -2798,7 +2798,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["TracksController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["TracksController_AddObject"];
@@ -2866,7 +2866,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Ophalen enkel record op basis van ID. */
+        /** Ophalen enkel record op basis van de GUID. */
         get: operations["ReserveringController_GetObject"];
         put?: never;
         post?: never;
@@ -2901,7 +2901,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Update van bestaand record. */
+        /** Update van bestaand record, aangewezen met de GUID. */
         put: operations["ReserveringController_UpdateObject"];
         /** Aanmaken nieuw record. */
         post: operations["ReserveringController_AddObject"];
@@ -2989,6 +2989,8 @@ export interface components {
              * @description De primary ID van de groep, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description De code van de groep */
             CODE: string | null;
             /** @description De externe referentie van de groep */
@@ -3018,6 +3020,8 @@ export interface components {
              * @description De primary ID van de groep, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description De code van de groep */
             CODE: string | null;
             /** @description De externe referentie van de groep */
@@ -3048,6 +3052,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description De code van de groep */
             CODE?: string | null;
             /** @description De externe referentie van de groep */
@@ -3087,6 +3096,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description De code van de groep */
             CODE?: string | null;
             /** @description De externe referentie van de groep */
@@ -3125,6 +3139,8 @@ export interface components {
              * @description De primary ID van de permissie
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description De rol die toegang krijgt: een type uit de groep Rollen (27) of een lidtype uit de groep Lidmaatschap (6)
@@ -3147,6 +3163,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: int32
              * @description De rol die toegang krijgt: een type uit de groep Rollen (27) of een lidtype uit de groep Lidmaatschap (6)
@@ -3173,6 +3194,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description De rol die toegang krijgt: een type uit de groep Rollen (27) of een lidtype uit de groep Lidmaatschap (6)
              */
@@ -3196,6 +3222,8 @@ export interface components {
              * @description De primary ID van het type, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar de RefTypesGroepen
@@ -3230,6 +3258,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: int32
              * @description Verwijzing naar de RefTypesGroepen
@@ -3277,6 +3310,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar de RefTypesGroepen
              */
@@ -3321,6 +3359,8 @@ export interface components {
              * @description De primary ID van het lid, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description De naam van het lid, altijd server-side herberekend uit voornaam/tussenvoegsel/achternaam - een meegegeven waarde wordt genegeerd */
             NAAM: string;
             /** @description De voornaam van het lid */
@@ -3462,6 +3502,8 @@ export interface components {
              * @description De primary ID van het lid, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description De naam van het lid, altijd server-side herberekend uit voornaam/tussenvoegsel/achternaam - een meegegeven waarde wordt genegeerd */
             NAAM: string;
             /** @description De voornaam van het lid */
@@ -3618,6 +3660,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description De naam van het lid, altijd server-side herberekend uit voornaam/tussenvoegsel/achternaam - een meegegeven waarde wordt genegeerd */
             NAAM?: string;
             /** @description De voornaam van het lid */
@@ -3826,6 +3873,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description De naam van het lid, altijd server-side herberekend uit voornaam/tussenvoegsel/achternaam - een meegegeven waarde wordt genegeerd */
             NAAM?: string;
             /** @description De voornaam van het lid */
@@ -4051,8 +4103,8 @@ export interface components {
             LIDNR: string;
         };
         UploadAvatarRequest: {
-            /** @description ID van het lid waarvan de avatar wordt geupload */
-            ID: number;
+            /** @description GUID van het lid waarvan de avatar wordt geupload */
+            GUID: string;
             /** @description Afbeelding als data-URI (data:image/jpeg;base64,... / png / gif) */
             FILE: string;
         };
@@ -4062,6 +4114,8 @@ export interface components {
              * @description Het unieke ID van een progressie
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid die de competentie gehaald heeft, link naar de leden tabel
@@ -4113,6 +4167,8 @@ export interface components {
              * @description Het unieke ID van een progressie
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid die de competentie gehaald heeft, link naar de leden tabel
@@ -4176,6 +4232,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid die de competentie gehaald heeft, link naar de leden tabel
              */
@@ -4195,7 +4256,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-02T20:50:00.367Z
+             * @default 2026-12-04T21:39:38.137Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4232,6 +4293,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid die de competentie gehaald heeft, link naar de leden tabel
              */
@@ -4251,7 +4317,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-02T20:50:00.368Z
+             * @default 2026-12-04T21:39:38.138Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4299,6 +4365,8 @@ export interface components {
             DOCUMENTATIE?: string | null;
             /** @description ID van het progressie record, null als de competentie nog niet behaald is */
             PROGRESSIE_ID?: number | null;
+            /** @description GUID van het progressie record (om het te verwijderen), null als de competentie nog niet behaald is */
+            PROGRESSIE_GUID?: string | null;
             /** @description Naam van de instructeur die de competentie heeft afgetekend */
             INSTRUCTEUR_NAAM?: string | null;
             /**
@@ -4328,6 +4396,8 @@ export interface components {
              * @description De primary ID van de competentie, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Sorteer volgorde
@@ -4370,6 +4440,8 @@ export interface components {
              * @description De primary ID van de competentie, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Sorteer volgorde
@@ -4415,6 +4487,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: int32
              * @description Sorteer volgorde
@@ -4466,6 +4543,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Sorteer volgorde
              */
@@ -4514,6 +4596,8 @@ export interface components {
              * @description De primary ID van de competentie, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Sorteer volgorde
@@ -4558,6 +4642,8 @@ export interface components {
              * @description De primary ID van de audit tabel
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description De datum van de audit
@@ -4599,6 +4685,8 @@ export interface components {
              * @description De primary ID van de audit tabel
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description De datum van de audit
@@ -4674,6 +4762,8 @@ export interface components {
              * @description Het unieke ID van de aanmelding
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum waarop het lid aanwezig is / zal zijn
@@ -4731,6 +4821,8 @@ export interface components {
              * @description Het unieke ID van de aanmelding
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum waarop het lid aanwezig is / zal zijn
@@ -4882,6 +4974,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum waarop het lid aanwezig is / zal zijn
              */
@@ -4945,6 +5042,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum waarop het lid aanwezig is / zal zijn
@@ -5032,11 +5134,8 @@ export interface components {
             OPMERKINGEN?: string | null;
         };
         AfmeldenRequest: {
-            /**
-             * Format: int32
-             * @description ID van de aanmelding, indien bekend
-             */
-            ID?: number;
+            /** @description GUID van de aanmelding, indien bekend */
+            GUID?: string;
             /**
              * Format: int32
              * @description Lid dat zich afmeldt
@@ -5091,6 +5190,8 @@ export interface components {
              * @description Het unieke ID van het startlijst record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description De datum van de vlucht
@@ -5179,6 +5280,8 @@ export interface components {
              * @description Het unieke ID van het startlijst record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description De datum van de vlucht
@@ -5301,6 +5404,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description De datum van de vlucht
              */
@@ -5396,6 +5504,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description De datum van de vlucht
@@ -5561,6 +5674,8 @@ export interface components {
         GetLogboekResponse: {
             /** Format: int32 */
             ID: number;
+            /** @description GUID van de start, om de vlucht op te vragen of te wijzigen */
+            GUID: string;
             /**
              * Format: date
              * @description Datum van de start
@@ -5759,6 +5874,8 @@ export interface components {
              * @description De primary ID van het vliegtuig, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description Registratie van het vliegtuig */
             REGISTRATIE: string;
             /** @description Callsign van het vliegtuig */
@@ -5820,6 +5937,8 @@ export interface components {
              * @description De primary ID van het vliegtuig, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description Registratie van het vliegtuig */
             REGISTRATIE: string;
             /** @description Callsign van het vliegtuig */
@@ -5892,6 +6011,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description Registratie van het vliegtuig */
             REGISTRATIE: string;
             /** @description Callsign van het vliegtuig */
@@ -5976,6 +6100,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /** @description Registratie van het vliegtuig */
             REGISTRATIE?: string;
             /** @description Callsign van het vliegtuig */
@@ -6059,6 +6188,8 @@ export interface components {
              * @description Het unieke ID van het rooster record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de vliegdag
@@ -6096,6 +6227,8 @@ export interface components {
              * @description Het unieke ID van het rooster record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de vliegdag
@@ -6134,6 +6267,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum van de vliegdag
@@ -6187,6 +6325,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de vliegdag
              */
@@ -6237,6 +6380,8 @@ export interface components {
              * @description Het unieke ID van de dienst
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de daginfo. Verplicht bij het aanmaken van een nieuwe dienst, optioneel bij het bijwerken van een bestaand record.
@@ -6290,6 +6435,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de daginfo. Verplicht bij het aanmaken van een nieuwe dienst, optioneel bij het bijwerken van een bestaand record.
              */
@@ -6328,6 +6478,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum van de daginfo. Verplicht bij het aanmaken van een nieuwe dienst, optioneel bij het bijwerken van een bestaand record.
@@ -6378,6 +6533,8 @@ export interface components {
              * @description Het unieke ID van de aanmelding
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de aanmelding
@@ -6437,6 +6594,8 @@ export interface components {
              * @description Het unieke ID van de aanmelding
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de aanmelding
@@ -6532,6 +6691,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de aanmelding
              */
@@ -6594,6 +6758,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum van de aanmelding
@@ -6673,11 +6842,8 @@ export interface components {
             VELD_ID?: number | null;
         };
         AfmeldenVliegtuigRequest: {
-            /**
-             * Format: int32
-             * @description ID van de aanmelding, indien bekend
-             */
-            ID?: number;
+            /** @description GUID van de aanmelding, indien bekend */
+            GUID?: string;
             /**
              * Format: int32
              * @description Vliegtuig dat wordt afgemeld
@@ -6692,6 +6858,8 @@ export interface components {
              * @description De primary ID van het tankbeurt
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid ID van de persoon die getankt heeft, link naar de leden tabel
@@ -6740,6 +6908,8 @@ export interface components {
              * @description De primary ID van het tankbeurt
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid ID van de persoon die getankt heeft, link naar de leden tabel
@@ -6792,6 +6962,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid ID van de persoon die getankt heeft, link naar de leden tabel
              */
@@ -6826,7 +7001,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-02T20:50:00.593Z
+             * @default 2026-12-04T21:39:38.254Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6838,6 +7013,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid ID van de persoon die getankt heeft, link naar de leden tabel
              */
@@ -6872,7 +7052,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-02T20:50:00.595Z
+             * @default 2026-12-04T21:39:38.257Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6882,6 +7062,8 @@ export interface components {
              * @description Het unieke ID van een agenda-item
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het agenda-item
@@ -6912,6 +7094,8 @@ export interface components {
              * @description Het unieke ID van een agenda-item
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het agenda-item
@@ -6943,6 +7127,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum van het agenda-item
@@ -6981,6 +7170,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van het agenda-item
              */
@@ -7016,6 +7210,8 @@ export interface components {
              * @description Het unieke ID van het journaal
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het journaal
@@ -7074,6 +7270,8 @@ export interface components {
              * @description Het unieke ID van het journaal
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het journaal
@@ -7152,9 +7350,14 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-02T20:50:00.615Z
+             * @default 2026-12-04T21:39:38.267Z
              */
             DATUM?: string;
             /**
@@ -7215,9 +7418,14 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-02T20:50:00.617Z
+             * @default 2026-12-04T21:39:38.268Z
              */
             DATUM?: string;
             /**
@@ -7276,6 +7484,8 @@ export interface components {
              * @description Het unieke ID van een document
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum wanneer document is aangemaakt
@@ -7320,6 +7530,8 @@ export interface components {
              * @description Het unieke ID van een document
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum wanneer document is aangemaakt
@@ -7367,6 +7579,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: int32
              * @description Sorteer volgorde
@@ -7426,6 +7643,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Sorteer volgorde
              */
@@ -7482,6 +7704,8 @@ export interface components {
              * @description Het unieke ID van een winterwerk record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de werkdag
@@ -7518,6 +7742,8 @@ export interface components {
              * @description Het unieke ID van een winterwerk record
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de werkdag
@@ -7555,6 +7781,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum van de werkdag
@@ -7596,6 +7827,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de werkdag
              */
@@ -7634,6 +7870,8 @@ export interface components {
              * @description Het unieke ID van de daginfo
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de daginfo
@@ -7701,6 +7939,8 @@ export interface components {
              * @description Het unieke ID van de daginfo
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van de daginfo
@@ -7794,6 +8034,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de daginfo
              */
@@ -7871,6 +8116,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van de daginfo
              */
@@ -7946,6 +8196,8 @@ export interface components {
              * @description Het unieke ID van een dagrapport
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het dagrapport
@@ -7989,6 +8241,8 @@ export interface components {
              * @description Het unieke ID van een dagrapport
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van het dagrapport
@@ -8040,6 +8294,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van het dagrapport
              */
@@ -8082,6 +8341,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van het dagrapport
              */
@@ -8122,6 +8386,8 @@ export interface components {
              * @description Het unieke ID van de transactie
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
@@ -8184,6 +8450,8 @@ export interface components {
              * @description Het unieke ID van de transactie
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
@@ -8254,9 +8522,14 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-02T20:50:00.667Z
+             * @default 2026-12-04T21:39:38.288Z
              */
             DATUM?: string;
             /**
@@ -8336,9 +8609,14 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-02T20:50:00.669Z
+             * @default 2026-12-04T21:39:38.289Z
              */
             DATUM?: string;
             /**
@@ -8416,6 +8694,8 @@ export interface components {
              * @description Het unieke ID van een factuur
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Jaar van het lidmaatschap
@@ -8452,6 +8732,8 @@ export interface components {
              * @description Het unieke ID van een factuur
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Jaar van het lidmaatschap
@@ -8489,6 +8771,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: int32
              * @description Jaar van het lidmaatschap
@@ -8531,6 +8818,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Jaar van het lidmaatschap
              */
@@ -8570,6 +8862,8 @@ export interface components {
              * @description De primary ID van het lid, andere objecten refereren naar dit ID
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /** @description De naam van het lid, altijd server-side herberekend uit voornaam/tussenvoegsel/achternaam - een meegegeven waarde wordt genegeerd */
             NAAM: string;
             /** @description De voornaam van het lid */
@@ -8718,8 +9012,8 @@ export interface components {
             LID_ID: number[];
         };
         UploadFactuurRequest: {
-            /** @description ID van de factuur waarvoor de factuurgegevens op de MQTT bus gepubliceerd worden */
-            ID: number;
+            /** @description GUID van de factuur waarvoor de factuurgegevens op de MQTT bus gepubliceerd worden */
+            GUID: string;
         };
         UploadTransactieFactuurRequest: {
             /** @description LID_ID van de vlieger waarvan de DDWV-transacties gefactureerd worden */
@@ -8736,6 +9030,8 @@ export interface components {
              * @description Het unieke ID van een track
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid waarover de track gaat, link naar de leden tabel
@@ -8772,6 +9068,8 @@ export interface components {
              * @description Het unieke ID van een track
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: int32
              * @description Verwijzing naar het lid waarover de track gaat, link naar de leden tabel
@@ -8814,6 +9112,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid waarover de track gaat, link naar de leden tabel
              */
@@ -8833,7 +9136,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-02T20:50:00.698Z
+             * @default 2026-12-04T21:39:38.298Z
              */
             INGEVOERD?: string | null;
             /**
@@ -8855,6 +9158,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: int32
              * @description Verwijzing naar het lid waarover de track gaat, link naar de leden tabel
              */
@@ -8874,7 +9182,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-02T20:50:00.699Z
+             * @default 2026-12-04T21:39:38.299Z
              */
             INGEVOERD?: string | null;
             /**
@@ -8894,6 +9202,8 @@ export interface components {
              * @description Het unieke ID van een reservering
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum waarvoor een persoon een vliegtuig heeft gereserveerd (niet de datum van invoer)
@@ -8932,6 +9242,8 @@ export interface components {
              * @description Het unieke ID van een reservering
              */
             ID: number;
+            /** @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID */
+            GUID: string;
             /**
              * Format: date-time
              * @description Datum waarvoor een persoon een vliegtuig heeft gereserveerd (niet de datum van invoer)
@@ -8984,6 +9296,11 @@ export interface components {
              */
             ID?: number;
             /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
+            /**
              * Format: date-time
              * @description Datum waarvoor een persoon een vliegtuig heeft gereserveerd (niet de datum van invoer)
              */
@@ -9028,6 +9345,11 @@ export interface components {
              * @default autoincrement
              */
             ID?: number;
+            /**
+             * @description Unieke, niet te raden sleutel van het record (v7 GUID: oplopend, met willekeurig deel). De API vraagt records op en wijzigt ze met de GUID, niet met het ID
+             * @default dbgenerated
+             */
+            GUID?: string;
             /**
              * Format: date-time
              * @description Datum waarvoor een persoon een vliegtuig heeft gereserveerd (niet de datum van invoer)
@@ -9078,7 +9400,8 @@ export interface operations {
     TypesGroepenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9095,7 +9418,7 @@ export interface operations {
                     "application/json": components["schemas"]["RefTypesGroepDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -9128,10 +9451,10 @@ export interface operations {
     TypesGroepenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -9196,8 +9519,9 @@ export interface operations {
     };
     TypesGroepenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -9317,7 +9641,8 @@ export interface operations {
     TypesGroepenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9372,7 +9697,8 @@ export interface operations {
     TypesGroepenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9434,7 +9760,8 @@ export interface operations {
     TypesGroepenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9496,7 +9823,8 @@ export interface operations {
     PermissieController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9513,7 +9841,7 @@ export interface operations {
                     "application/json": components["schemas"]["RefPermissieDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -9546,10 +9874,10 @@ export interface operations {
     PermissieController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -9618,8 +9946,9 @@ export interface operations {
     };
     PermissieController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -9732,7 +10061,8 @@ export interface operations {
     PermissieController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9780,7 +10110,8 @@ export interface operations {
     PermissieController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9835,7 +10166,8 @@ export interface operations {
     PermissieController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9917,7 +10249,8 @@ export interface operations {
     TypesController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -9934,7 +10267,7 @@ export interface operations {
                     "application/json": components["schemas"]["GetRefTypesResponse"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -9967,10 +10300,10 @@ export interface operations {
     TypesController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -10037,8 +10370,9 @@ export interface operations {
     };
     TypesController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -10158,7 +10492,8 @@ export interface operations {
     TypesController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10213,7 +10548,8 @@ export interface operations {
     TypesController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10275,7 +10611,8 @@ export interface operations {
     TypesController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10368,7 +10705,8 @@ export interface operations {
     LedenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10385,7 +10723,7 @@ export interface operations {
                     "application/json": components["schemas"]["RefLidDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -10418,10 +10756,10 @@ export interface operations {
     LedenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -10506,8 +10844,9 @@ export interface operations {
     };
     LedenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -10620,7 +10959,8 @@ export interface operations {
     LedenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10668,7 +11008,8 @@ export interface operations {
     LedenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10723,7 +11064,8 @@ export interface operations {
     LedenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10920,7 +11262,8 @@ export interface operations {
     ProgressieController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -10937,7 +11280,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperProgressieDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -10970,10 +11313,10 @@ export interface operations {
     ProgressieController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -10987,9 +11330,9 @@ export interface operations {
                 /** @description Niet meer in gebruik, aanwezig voor compatiblity */
                 VELDEN?: string;
                 /** @description Opvragen progressie van een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Opvragen progressie afgetekend door een specifieke instructeur */
-                INSTRUCTEUR_ID?: number;
+                INSTRUCTEUR_GUID?: string;
                 /** @description CSV lijst van competentie IDs om progressie van op te halen */
                 IN?: string;
             };
@@ -11044,8 +11387,9 @@ export interface operations {
     };
     ProgressieController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -11172,7 +11516,8 @@ export interface operations {
     ProgressieController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11227,7 +11572,8 @@ export interface operations {
     ProgressieController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11289,7 +11635,8 @@ export interface operations {
     ProgressieController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11351,7 +11698,7 @@ export interface operations {
     ProgressieController_ProgressieKaart: {
         parameters: {
             query: {
-                LID_ID: number;
+                LID_GUID: string;
             };
             header?: never;
             path?: never;
@@ -11380,7 +11727,7 @@ export interface operations {
     ProgressieController_ProgressieBoom: {
         parameters: {
             query: {
-                LID_ID: number;
+                LID_GUID: string;
             };
             header?: never;
             path?: never;
@@ -11411,8 +11758,8 @@ export interface operations {
             query: {
                 /** @description Competentie ID waarvoor gecontroleerd wordt welke leden een progressie record hebben */
                 COMPETENTIE_ID: number;
-                /** @description CSV lijst van lid IDs om te controleren - niet meegeven controleert alle leden */
-                LID_ID?: string;
+                /** @description CSV lijst van lid GUIDs om te controleren - niet meegeven controleert alle leden */
+                LID_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -11448,7 +11795,7 @@ export interface operations {
     ProgressieController_StartAantekeningen: {
         parameters: {
             query: {
-                LID_ID: number;
+                LID_GUID: string;
             };
             header?: never;
             path?: never;
@@ -11488,7 +11835,8 @@ export interface operations {
     CompetentiesController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11505,7 +11853,7 @@ export interface operations {
                     "application/json": components["schemas"]["RefCompetentieDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -11538,10 +11886,10 @@ export interface operations {
     CompetentiesController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -11608,8 +11956,9 @@ export interface operations {
     };
     CompetentiesController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -11722,7 +12071,8 @@ export interface operations {
     CompetentiesController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11770,7 +12120,8 @@ export interface operations {
     CompetentiesController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11825,7 +12176,8 @@ export interface operations {
     CompetentiesController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11916,7 +12268,8 @@ export interface operations {
     AuditController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -11933,7 +12286,7 @@ export interface operations {
                     "application/json": components["schemas"]["AuditDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -11966,10 +12319,10 @@ export interface operations {
     AuditController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -11986,7 +12339,7 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Lid dat behoort bij audit record */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Zoek in de velden NAAM, TABEL_NAAM, ACTIE, VOOR, DATA, RESULTAAT */
                 SELECTIE?: string;
                 /** @description Eerste ID van de op te halen records */
@@ -12068,6 +12421,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Te veel mislukte inlogpogingen vanaf dit IP adres voor deze inlognaam, tijdelijk geblokkeerd. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
         };
     };
     LoginController_login: {
@@ -12092,6 +12452,13 @@ export interface operations {
             };
             /** @description Clubleden loggen in met Google. */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Te veel mislukte inlogpogingen vanaf dit IP adres voor deze inlognaam, tijdelijk geblokkeerd. */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12193,7 +12560,8 @@ export interface operations {
     AanwezigLedenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -12210,7 +12578,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperAanwezigLidDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -12243,10 +12611,10 @@ export interface operations {
     AanwezigLedenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -12324,8 +12692,9 @@ export interface operations {
     };
     AanwezigLedenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -12438,7 +12807,8 @@ export interface operations {
     AanwezigLedenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -12486,7 +12856,8 @@ export interface operations {
     AanwezigLedenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -12541,7 +12912,8 @@ export interface operations {
     AanwezigLedenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -12722,7 +13094,8 @@ export interface operations {
     StartlijstController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -12739,7 +13112,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperStartlijstDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -12772,10 +13145,10 @@ export interface operations {
     StartlijstController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -12792,9 +13165,9 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Opvragen vluchten van een specifiek lid, als vlieger of als inzittende */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Opvragen vluchten van een specifiek vliegtuig */
-                VLIEGTUIG_ID?: number;
+                VLIEGTUIG_GUID?: string;
                 /** @description Opvragen vluchten met een specifieke startmethode */
                 STARTMETHODE_ID?: number;
                 /** @description Zoeken op vlieger-/inzittendenaam of registratie/callsign van het vliegtuig */
@@ -12855,8 +13228,9 @@ export interface operations {
     };
     StartlijstController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -12969,7 +13343,8 @@ export interface operations {
     StartlijstController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13017,7 +13392,8 @@ export interface operations {
     StartlijstController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13072,7 +13448,8 @@ export interface operations {
     StartlijstController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13127,7 +13504,7 @@ export interface operations {
     StartlijstController_GetRecency: {
         parameters: {
             query: {
-                VLIEGER_ID: number;
+                VLIEGER_GUID: string;
                 DATUM: string;
             };
             header?: never;
@@ -13164,7 +13541,7 @@ export interface operations {
     StartlijstController_GetRecencyClubZonderInstructie: {
         parameters: {
             query: {
-                VLIEGER_ID: number;
+                VLIEGER_GUID: string;
                 DATUM: string;
             };
             header?: never;
@@ -13208,10 +13585,10 @@ export interface operations {
     StartlijstController_GetLogboek: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -13228,9 +13605,9 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Logboek van een specifiek lid, als vlieger of als inzittende. Standaard het ingelogde lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Logboek beperken tot een specifiek vliegtuig */
-                VLIEGTUIG_ID?: number;
+                VLIEGTUIG_GUID?: string;
                 /** @description Alle vluchten van het opgegeven jaar */
                 JAAR?: number;
             };
@@ -13265,10 +13642,10 @@ export interface operations {
     StartlijstController_GetVliegtuigLogboek: {
         parameters: {
             query?: {
-                /** @description Logboek voor specifiek vliegtuig, ID is database ID van het vliegtuig */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Logboek voor specifiek vliegtuig, GUID is database GUID van het vliegtuig */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -13327,8 +13704,8 @@ export interface operations {
                 HASH?: string;
                 /** @description Jaar waarvoor de totalen opgehaald worden. Standaard het huidige jaar */
                 JAAR?: number;
-                /** @description Logboek-totalen voor specifiek vliegtuig, ID is database ID van het vliegtuig */
-                ID?: number;
+                /** @description Logboek-totalen voor specifiek vliegtuig, GUID is database GUID van het vliegtuig */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -13369,7 +13746,7 @@ export interface operations {
                 /** @description Jaar waarvoor de totalen opgehaald worden. Standaard het huidige jaar */
                 JAAR?: number;
                 /** @description Logboek-totalen van een specifiek lid. Standaard het ingelogde lid */
-                LID_ID?: number;
+                LID_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -13423,7 +13800,7 @@ export interface operations {
                 /** @description Eind datum (inclusief). Zonder BEGIN_DATUM en EIND_DATUM wordt het huidige jaar opgehaald */
                 EIND_DATUM?: string;
                 /** @description Alleen de vliegdagen van een specifiek lid, als vlieger of als inzittende */
-                LID_ID?: number;
+                LID_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -13470,7 +13847,8 @@ export interface operations {
     VliegtuigenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13487,7 +13865,7 @@ export interface operations {
                     "application/json": components["schemas"]["RefVliegtuigDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -13520,10 +13898,10 @@ export interface operations {
     VliegtuigenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -13602,8 +13980,9 @@ export interface operations {
     };
     VliegtuigenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -13716,7 +14095,8 @@ export interface operations {
     VliegtuigenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13764,7 +14144,8 @@ export interface operations {
     VliegtuigenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13819,7 +14200,8 @@ export interface operations {
     VliegtuigenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13874,7 +14256,8 @@ export interface operations {
     RoosterController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -13891,7 +14274,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperRoosterDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -13924,10 +14307,10 @@ export interface operations {
     RoosterController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -13995,8 +14378,9 @@ export interface operations {
     };
     RoosterController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -14109,7 +14493,8 @@ export interface operations {
     RoosterController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14157,7 +14542,8 @@ export interface operations {
     RoosterController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14212,7 +14598,8 @@ export interface operations {
     RoosterController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14267,7 +14654,8 @@ export interface operations {
     DienstenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14284,7 +14672,7 @@ export interface operations {
                     "application/json": components["schemas"]["GetOperDienstenResponse"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -14317,10 +14705,10 @@ export interface operations {
     DienstenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -14337,7 +14725,7 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Opvragen documenten van een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Als "true", dan enkel diensten waarbij het lid aanwezig was */
                 AANWEZIG?: boolean;
                 /** @description Als "true", dan enkel diensten waarbij het lid afwezig was */
@@ -14394,8 +14782,9 @@ export interface operations {
     };
     DienstenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -14508,7 +14897,8 @@ export interface operations {
     DienstenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14556,7 +14946,8 @@ export interface operations {
     DienstenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14611,7 +15002,8 @@ export interface operations {
     DienstenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14669,7 +15061,7 @@ export interface operations {
                 /** @description Jaartal waarover de diensten geteld worden */
                 JAAR: number;
                 /** @description Beperk de telling tot een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -14705,7 +15097,8 @@ export interface operations {
     AanwezigVliegtuigenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14722,7 +15115,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperAanwezigVliegtuigDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -14755,10 +15148,10 @@ export interface operations {
     AanwezigVliegtuigenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -14828,8 +15221,9 @@ export interface operations {
     };
     AanwezigVliegtuigenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -14942,7 +15336,8 @@ export interface operations {
     AanwezigVliegtuigenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -14990,7 +15385,8 @@ export interface operations {
     AanwezigVliegtuigenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15045,7 +15441,8 @@ export interface operations {
     AanwezigVliegtuigenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15197,7 +15594,8 @@ export interface operations {
     BrandstofController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15214,7 +15612,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperBrandstofDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -15247,10 +15645,10 @@ export interface operations {
     BrandstofController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -15315,8 +15713,9 @@ export interface operations {
     };
     BrandstofController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -15429,7 +15828,8 @@ export interface operations {
     BrandstofController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15477,7 +15877,8 @@ export interface operations {
     BrandstofController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15532,7 +15933,8 @@ export interface operations {
     BrandstofController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15587,7 +15989,8 @@ export interface operations {
     AgendaController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15604,7 +16007,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperAgendaDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -15637,10 +16040,10 @@ export interface operations {
     AgendaController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -15708,8 +16111,9 @@ export interface operations {
     };
     AgendaController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -15822,7 +16226,8 @@ export interface operations {
     AgendaController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15870,7 +16275,8 @@ export interface operations {
     AgendaController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15925,7 +16331,8 @@ export interface operations {
     AgendaController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15980,7 +16387,8 @@ export interface operations {
     JournaalController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -15997,7 +16405,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperJournaalDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -16030,10 +16438,10 @@ export interface operations {
     JournaalController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -16052,13 +16460,13 @@ export interface operations {
                 /** @description Zoek in de velden REGISTRATIE, CALLSIGN, OMSCHRIJVING, TITEL, MELDER */
                 SELECTIE?: string;
                 /** @description Zoek alle journaals op van dit vliegtuig(en). In CSV formaat */
-                VLIEGTUIG_ID?: string;
+                VLIEGTUIG_GUID?: string;
                 /** @description Zoek alle journaals op van dit rollend materieel. In CSV formaat */
                 ROLLEND_ID?: string;
                 /** @description Zoek alle journaals op die ingevoerd zijn door dit lid. In CSV formaat */
-                MELDER_ID?: string;
+                MELDER_GUID?: string;
                 /** @description Zoek alle journaals op die toegekend zijn aan deze technicus. In CSV formaat */
-                TECHNICUS_ID?: string;
+                TECHNICUS_GUID?: string;
                 /** @description Als "true", dan enkel journaals met rollend materieel (ROLLEND_ID niet leeg), als "false" enkel zonder */
                 ROLLEND?: boolean;
                 /** @description Als "true", dan enkel journaals met een vliegtuig (VLIEGTUIG_ID niet leeg), als "false" enkel zonder */
@@ -16119,8 +16527,9 @@ export interface operations {
     };
     JournaalController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -16233,7 +16642,8 @@ export interface operations {
     JournaalController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16281,7 +16691,8 @@ export interface operations {
     JournaalController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16336,7 +16747,8 @@ export interface operations {
     JournaalController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16391,7 +16803,8 @@ export interface operations {
     DocumentenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16408,7 +16821,7 @@ export interface operations {
                     "application/json": components["schemas"]["HeliosDocumentDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -16441,10 +16854,10 @@ export interface operations {
     DocumentenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -16457,8 +16870,8 @@ export interface operations {
                 START?: number;
                 /** @description Niet meer in gebruik, aanwezig voor compatiblity */
                 VELDEN?: string;
-                /** @description CSV lijst van lid IDs om documenten van op te halen. Niet meegeven filtert op documenten zonder gekoppeld lid */
-                LID_ID?: string;
+                /** @description CSV lijst van lid GUIDs om documenten van op te halen. Niet meegeven filtert op documenten zonder gekoppeld lid */
+                LID_GUID?: string;
                 /** @description CSV lijst van groep IDs om documenten uit op te halen */
                 GROEPEN?: string;
             };
@@ -16513,8 +16926,9 @@ export interface operations {
     };
     DocumentenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -16641,7 +17055,8 @@ export interface operations {
     DocumentenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16689,7 +17104,8 @@ export interface operations {
     DocumentenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16744,7 +17160,8 @@ export interface operations {
     DocumentenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16799,7 +17216,8 @@ export interface operations {
     WinterwerkController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -16816,7 +17234,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperWinterwerkDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -16849,10 +17267,10 @@ export interface operations {
     WinterwerkController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -16920,8 +17338,9 @@ export interface operations {
     };
     WinterwerkController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -17034,7 +17453,8 @@ export interface operations {
     WinterwerkController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17082,7 +17502,8 @@ export interface operations {
     WinterwerkController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17137,7 +17558,8 @@ export interface operations {
     WinterwerkController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17191,8 +17613,9 @@ export interface operations {
     };
     DagInfoController_GetObject: {
         parameters: {
-            query?: {
-                ID?: number;
+            query: {
+                /** @description GUID van het record */
+                GUID: string;
                 DATUM?: string;
             };
             header?: never;
@@ -17210,7 +17633,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperDagInfoDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -17243,10 +17666,10 @@ export interface operations {
     DagInfoController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -17314,8 +17737,9 @@ export interface operations {
     };
     DagInfoController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -17428,7 +17852,8 @@ export interface operations {
     DagInfoController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17476,7 +17901,8 @@ export interface operations {
     DagInfoController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17531,7 +17957,8 @@ export interface operations {
     DagInfoController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17586,7 +18013,8 @@ export interface operations {
     DagRapportenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17603,7 +18031,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperDagRapportDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -17636,10 +18064,10 @@ export interface operations {
     DagRapportenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -17707,8 +18135,9 @@ export interface operations {
     };
     DagRapportenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -17821,7 +18250,8 @@ export interface operations {
     DagRapportenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17869,7 +18299,8 @@ export interface operations {
     DagRapportenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17924,7 +18355,8 @@ export interface operations {
     DagRapportenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17979,7 +18411,8 @@ export interface operations {
     TransactiesController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -17996,7 +18429,7 @@ export interface operations {
                     "application/json": components["schemas"]["TransactieResponse"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -18029,10 +18462,10 @@ export interface operations {
     TransactiesController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -18049,7 +18482,7 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Opvragen documenten van een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Referentie naar een extern systeem, bijv Mollie of e-boekhouden */
                 EXT_REF?: string;
                 /** @description Enkel transacties van deze vliegdag (DDWV) */
@@ -18106,8 +18539,9 @@ export interface operations {
     };
     TransactiesController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -18220,7 +18654,8 @@ export interface operations {
     TransactiesController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18268,7 +18703,8 @@ export interface operations {
     TransactiesController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18323,7 +18759,8 @@ export interface operations {
     TransactiesController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18378,7 +18815,8 @@ export interface operations {
     FacturenController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18395,7 +18833,7 @@ export interface operations {
                     "application/json": components["schemas"]["FactuurResponse"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -18428,10 +18866,10 @@ export interface operations {
     FacturenController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -18449,8 +18887,8 @@ export interface operations {
                 EIND_DATUM?: string;
                 /** @description Enkel facturen van dit jaar (of zonder jaar) */
                 JAAR?: number;
-                /** @description CSV lijst van LID_IDs */
-                LID_ID?: string;
+                /** @description CSV lijst van LID_GUIDs */
+                LID_GUID?: string;
                 /** @description Zoek in de velden NAAM, FACTUUR_NUMMER, OMSCHRIJVING, LIDNR */
                 SELECTIE?: string;
             };
@@ -18505,8 +18943,9 @@ export interface operations {
     };
     FacturenController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -18633,7 +19072,8 @@ export interface operations {
     FacturenController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18688,7 +19128,8 @@ export interface operations {
     FacturenController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18743,7 +19184,8 @@ export interface operations {
     FacturenController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18979,7 +19421,8 @@ export interface operations {
     TracksController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -18996,7 +19439,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperTrackDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -19029,10 +19472,10 @@ export interface operations {
     TracksController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -19046,9 +19489,9 @@ export interface operations {
                 /** @description Niet meer in gebruik, aanwezig voor compatiblity */
                 VELDEN?: string;
                 /** @description Opvragen tracks van een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Opvragen tracks van een specifieke instructeur */
-                INSTRUCTEUR_ID?: number;
+                INSTRUCTEUR_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -19101,8 +19544,9 @@ export interface operations {
     };
     TracksController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -19215,7 +19659,8 @@ export interface operations {
     TracksController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19263,7 +19708,8 @@ export interface operations {
     TracksController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19318,7 +19764,8 @@ export interface operations {
     TracksController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19373,7 +19820,8 @@ export interface operations {
     ReserveringController_GetObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19390,7 +19838,7 @@ export interface operations {
                     "application/json": components["schemas"]["OperReserveringDto"];
                 };
             };
-            /** @description Verkeerde input data. */
+            /** @description Verkeerde input data of ongeldige GUID. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -19423,10 +19871,10 @@ export interface operations {
     ReserveringController_GetObjects: {
         parameters: {
             query?: {
-                /** @description Enkel ID ophalen */
-                ID?: number;
-                /** @description Comma separated lijst van IDs */
-                IDs?: string;
+                /** @description Alleen het record met deze GUID ophalen */
+                GUID?: string;
+                /** @description Comma separated lijst van GUIDs */
+                GUIDs?: string;
                 /** @description Als "true", dan worden alleen de verwijderde records opgehaald */
                 VERWIJDERD?: boolean;
                 /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan is komt HTTP 304 terug. */
@@ -19443,9 +19891,9 @@ export interface operations {
                 BEGIN_DATUM?: string;
                 EIND_DATUM?: string;
                 /** @description Opvragen reserveringen van een specifiek lid */
-                LID_ID?: number;
+                LID_GUID?: string;
                 /** @description Opvragen reserveringen van een specifiek vliegtuig */
-                VLIEGTUIG_ID?: number;
+                VLIEGTUIG_GUID?: string;
             };
             header?: never;
             path?: never;
@@ -19498,8 +19946,9 @@ export interface operations {
     };
     ReserveringController_UpdateObject: {
         parameters: {
-            query: {
-                ID: number;
+            query?: {
+                /** @description GUID van het record; mag ook als GUID in de body */
+                GUID?: string;
             };
             header?: never;
             path?: never;
@@ -19634,7 +20083,8 @@ export interface operations {
     ReserveringController_DeleteObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19682,7 +20132,8 @@ export interface operations {
     ReserveringController_RemoveObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;
@@ -19737,7 +20188,8 @@ export interface operations {
     ReserveringController_RestoreObject: {
         parameters: {
             query: {
-                ID: number;
+                /** @description GUID van het record */
+                GUID: string;
             };
             header?: never;
             path?: never;

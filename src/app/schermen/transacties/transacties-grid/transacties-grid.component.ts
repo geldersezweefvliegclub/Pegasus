@@ -148,14 +148,14 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
         hide: false,
         cellRenderer: 'deleteAction', headerName: '', sortable: false,
         cellRendererParams: {
-            onDeleteClicked: (ID: number) => {
+            onDeleteClicked: (ID: number, GUID: string) => {
                 const t = this.transacties.find(t => t.ID == ID);
 
                 if (t)
                 {
                     if (t.EXT_REF === null)
                     {
-                        this.transactiesService.deleteTransactie(ID).then(() => {
+                        this.transactiesService.deleteTransactie(GUID).then(() => {
                             this.opvragen();
                         }).catch(e => {
                             this.error = e;
@@ -329,7 +329,7 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
     protected bewerkTransactie($event: RowDoubleClickedEvent) {
         const ui = this.loginService.userInfo?.Userinfo;
         if (ui?.isBeheerder || ui?.isBeheerderDDWV) {
-            this.editor().openPopup(undefined, undefined, $event.data.ID);
+            this.editor().openPopup(undefined, undefined, $event.data.GUID);
         }
     }
 
@@ -343,7 +343,7 @@ export class TransactiesGridComponent implements OnInit, OnDestroy {
         {
             if (t.EXT_REF === null)
             {
-                await this.transactiesService.deleteTransactie(t.ID!);
+                await this.transactiesService.deleteTransactie(t.GUID!);
             }
         }
         this.opvragen();

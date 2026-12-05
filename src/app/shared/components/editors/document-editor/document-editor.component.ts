@@ -116,7 +116,7 @@ export class DocumentEditorComponent {
     }
 
     private verwijderen() {
-        this.documentenService.deleteDocument(this.document!.ID!).then(() => {
+        this.documentenService.deleteDocument(this.document!.GUID!).then(() => {
             this.success = {titel: "Document", beschrijving: "Verwijderen is geslaagd"}
             this.refresh.emit();
 
@@ -130,7 +130,7 @@ export class DocumentEditorComponent {
 
     // het type herstellen, haal de markering 'verwijderd' weg
     private herstellen() {
-        this.documentenService.restoreDocument(this.document.ID!).then(() => {
+        this.documentenService.restoreDocument(this.document.GUID!).then(() => {
             this.isSaving = false;
             this.success = {
                 titel: "Document",

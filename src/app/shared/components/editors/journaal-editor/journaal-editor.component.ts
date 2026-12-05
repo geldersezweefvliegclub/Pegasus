@@ -81,6 +81,7 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
             // vul alvast de editor met starts uit het grid
             this.melding = {
                 ID: melding.ID,
+                GUID: melding.GUID,
                 DATUM: melding.DATUM,
                 VLIEGTUIG_ID: melding.VLIEGTUIG_ID,
                 ROLLEND_ID: melding.ROLLEND_ID,
@@ -94,7 +95,7 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
             }
 
             this.formTitel = 'Melding bewerken';
-            this.haalMeldingOp(melding.ID!); // maar melding kan gewijzigd zijn, dus toch even starts ophalen van API
+            this.haalMeldingOp(melding.GUID!); // maar melding kan gewijzigd zijn, dus toch even starts ophalen van API
         } else {
             this.melding = {
                 ID: undefined,
@@ -124,11 +125,11 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
         this.popup().close();
     }
 
-    private haalMeldingOp(id: number): void {
+    private haalMeldingOp(guid: string): void {
         this.isLoading = true;
 
         try {
-            this.journaalService.getJournaal(id).then((melding) => {
+            this.journaalService.getJournaal(guid).then((melding) => {
                 this.melding = melding;
                 this.isLoading = false;
             });
@@ -137,8 +138,8 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
         }
     }
 
-    openVerwijderPopup(id: number) {
-        this.haalMeldingOp(id);
+    openVerwijderPopup(guid: string) {
+        this.haalMeldingOp(guid);
         this.formTitel = 'Melding verwijderen';
 
         this.isSaving = false;
@@ -147,8 +148,8 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
         this.popup().open();
     }
 
-    openRestorePopup(id: number) {
-        this.haalMeldingOp(id);
+    openRestorePopup(guid: string) {
+        this.haalMeldingOp(guid);
         this.formTitel = 'Melding herstellen';
 
         this.isSaving = false;
@@ -206,7 +207,7 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
 
     // markeer een vliegtuig als verwijderd
     protected Verwijderen(melding: HeliosJournaal) {
-        this.journaalService.deleteJournaal(melding.ID!).then(() => {
+        this.journaalService.deleteJournaal(melding.GUID!).then(() => {
             this.success = {
                 titel: "Journaal",
                 beschrijving: "Melding is verwijderd"
@@ -220,7 +221,7 @@ export class JournaalEditorComponent implements OnInit, OnDestroy {
 
     // de vliegtuig is weer terug, haal de markering 'verwijderd' weg
     protected Herstellen(melding: HeliosJournaal) {
-        this.journaalService.restoreJournaal(melding.ID!).then(() => {
+        this.journaalService.restoreJournaal(melding.GUID!).then(() => {
             this.success = {
                 titel: "Journaal",
                 beschrijving: "Melding is weer beschikbaar"

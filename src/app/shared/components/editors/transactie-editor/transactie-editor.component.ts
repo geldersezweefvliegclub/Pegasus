@@ -62,9 +62,9 @@ export class TransactieEditorComponent implements OnInit, OnDestroy {
         if (this.typesAbonnement) this.typesAbonnement.unsubscribe();
     }
 
-    openPopup(lidID: number | undefined, vliegdag: string | undefined = undefined, ID: number | undefined = undefined) {
-        if (ID) {
-            this.transactiesService.getTransactie(ID).then((t) => {
+    openPopup(lidID: number | undefined, vliegdag: string | undefined = undefined, GUID: string | undefined = undefined) {
+        if (GUID) {
+            this.transactiesService.getTransactie(GUID).then((t) => {
                 this.transactie = t;
                 this.vliegdag = DateTime.fromSQL(t.VLIEGDAG!);
             })

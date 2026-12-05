@@ -37,8 +37,8 @@ export class FacturenService {
     return this.facturenCache?.dataset as HeliosFacturenDataset[];
   }
 
-  async getFactuur(id: number): Promise<HeliosFactuur> {
-    const response: Response = await this.apiService.get('Facturen/GetObject', {'ID': id.toString()});
+  async getFactuur(guid: string): Promise<HeliosFactuur> {
+    const response: Response = await this.apiService.get('Facturen/GetObject', {'GUID': guid});
     return response.json();
   }
 
@@ -70,12 +70,12 @@ export class FacturenService {
     return this.apiService.put('Facturen/SaveObject', JSON.stringify(this.naarApiFormaat(factuur)));
   }
 
-  async deleteFactuur(id: number) {
-    await this.apiService.delete('Facturen/DeleteObject', {'ID': id.toString()});
+  async deleteFactuur(guid: string) {
+    await this.apiService.delete('Facturen/DeleteObject', {'GUID': guid});
   }
 
-  async restoreFactuur(id: number) {
-    await this.apiService.patch('Facturen/RestoreObject', {'ID': id.toString()});
+  async restoreFactuur(guid: string) {
+    await this.apiService.patch('Facturen/RestoreObject', {'GUID': guid});
   }
 
   async aanmakenFacturen(Jaar: number, ledenID: number[]) {
@@ -83,8 +83,8 @@ export class FacturenService {
     return this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_ID: ledenID}));
   }
 
-  async uploadFactuur(factuurID: number) {
-    const f = {ID: factuurID}
+  async uploadFactuur(guid: string) {
+    const f = {GUID: guid}
     return this.apiService.post('Facturen/UploadFactuur', JSON.stringify(f));
   }
 

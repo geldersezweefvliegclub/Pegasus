@@ -322,7 +322,7 @@ class AanmeldenPageComponent implements OnInit, OnDestroy {
                 if (item.DATUM == DateTime.now().toISODate() && item.AANKOMST) {
                     this.aanwezigLedenService.afmelden(item.LID_ID!).then(() => this.opvragen());
                 } else if (!item.VERWIJDERD) {
-                    this.aanwezigLedenService.aanmeldingVerwijderen(item.ID!).then(() => this.opvragen())
+                    this.aanwezigLedenService.aanmeldingVerwijderen(item.GUID!).then(() => this.opvragen())
                        .catch((e) => {this.error = e;});
                 }
             }

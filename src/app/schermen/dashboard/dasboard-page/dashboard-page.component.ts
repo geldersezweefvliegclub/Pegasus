@@ -250,7 +250,7 @@ export class DashboardPageComponent implements OnInit, OnDestroy {
 
     // aanpassen van de vliegstatus in lid record
     protected wijzigVliegStatus() {
-        const upd: HeliosLid = {ID: this.lidData.ID, STATUSTYPE_ID: this.lidData.STATUSTYPE_ID}
+        const upd: HeliosLid = {ID: this.lidData.ID, GUID: this.lidData.GUID, STATUSTYPE_ID: this.lidData.STATUSTYPE_ID}
 
         this.ledenService.updateLid(upd).then((l) => {
             this.error = undefined;

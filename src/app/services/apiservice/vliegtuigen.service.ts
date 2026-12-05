@@ -3,7 +3,7 @@ import { APIService } from './api.service';
 
 import { HeliosVliegtuig, HeliosVliegtuigen, HeliosVliegtuigenDataset } from '../../types/Helios';
 import { StorageService } from '../storage/storage.service';
-import { KeyValueArray } from '../../types/Utils';
+import { KeyValueArray, ErrorMessage } from '../../types/Utils';
 import { BehaviorSubject } from 'rxjs';
 import { SharedService } from '../shared/shared.service';
 import { LoginService } from './login.service';
@@ -29,8 +29,8 @@ export class VliegtuigenService {
         const loginService = this.loginService;
 
         // We hebben misschien eerder de vliegtuigen opgehaald. Die gebruiken we totdat de API starts heeft opgehaald
-        if (this.storageService.ophalen('vliegtuigen') != null) {
-            this.vliegtuigenCache = this.storageService.ophalen('vliegtuigen') as HeliosVliegtuigen;
+        if (this.storageService.ophalen('vliegtuigen-guid') != null) {
+            this.vliegtuigenCache = this.storageService.ophalen('vliegtuigen-guid') as HeliosVliegtuigen;
             this.vliegtuigenStore.next(this.vliegtuigenCache.dataset!)    // afvuren event met opgeslagen vliegtuigen dataset
         }
 
@@ -120,7 +120,7 @@ export class VliegtuigenService {
         try {
             const response: Response = await this.apiService.get('Vliegtuigen/GetObjects', getParams);
             this.vliegtuigenCache = await response.json();
-            this.storageService.opslaan('vliegtuigen', this.vliegtuigenCache);
+            this.storageService.opslaan('vliegtuigen-guid', this.vliegtuigenCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -134,7 +134,7 @@ export class VliegtuigenService {
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Vliegtuigen/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Vliegtuigen/GetObject', {'GUID': await this.guidVanVliegtuig(id)});
         return response.json();
     }
 
@@ -147,10 +147,28 @@ export class VliegtuigenService {
     }
 
     async deleteVliegtuig(id: number) {
-        await this.apiService.delete('Vliegtuigen/DeleteObject', {'ID': id.toString()});
+        await this.apiService.delete('Vliegtuigen/DeleteObject', {'GUID': await this.guidVanVliegtuig(id)});
     }
 
     async restoreVliegtuig(id: number) {
-        await this.apiService.patch('Vliegtuigen/RestoreObject', {'ID': id.toString()});
+        await this.apiService.patch('Vliegtuigen/RestoreObject', {'GUID': await this.guidVanVliegtuig(id)});
+    }
+
+    // De GUID van een vliegtuig. Helios.js vraagt een record op met de GUID, Pegasus werkt intern met het ID (de
+    // foreign keys zoals VLIEGTUIG_ID blijven integer). Eerst in de lijst in het geheugen, anders opnieuw ophalen, en
+    // als laatste bij de verwijderde vliegtuigen (getVliegtuigen(true) overschrijft de lijst in het geheugen niet)
+    async guidVanVliegtuig(id: number): Promise<string> {
+        let vliegtuig = this.vliegtuigenCache?.dataset?.find(v => v.ID === id);
+        if (!vliegtuig?.GUID) {
+            await this.getVliegtuigen();
+            vliegtuig = this.vliegtuigenCache?.dataset?.find(v => v.ID === id);
+        }
+        if (!vliegtuig?.GUID) {
+            vliegtuig = (await this.getVliegtuigen(true)).find(v => v.ID === id);
+        }
+        if (!vliegtuig?.GUID) {
+            throw {responseCode: 404, beschrijving: `Vliegtuig ${id} niet gevonden`} as ErrorMessage;
+        }
+        return vliegtuig.GUID;
     }
 }

@@ -126,11 +126,12 @@ export class DienstEditorComponent implements OnInit, OnDestroy {
     }
 
     protected opslaan() {
-        const id = (this.dag.Diensten[this.typeDienstID]) ? +this.dag.Diensten[this.typeDienstID].ID! : -1;
+        const dienst = this.dag.Diensten[this.typeDienstID];
+        const id = (dienst) ? +dienst.ID! : -1;
         this.isSaving = true;
 
         if (!this.lidID && id >= 0) {
-            this.dienstenService.deleteDienst(id).then(() => {
+            this.dienstenService.deleteDienst(dienst.GUID!).then(() => {
                 this.success = {
                     titel: "Rooster",
                     beschrijving: "Dienst verwijderd"
@@ -142,6 +143,7 @@ export class DienstEditorComponent implements OnInit, OnDestroy {
             if (id >= 0) {
                 const d: HeliosDienst = {
                     ID: id,
+                    GUID: dienst.GUID,
                     ROOSTER_ID: this.dag.ID,
                     DATUM: this.dag.DATUM,
                     TYPE_DIENST_ID: this.typeDienstID,

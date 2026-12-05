@@ -32,8 +32,8 @@ export class CompetentieService {
         const loginService = this.loginService;
 
         // We hebben misschien eerder de comptenties opgehaald. Die gebruiken we totdat de API starts heeft opgehaald
-        if (this.storageService.ophalen('competenties') != null) {
-            this.competentiesCache = this.storageService.ophalen('competenties') as HeliosCompetenties;
+        if (this.storageService.ophalen('competenties-guid') != null) {
+            this.competentiesCache = this.storageService.ophalen('competenties-guid') as HeliosCompetenties;
             this.competentiesStore.next(this.competentiesCache.dataset!)    // afvuren event met opgeslagen vliegtuigen dataset
         }
 
@@ -89,7 +89,7 @@ export class CompetentieService {
             const response = await this.apiService.get('Competenties/GetObjects', getParams);
 
             this.competentiesCache = await response.json();
-            this.storageService.opslaan('competenties', this.competentiesCache);
+            this.storageService.opslaan('competenties-guid', this.competentiesCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -117,12 +117,12 @@ export class CompetentieService {
         return this.boom as HeliosCompetentiesBoom[];
     }
 
-    async getCompetentie(id: number): Promise<HeliosType> {
+    async getCompetentie(guid: string): Promise<HeliosType> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Competenties/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Competenties/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -148,13 +148,13 @@ export class CompetentieService {
         return result;
     }
 
-    async deleteCompetentie(id: number) {
-        await this.apiService.delete('Competenties/DeleteObject', {'ID': id.toString()});
+    async deleteCompetentie(guid: string) {
+        await this.apiService.delete('Competenties/DeleteObject', {'GUID': guid});
         await this.verversen();
     }
 
-    async restoreCompetentie(id: number) {
-        await this.apiService.patch('Competenties/RestoreObject', {'ID': id.toString()});
+    async restoreCompetentie(guid: string) {
+        await this.apiService.patch('Competenties/RestoreObject', {'GUID': guid});
         await this.verversen();
     }
 

@@ -1,11 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { APIService } from './api.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ImageService {
   private readonly apiService = inject(APIService);
+  private readonly ledenService = inject(LedenService);
 
   /**
    * Upload een avatar van een lid
@@ -16,7 +18,7 @@ export class ImageService {
   async uploadFoto(ID: number, base64string: string): Promise<string> {
     // Maak een starts object aan alsof we een HTML formulier ingevuld hebben.
     const formEmulated = new FormData();
-    formEmulated.append('ID', ID.toString());
+    formEmulated.append('GUID', await this.ledenService.guidVanLid(ID));
     formEmulated.append('FILE', base64string);
 
     return this.apiService.post('Leden/UploadAvatar', formEmulated);

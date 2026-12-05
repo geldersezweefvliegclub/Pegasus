@@ -4,12 +4,14 @@ import { HeliosDocument, HeliosDocumenten, HeliosDocumentenDataset } from '../..
 import { KeyValueArray } from '../../types/Utils';
 import { StorageService } from '../storage/storage.service';
 import { LoginService } from './login.service';
+import { LedenService } from './leden.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class DocumentenService {
     private readonly apiService = inject(APIService);
+    private readonly ledenService = inject(LedenService);
     private readonly loginService = inject(LoginService);
     private readonly storageService = inject(StorageService);
 
@@ -18,8 +20,8 @@ export class DocumentenService {
     constructor() {
 
         // We hebben misschien eerder de documenten opgehaald. Die laden we alvast
-        if (this.storageService.ophalen('documenten') != null) {
-            this.documentenCache = this.storageService.ophalen('documenten') as HeliosDocumenten;
+        if (this.storageService.ophalen('documenten-guid') != null) {
+            this.documentenCache = this.storageService.ophalen('documenten-guid') as HeliosDocumenten;
         }
     }
 
@@ -36,7 +38,7 @@ export class DocumentenService {
         }
 
         if (lid_id) {
-            getParams['LID_ID'] = lid_id;
+            getParams['LID_GUID'] = await this.ledenService.guidVanLid(lid_id);
         }
 
         if (verwijderd) {
@@ -50,7 +52,7 @@ export class DocumentenService {
         try {
             const response: Response = await this.apiService.get('Documenten/GetObjects', getParams);
             this.documentenCache = await response.json();
-            this.storageService.opslaan('documenten', this.documentenCache);
+            this.storageService.opslaan('documenten-guid', this.documentenCache);
         } catch (e) {
             if ((e.responseCode !== 304) && (e.responseCode !== 704)) { // server bevat dezelfde starts als cache
                 throw(e);
@@ -59,12 +61,12 @@ export class DocumentenService {
         return this.documentenCache?.dataset as HeliosDocumentenDataset[];
     }
 
-    async getDocument(id: number): Promise<HeliosDocument> {
+    async getDocument(guid: string): Promise<HeliosDocument> {
         // kunnen alleen data ophalen als we ingelogd zijn
         if (!this.loginService.isIngelogd()) {
             return {};
         }
-        const response: Response = await this.apiService.get('Documenten/GetObject', {'ID': id.toString()});
+        const response: Response = await this.apiService.get('Documenten/GetObject', {'GUID': guid});
         return response.json();
     }
 
@@ -76,12 +78,12 @@ export class DocumentenService {
         return this.apiService.put('Documenten/SaveObject', JSON.stringify(this.naarApiFormaat(doc)));
     }
 
-    async deleteDocument(id: number) {
-        await this.apiService.delete('Documenten/DeleteObject', {'ID': id.toString()});
+    async deleteDocument(guid: string) {
+        await this.apiService.delete('Documenten/DeleteObject', {'GUID': guid});
     }
 
-    async restoreDocument(id: number) {
-        await this.apiService.patch('Documenten/RestoreObject', {'ID': id.toString()});
+    async restoreDocument(guid: string) {
+        await this.apiService.patch('Documenten/RestoreObject', {'GUID': guid});
     }
 
     // DATUM (aanmaakdatum) bepaalt Helios.js zelf, GROEP (omschrijving van de groep) komt uit GetObjects.
