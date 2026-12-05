@@ -4256,7 +4256,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T19:25:59.912Z
+             * @default 2026-12-05T20:29:59.909Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4317,7 +4317,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T19:25:59.914Z
+             * @default 2026-12-05T20:29:59.910Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4877,92 +4877,28 @@ export interface components {
             REG_CALL?: string;
             /** @description Naam van het lid */
             NAAM?: string;
-            /** @description Voornaam van het lid */
-            VOORNAAM?: string;
-            /** @description Tussenvoegsel van het lid */
-            TUSSENVOEGSEL?: string;
-            /** @description Achternaam van het lid */
-            ACHTERNAAM?: string;
-            /** @description Adres van het lid */
-            ADRES?: string;
-            /** @description Postcode van het lid */
-            POSTCODE?: string;
-            /** @description Woonplaats van het lid */
-            WOONPLAATS?: string;
-            /** @description Lidnummer van het lid */
-            LIDNR?: string;
-            /** @description Lidtype ID van het lid */
-            LIDTYPE_ID?: number;
-            /** @description Mobiel nummer van het lid */
-            MOBIEL?: string;
             /** @description Email van het lid */
             EMAIL?: string;
-            /** @description Noodnummer van het lid */
-            NOODNUMMER?: string;
-            /** @description Telefoonnummer van het lid */
-            TELEFOON?: string;
+            /** @description Lidtype ID van het lid */
+            LIDTYPE_ID?: number;
             /** @description Is het lid instructeur */
             INSTRUCTEUR?: boolean;
             /** @description Is het lid startleider */
             STARTLEIDER?: boolean;
             /** @description Is het lid lierist */
             LIERIST?: boolean;
-            /** @description Is het lid CIMT */
-            CIMT?: boolean;
-            /** @description Is het lid DDWV crew */
-            DDWV_CREW?: boolean;
-            /** @description Is het lid DDWV beheerder */
-            DDWV_BEHEERDER?: boolean;
-            /** @description Is het lid beheerder */
-            BEHEERDER?: boolean;
-            /** @description Is het lid starttoren */
-            STARTTOREN?: boolean;
-            /** @description Is het lid rooster */
-            ROOSTER?: boolean;
-            /** @description Wil het lid het clubblad per post */
-            CLUBBLAD_POST?: boolean;
-            /**
-             * Format: date-time
-             * @description Geldigheidsdatum van de medical van het lid
-             */
-            MEDICAL?: string;
-            /**
-             * Format: date-time
-             * @description Geboortedatum van het lid
-             */
-            GEBOORTE_DATUM?: string;
-            /** @description Zusterclub ID van het lid */
-            ZUSTERCLUB_ID?: number;
-            /** @description Inlognaam van het lid */
-            INLOGNAAM?: string;
-            /** @description Avatar van het lid */
-            AVATAR?: string;
-            /** @description Heeft het lid een startverbod */
-            STARTVERBOD?: boolean;
-            /** @description Wil het lid geen privacy gevoelige gegevens tonen */
-            PRIVACY?: boolean;
-            /** @description Vliegstatus type ID van het lid */
-            STATUSTYPE_ID?: number;
-            /** @description Omschrijving van het vliegveld (VELD_ID) */
-            VELD?: string;
             /** @description Heeft het lid een zelfstart abonnement */
             ZELFSTART_ABONNEMENT?: boolean;
-            /** @description Omschrijving van het lidtype */
-            LIDTYPE?: string;
+            /** @description Vliegstatus type ID van het lid */
+            STATUSTYPE_ID?: number;
             /** @description Code van de vliegstatus van het lid */
             STATUS?: string;
             /** @description Sorteervolgorde van de vliegstatus van het lid */
             STATUS_SORTEER_VOLGORDE?: number;
-            /** @description Codes van de gewenste vliegtuigtypes (VOORKEUR_VLIEGTUIG_TYPE) */
-            VLIEGTUIGTYPE_CODE?: string;
-            /** @description Omschrijvingen van de gewenste vliegtuigtypes (VOORKEUR_VLIEGTUIG_TYPE) */
-            VLIEGTUIGTYPE_OMS?: string;
-            /** @description Totale vliegtijd van het lid als vlieger vandaag (HH:mm) */
+            /** @description Totale vliegtijd van het lid als vlieger op de dag van de aanmelding (HH:mm) */
             VLIEGTIJD?: string;
-            /** @description Aantal starts van het lid als vlieger vandaag */
+            /** @description Aantal starts van het lid als vlieger op de dag van de aanmelding */
             STARTS?: number;
-            /** @description Is het lid momenteel aan het vliegen (1) of niet (0) */
-            VLIEGT?: number;
             /** @description Vliegcurrency-indicator van het lid over de laatste 26 weken (rood/geel/groen), enkel zichtbaar voor Beheerder/Instructeur/CIMT */
             STATUS_BAROMETER?: string;
         };
@@ -6995,7 +6931,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T19:26:00.202Z
+             * @default 2026-12-05T20:30:00.030Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7046,7 +6982,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T19:26:00.203Z
+             * @default 2026-12-05T20:30:00.031Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7351,7 +7287,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T19:26:00.217Z
+             * @default 2026-12-05T20:30:00.038Z
              */
             DATUM?: string;
             /**
@@ -7419,7 +7355,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T19:26:00.217Z
+             * @default 2026-12-05T20:30:00.038Z
              */
             DATUM?: string;
             /**
@@ -8523,7 +8459,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T19:26:00.267Z
+             * @default 2026-12-05T20:30:00.065Z
              */
             DATUM?: string;
             /**
@@ -8610,7 +8546,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T19:26:00.269Z
+             * @default 2026-12-05T20:30:00.065Z
              */
             DATUM?: string;
             /**
@@ -9130,7 +9066,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T19:26:00.293Z
+             * @default 2026-12-05T20:30:00.075Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9176,7 +9112,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T19:26:00.294Z
+             * @default 2026-12-05T20:30:00.076Z
              */
             INGEVOERD?: string | null;
             /**
