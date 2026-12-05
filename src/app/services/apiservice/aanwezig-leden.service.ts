@@ -206,7 +206,7 @@ export class AanwezigLedenService {
     // AANKOMST en VERTREK komen als "HH:mm:ss" uit GetObjects, Helios.js wil een ISO 8601 datum string
     private naarUpdateFormaat(record: HeliosAanwezigLedenDataset): HeliosAanwezigLidUpdate {
         const velden: (keyof HeliosAanwezigLidUpdate)[] = ['ID', 'GUID', 'DATUM', 'POSITIE', 'LID_ID', 'VOORAANMELDING', 'AANKOMST',
-            'VERTREK', 'OVERLAND_VLIEGTUIG_ID', 'VOORKEUR_VLIEGTUIG_TYPE', 'TRANSACTIE_ID', 'VELD_ID', 'OPMERKINGEN'];
+            'VERTREK', 'OVERLAND_VLIEGTUIG_ID', 'VOORKEUR_VLIEGTUIG_TYPE', 'VELD_ID', 'OPMERKINGEN'];
 
         const data = record as Record<string, unknown>;
         const update = Object.fromEntries(velden.filter(v => data[v] !== undefined).map(v => [v, data[v]])) as HeliosAanwezigLidUpdate;

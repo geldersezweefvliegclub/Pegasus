@@ -4242,7 +4242,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:45:06.317Z
+             * @default 2026-12-05T20:52:13.087Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4303,7 +4303,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:45:06.319Z
+             * @default 2026-12-05T20:52:13.089Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4783,11 +4783,6 @@ export interface components {
             VOORKEUR_VLIEGTUIG_TYPE: string | null;
             /**
              * Format: int32
-             * @description Referentie naar de transactie als dat van toepassing is (bijv DDVD)
-             */
-            TRANSACTIE_ID: number | null;
-            /**
-             * Format: int32
              * @description Referentie naar het vliegveld in de type tabel
              */
             VELD_ID: number | null;
@@ -4840,11 +4835,6 @@ export interface components {
             OVERLAND_VLIEGTUIG_ID: number | null;
             /** @description Comma-separated lijst van de vliegtuigen types waarop het lid graag wil vliegen */
             VOORKEUR_VLIEGTUIG_TYPE: string | null;
-            /**
-             * Format: int32
-             * @description Referentie naar de transactie als dat van toepassing is (bijv DDVD)
-             */
-            TRANSACTIE_ID: number | null;
             /**
              * Format: int32
              * @description Referentie naar het vliegveld in de type tabel
@@ -4934,11 +4924,6 @@ export interface components {
             VOORKEUR_VLIEGTUIG_TYPE?: string | null;
             /**
              * Format: int32
-             * @description Referentie naar de transactie als dat van toepassing is (bijv DDVD)
-             */
-            TRANSACTIE_ID?: number | null;
-            /**
-             * Format: int32
              * @description Referentie naar het vliegveld in de type tabel
              */
             VELD_ID?: number | null;
@@ -5001,11 +4986,6 @@ export interface components {
             OVERLAND_VLIEGTUIG_ID?: number | null;
             /** @description Comma-separated lijst van de vliegtuigen types waarop het lid graag wil vliegen */
             VOORKEUR_VLIEGTUIG_TYPE?: string | null;
-            /**
-             * Format: int32
-             * @description Referentie naar de transactie als dat van toepassing is (bijv DDVD)
-             */
-            TRANSACTIE_ID?: number | null;
             /**
              * Format: int32
              * @description Referentie naar het vliegveld in de type tabel
@@ -6915,7 +6895,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:45:06.741Z
+             * @default 2026-12-05T20:52:13.676Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6966,7 +6946,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:45:06.742Z
+             * @default 2026-12-05T20:52:13.677Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7271,7 +7251,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:45:06.768Z
+             * @default 2026-12-05T20:52:13.719Z
              */
             DATUM?: string;
             /**
@@ -7339,7 +7319,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:45:06.769Z
+             * @default 2026-12-05T20:52:13.720Z
              */
             DATUM?: string;
             /**
@@ -8443,7 +8423,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:45:06.834Z
+             * @default 2026-12-05T20:52:13.777Z
              */
             DATUM?: string;
             /**
@@ -8530,7 +8510,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:45:06.863Z
+             * @default 2026-12-05T20:52:13.778Z
              */
             DATUM?: string;
             /**
@@ -9048,7 +9028,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:45:06.921Z
+             * @default 2026-12-05T20:52:13.812Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9094,7 +9074,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:45:06.923Z
+             * @default 2026-12-05T20:52:13.813Z
              */
             INGEVOERD?: string | null;
             /**
