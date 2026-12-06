@@ -240,16 +240,17 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
   }
 
   protected maakFacturen() {
-    const IDs: number[] = [];
+    // "Nog te doen" (NogTeFactureren) geeft ledenrecords: de GUID van de rij is de GUID van het lid
+    const ledenGuid: string[] = [];
 
     this.grid().selectedRecords().forEach(row => {
-        if ((row.LIDNR) && (row.GEFACTUREERD == null || row.GEFACTUREERD == undefined)) {
-          IDs.push(row.LID_ID);
+        if ((row.LIDNR) && (row.GUID) && (row.GEFACTUREERD == null || row.GEFACTUREERD == undefined)) {
+          ledenGuid.push(row.GUID);
         }
     })
 
-    this.facturenService.aanmakenFacturen (this.jaar, IDs).then(() => {
-      this.success = {titel:"Facturen",beschrijving: IDs.length + " facturen aangemaakt"}
+    this.facturenService.aanmakenFacturen (this.jaar, ledenGuid).then(() => {
+      this.success = {titel:"Facturen",beschrijving: ledenGuid.length + " facturen aangemaakt"}
       this.modeSwitch();
       this.opvragen();
     }).catch(e => {

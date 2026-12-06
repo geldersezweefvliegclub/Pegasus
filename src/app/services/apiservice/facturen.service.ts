@@ -80,9 +80,9 @@ export class FacturenService {
     await this.apiService.patch('Facturen/RestoreObject', {'GUID': guid});
   }
 
-  async aanmakenFacturen(Jaar: number, ledenID: number[]) {
+  // ledenGuid: de GUIDs van de leden waarvoor een factuur aangemaakt wordt
+  async aanmakenFacturen(Jaar: number, ledenGuid: string[]) {
 
-    const ledenGuid = await Promise.all(ledenID.map(id => this.ledenService.guidVanLid(id)));
     return this.apiService.post('Facturen/AanmakenFacturen', JSON.stringify({JAAR: Jaar, LID_GUID: ledenGuid}));
   }
 
