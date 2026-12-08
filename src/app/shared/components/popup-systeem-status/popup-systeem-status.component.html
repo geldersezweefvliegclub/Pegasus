@@ -34,12 +34,11 @@
         }
     </div>
     <div footer class="d-flex w-100 justify-content-between">
-        <button type="button" class="btn btn-outline-secondary" [disabled]="isLoading" (click)="opvragen()">
-            <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i>Vernieuwen
-        </button>
-        <button type="button" class="btn btn-danger" [disabled]="isLoading" (click)="reset()"
-                title="Wist alle ontvangen heartbeats, bijv. nadat een applicatie bewust gestopt is">
-            <i class="fa-solid fa-trash-can me-1" aria-hidden="true"></i>Reset
-        </button>
+        <!-- zelfde vernieuw knop als in de rest van Pegasus (zoekbar, transacties) -->
+        <app-icon-button class="toolbarBtn" iconNaam="fas Redo" btnColor="btn-primary" [disabled]="isLoading"
+                         (btnClicked)="opvragen()"/>
+        <!-- wist alle ontvangen heartbeats, bijv. nadat een applicatie bewust gestopt is -->
+        <app-icon-button iconNaam="fas TrashAlt" btnColor="btn-primary editorDeleteBtn" [toonKlein]="false"
+                         tekst="Reset" [disabled]="isLoading" (btnClicked)="reset()"/>
     </div>
 </app-modal>

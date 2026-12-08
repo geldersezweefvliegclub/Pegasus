@@ -1,6 +1,7 @@
 import { Component, inject, viewChild } from '@angular/core';
 import { DateTime } from 'luxon';
 import { ModalComponent } from '../modal/modal.component';
+import { IconButtonComponent } from '../icon-button/icon-button.component';
 import { SysteemStatusService } from '../../../services/apiservice/systeem-status.service';
 import { HeliosSysteemStatusDataset } from '../../../types/Helios';
 
@@ -22,7 +23,7 @@ interface SysteemStatusRegel {
     selector: 'app-popup-systeem-status',
     templateUrl: './popup-systeem-status.component.html',
     styleUrls: ['./popup-systeem-status.component.scss'],
-    imports: [ModalComponent]
+    imports: [ModalComponent, IconButtonComponent]
 })
 export class PopupSysteemStatusComponent {
     // variablen in html formulier
