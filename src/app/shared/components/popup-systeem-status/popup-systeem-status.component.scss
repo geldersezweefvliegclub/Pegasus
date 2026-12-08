@@ -1,0 +1,18 @@
+.regel {
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem 0.25rem;
+}
+
+.regel:last-child {
+    border-bottom: none;
+}
+
+.nietGoed {
+    background-color: #fdf0f1;
+}
+
+// de foutmelding kan lang zijn (maximaal 500 tekens), mag afbreken
+.fout {
+    color: #842029;
+    overflow-wrap: anywhere;
+}

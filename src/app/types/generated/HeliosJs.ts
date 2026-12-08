@@ -2979,6 +2979,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/SysteemStatus/GetSystemStatus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Status van de applicaties, op basis van hun laatste heartbeat op MQTT (gezc/heartbeat). */
+        get: operations["SysteemStatusController_GetSystemStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/SysteemStatus/GetBoolStatus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Is alles goed? false als een applicatie een fout meldt (STATUS_GOED = false) of al 3 minuten geen heartbeat stuurt. */
+        get: operations["SysteemStatusController_GetBoolStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/SysteemStatus/ResetSystemStatus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Wist alle ontvangen heartbeats (ook de bewaarde op de MQTT broker), bijvoorbeeld nadat een applicatie bewust gestopt is. */
+        post: operations["SysteemStatusController_ResetSystemStatus"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -4242,7 +4293,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:52:13.087Z
+             * @default 2026-12-07T22:06:48.981Z
              */
             INGEVOERD?: string | null;
             /**
@@ -4303,7 +4354,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de progressie is afgetekend
-             * @default 2026-12-05T20:52:13.089Z
+             * @default 2026-12-07T22:06:48.986Z
              */
             INGEVOERD?: string | null;
             /**
@@ -6895,7 +6946,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:52:13.676Z
+             * @default 2026-12-07T22:06:49.297Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -6946,7 +6997,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel met de laatste wijziging van het record
-             * @default 2026-12-05T20:52:13.677Z
+             * @default 2026-12-07T22:06:49.298Z
              */
             LAATSTE_AANPASSING?: string;
         };
@@ -7251,7 +7302,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:52:13.719Z
+             * @default 2026-12-07T22:06:49.320Z
              */
             DATUM?: string;
             /**
@@ -7319,7 +7370,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van het journaal
-             * @default 2026-12-05T20:52:13.720Z
+             * @default 2026-12-07T22:06:49.321Z
              */
             DATUM?: string;
             /**
@@ -8423,7 +8474,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:52:13.777Z
+             * @default 2026-12-07T22:06:49.385Z
              */
             DATUM?: string;
             /**
@@ -8510,7 +8561,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Datum van aanmaken van de transactie
-             * @default 2026-12-05T20:52:13.778Z
+             * @default 2026-12-07T22:06:49.387Z
              */
             DATUM?: string;
             /**
@@ -9028,7 +9079,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:52:13.812Z
+             * @default 2026-12-07T22:06:49.617Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9074,7 +9125,7 @@ export interface components {
             /**
              * Format: date-time
              * @description Tijdstempel wanneer de track is ingevoerd
-             * @default 2026-12-05T20:52:13.813Z
+             * @default 2026-12-07T22:06:49.618Z
              */
             INGEVOERD?: string | null;
             /**
@@ -9279,6 +9330,14 @@ export interface components {
              * @description Tijdstempel met de laatste wijziging van het record
              */
             LAATSTE_AANPASSING?: string;
+        };
+        GetSystemStatusResponse: {
+            /** @description Naam van de applicatie die de heartbeat verstuurt */
+            NAAM: string;
+            /** @description Is de status goed? Onwaar als de applicatie dat meldt, of als de laatste heartbeat te oud is */
+            STATUS_GOED: boolean;
+            /** @description JSON met LAATSTE_HEARTBEAT, eventueel een MELDING en de details uit de heartbeat */
+            DETAILS: string;
         };
     };
     responses: never;
@@ -20166,6 +20225,106 @@ export interface operations {
                 };
             };
             /** @description Geen toegang. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SysteemStatusController_GetSystemStatus: {
+        parameters: {
+            query?: {
+                /** @description Hash van de data. Als de hash hetzelfde is als de hash van de data, dan komt HTTP 304 terug. */
+                HASH?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Status opgehaald. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        dataset?: components["schemas"]["GetSystemStatusResponse"][];
+                        totaal?: number;
+                        hash?: string;
+                    };
+                };
+            };
+            /** @description Data is ongewijzigd. */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Verkeerde input data. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Geen toegang. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SysteemStatusController_GetBoolStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Status opgehaald. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": boolean;
+                };
+            };
+            /** @description Geen toegang. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SysteemStatusController_ResetSystemStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Heartbeats gewist. */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Geen toegang, alleen de beheerder. */
             401: {
                 headers: {
                     [name: string]: unknown;

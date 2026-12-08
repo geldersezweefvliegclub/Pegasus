@@ -6,6 +6,35 @@
 // (zoals aanmelden) zichzelf niet op schermhoogte houden met een eigen scrollende lijst
 .card-body {
     min-height: 0;
+    position: relative;
+}
+
+// binnen het kader van de pagina: zelfde afstand tot de rand als de padding van de card-body
+.systeemHart {
+    position: absolute;
+    top: var(--bs-card-spacer-y);
+    right: var(--bs-card-spacer-x);
+    z-index: 10;
+    font-size: 2rem;
+    line-height: 1;
+    margin: 10px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #dc3545;
+    cursor: pointer;                    // klik opent de systeemstatus (popup-systeem-status)
+}
+
+// alles goed (alleen op de audit pagina)
+.systeemHart.goed {
+    color: #198754;
+}
+
+// desktop (vanaf xl, waar ook het zijmenu getoond wordt)
+@media (min-width: 1200px) {
+    .systeemHart {
+        font-size: 3rem;
+    }
 }
 
 .pegasus-alert {

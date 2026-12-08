@@ -6,7 +6,9 @@ import { SwUpdate } from '@angular/service-worker';
 import { debounceTime } from 'rxjs/operators';
 import { SharedService } from '../../services/shared/shared.service';
 import { StorageService } from '../../services/storage/storage.service';
+import { SysteemStatusService } from '../../services/apiservice/systeem-status.service';
 import { PopupKalenderComponent } from '../../shared/components/popup-kalender/popup-kalender.component';
+import { PopupSysteemStatusComponent } from '../../shared/components/popup-systeem-status/popup-systeem-status.component';
 import { NavigatieComponent } from '../../shared/components/navigatie/navigatie.component';
 import { IconButtonComponent } from '../../shared/components/icon-button/icon-button.component';
 import { NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
@@ -16,7 +18,7 @@ import { Subscription } from 'rxjs';
     selector: 'app-root',
     templateUrl: 'app.component.html',
     styleUrls: ['app.component.scss'],
-    imports: [NavigatieComponent, IconButtonComponent, PopupKalenderComponent, RouterOutlet]
+    imports: [NavigatieComponent, IconButtonComponent, PopupKalenderComponent, PopupSysteemStatusComponent, RouterOutlet]
 })
 
 export class AppComponent implements OnDestroy{
@@ -24,11 +26,14 @@ export class AppComponent implements OnDestroy{
     protected readonly router = inject(Router);
     protected readonly loginService = inject(LoginService);
     protected readonly popupKalender = viewChild.required(PopupKalenderComponent);
+    protected readonly popupSysteemStatus = viewChild.required(PopupSysteemStatusComponent);
+    protected readonly systeemStatusService = inject(SysteemStatusService);
 
     protected isIngelogd: boolean = this.loginService.isIngelogd();
     protected heeftStartVerbod = false;
     protected contactBeheerderDDWV = false
     protected updateAvailable = false;
+    protected systeemNietGoed = false;            // rood hartje, alleen voor de beheerder (SysteemStatusService)
 
     // private variable voor ts script
     private readonly updates = inject(SwUpdate);
@@ -38,6 +43,7 @@ export class AppComponent implements OnDestroy{
 
     private maandAbonnement: Subscription;          // volg de keuze van de kalender
     private datumAbonnement: Subscription;          // volg de keuze van de kalender
+    private systeemStatusAbonnement: Subscription;  // volg de systeemstatus (alleen beheerder)
     private vandaag = this.calendar.getToday();
     private keepAliveTimer: number;
 
@@ -116,11 +122,18 @@ export class AppComponent implements OnDestroy{
         this.datumAbonnement = this.sharedService.ingegevenDatum.subscribe(datum => {
             this.datumDMY = datum.day + "-" + datum.month + "-" + datum.year;
         });
+
+        // gebroken hartje als een applicatie een fout meldt of gestopt is. SysteemStatusService haalt dit alleen
+        // voor de beheerder op, voor anderen is de status altijd goed
+        this.systeemStatusAbonnement = this.systeemStatusService.systeemGoedChange.subscribe(goed => {
+            this.systeemNietGoed = !goed;
+        });
     }
 
     ngOnDestroy(): void {
         this.maandAbonnement.unsubscribe();
         this.datumAbonnement.unsubscribe();
+        this.systeemStatusAbonnement.unsubscribe();
     }
 
     // ga noar hoofdscherm pagina, alleen voor toepassing bij kleine schermen

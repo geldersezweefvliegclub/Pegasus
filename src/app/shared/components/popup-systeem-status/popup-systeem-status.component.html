@@ -1,0 +1,45 @@
+<app-modal titel="Systeemstatus">
+    <div body>
+        @if (foutmelding) {
+            <div class="alert alert-danger">{{ foutmelding }}</div>
+        }
+        @if (isLoading) {
+            <div class="text-center p-3">
+                <img src="../../../../assets/img/zandloper.gif" alt="zandloper, even wachten" width=60px> Status wordt opgehaald .....
+            </div>
+        } @else if (regels.length === 0) {
+            <div class="p-2">Er zijn (nog) geen heartbeats ontvangen. Applicaties die draaien melden zich binnen een minuut.</div>
+        } @else {
+            @for (regel of regels; track regel.naam) {
+                <div class="regel" [class.nietGoed]="!regel.goed">
+                    <div class="d-flex align-items-center">
+                        <i class="fa-solid me-2" [class.fa-circle-check]="regel.goed" [class.fa-circle-xmark]="!regel.goed"
+                           [class.text-success]="regel.goed" [class.text-danger]="!regel.goed" aria-hidden="true"></i>
+                        <strong>{{ regel.naam }}</strong>
+                        <span class="ms-auto small text-muted">versie {{ regel.versie }}</span>
+                    </div>
+                    <div class="small">
+                        Laatste heartbeat {{ regel.laatsteHeartbeat }} · uptime {{ regel.uptime }}
+                    </div>
+                    @if (regel.melding) {
+                        <div class="small text-danger">{{ regel.melding }}</div>
+                    }
+                    @if (regel.laatsteFout) {
+                        <div class="small fout">
+                            Laatste fout {{ regel.laatsteFoutTijd }}: {{ regel.laatsteFout }}
+                        </div>
+                    }
+                </div>
+            }
+        }
+    </div>
+    <div footer class="d-flex w-100 justify-content-between">
+        <button type="button" class="btn btn-outline-secondary" [disabled]="isLoading" (click)="opvragen()">
+            <i class="fa-solid fa-rotate me-1" aria-hidden="true"></i>Vernieuwen
+        </button>
+        <button type="button" class="btn btn-danger" [disabled]="isLoading" (click)="reset()"
+                title="Wist alle ontvangen heartbeats, bijv. nadat een applicatie bewust gestopt is">
+            <i class="fa-solid fa-trash-can me-1" aria-hidden="true"></i>Reset
+        </button>
+    </div>
+</app-modal>

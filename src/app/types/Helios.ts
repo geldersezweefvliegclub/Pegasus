@@ -14,6 +14,10 @@ export interface HeliosGetObjects<T> {
 export type HeliosInput<T> = { [K in keyof T]?: T[K] | null };
 
 export type HeliosUserinfo = Partial<schemas['UserInfo']>;
+
+// SysteemStatus/GetSystemStatus: per applicatie de laatste heartbeat, DETAILS is een string met JSON
+export type HeliosSysteemStatus = HeliosGetObjects<HeliosSysteemStatusDataset>;
+export type HeliosSysteemStatusDataset = schemas['GetSystemStatusResponse'];
 export type HeliosLidData = schemas['RefLidDto'];
 
 
