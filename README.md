@@ -42,6 +42,16 @@ ng test
 **Production Build:**
 ng build --prod
 
+**Docker:**
+Iedere push bouwt het image `<DOCKERHUB_USERNAME>/pegasus:latest` (linux/amd64 en linux/arm64, zie
+`.github/workflows/docker-publish.yml`). Het image bevat de gebouwde app en nginx (`nginx/conf.d/default.conf`).
+De configuratie zit niet in het image; koppel `pegasus.config.json` met een volume:
+
+    docker run -p 8080:80 -v $(pwd)/pegasus.config.json:/usr/share/nginx/html/assets/pegasus.config.json:ro gezc/pegasus
+
+De service worker slaat `pegasus.config.json` niet op (`ngsw-config.json`) en nginx stuurt hem met
+`Cache-Control: no-cache`, zodat een gewijzigde configuratie direct gebruikt wordt.
+
 **More info:**
 http://mdbootstrap.com/angular/getting-started/
 
