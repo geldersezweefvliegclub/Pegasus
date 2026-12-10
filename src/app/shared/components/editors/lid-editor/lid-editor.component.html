@@ -519,20 +519,6 @@
                                     Sleepvlieger
                                 </label>
                             </div>
-                            <!-- alleen via ROLLEN_ID, geen eigen veld. Voor accounts van koppelingen (helios-sync e.d.) -->
-                            @if (toonLokaal(lid.LIDTYPE_ID)) {
-                                <div class="vinkje">
-                                    <input class="form-check-inline" type="checkbox" id="SYSTEEM_KOPPELING"
-                                           name="SYSTEEM_KOPPELING"
-                                           [disabled]="isDisabled('BEHEERDER')"
-                                           [ngModel]="heeftRol(ROL_SYSTEEM_KOPPELING)"
-                                           (ngModelChange)="zetRol(ROL_SYSTEEM_KOPPELING, $event)">
-                                    <label class="form-check-label" for="SYSTEEM_KOPPELING"
-                                           [ngClass]="disabledClass('BEHEERDER')">
-                                        Systeem koppeling
-                                    </label>
-                                </div>
-                            }
                         </div>
                     </div>
                     <hr>

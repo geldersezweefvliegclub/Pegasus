@@ -15,6 +15,7 @@ const GROEP_LIDMAATSCHAP = 6;
 const GROEP_ROLLEN = 27;
 const ROL_BEHEERDER = 2700;     // heeft altijd toegang tot alles, toegangsrechten zijn niet nodig
 const ROL_IEDEREEN = 2750;      // iedere ingelogde gebruiker
+const LIDTYPE_SYSTEEM_ACCOUNT = 613;   // account van een koppeling: heeft de rol Iedereen niet, alleen de eigen toegangsrechten
 
 interface Module {
     naam: string;               // bijv Leden
@@ -84,9 +85,10 @@ export class ToegangsrechtenPageComponent implements OnInit {
         return this.heeftRecht(`${module.naam}.*`);
     }
 
-    // Iedere gebruiker heeft de rol Iedereen. Wat Iedereen mag (de functie zelf of Module.*), mag de gekozen rol dus ook
+    // Iedere gebruiker heeft de rol Iedereen, behalve een systeem account (lidtype 613, de koppelingen): die mag alleen
+    // wat voor het lidtype zelf is aangevinkt. Wat Iedereen mag (de functie zelf of Module.*), mag de gekozen rol dus ook
     protected viaIedereen(endpoint: string): boolean {
-        if (this.rolId === ROL_IEDEREEN) {
+        if (this.rolId === ROL_IEDEREEN || this.rolId === LIDTYPE_SYSTEEM_ACCOUNT) {
             return false;
         }
         const module = endpoint.split('.')[0];

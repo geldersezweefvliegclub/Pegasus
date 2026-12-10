@@ -27,10 +27,6 @@ import { WachtwoordSterkteValidatorDirective } from './wachtwoord-sterkte-valida
 import { LidInvoerComponent } from '../start-editor/lid-invoer/lid-invoer.component';
 import { LoaderComponent } from '../../loader/loader.component';
 
-// Rol voor accounts van koppelingen met andere systemen, zie Rol.SysteemKoppeling in Helios.js. Bestaat alleen in
-// ROLLEN_ID (er is geen boolean veld) en vraagt een wachtwoord van minimaal 32 tekens
-const ROL_SYSTEEM_KOPPELING = 2714;
-
 // Lidtypes die een Google Workspace account krijgen en met Google inloggen.
 // Gelijk houden met GOOGLE_LIDTYPES in Helios.js (login.service.ts) en helios-sync.
 const GOOGLE_LIDTYPES: ReadonlySet<number> = new Set([
@@ -63,7 +59,6 @@ export class LidEditorComponent implements OnInit, OnDestroy {
     readonly isRestoreMode = input(false);
 
     // variablen in html formulier
-    protected readonly ROL_SYSTEEM_KOPPELING = ROL_SYSTEEM_KOPPELING;
     protected readonly informatieIcon: IconDefinition = faInfo;
     protected readonly infoIcon: IconDefinition = faInfoCircle;
 
@@ -184,20 +179,6 @@ export class LidEditorComponent implements OnInit, OnDestroy {
             this.MedicalDatum = null;
             this.GeboorteDatum = null;
         }
-    }
-
-    // Staat de rol in ROLLEN_ID (comma-separated lijst van rol ID's)
-    protected heeftRol(rolId: number): boolean {
-        return (this.lid.ROLLEN_ID ?? '').split(',').filter(Boolean).map(Number).includes(rolId);
-    }
-
-    // Rol toevoegen aan of verwijderen uit ROLLEN_ID
-    protected zetRol(rolId: number, aan: boolean): void {
-        const rollen = (this.lid.ROLLEN_ID ?? '').split(',').filter(Boolean).map(Number).filter(r => r !== rolId);
-        if (aan) {
-            rollen.push(rolId);
-        }
-        this.lid.ROLLEN_ID = rollen.length > 0 ? rollen.join(',') : null;
     }
 
     // Heeft dit lidtype een lokaal account (inlognaam en wachtwoord)? false = Google account (GMail)
