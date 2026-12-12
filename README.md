@@ -49,6 +49,11 @@ De configuratie zit niet in het image; koppel `pegasus.config.json` met een volu
 
     docker run -p 8080:80 -v $(pwd)/pegasus.config.json:/usr/share/nginx/html/assets/pegasus.config.json:ro gezc/pegasus
 
+nginx schrijft een access log in het standaard *combined* formaat, iedere dag een bestand
+`access-JJJJ-MM-DD.log` in `/var/log/nginx/access`. Koppel die map aan een volume om de bestanden te bewaren
+(bijv. `-v $(pwd)/access-logs:/var/log/nginx/access`). Bestanden ouder dan `ACCESS_LOG_DAGEN_BEWAREN` (standaard 31)
+dagen worden iedere nacht verwijderd (`nginx/40-access-log-opruimen.sh`).
+
 De service worker slaat `pegasus.config.json` niet op (`ngsw-config.json`) en nginx stuurt hem met
 `Cache-Control: no-cache`, zodat een gewijzigde configuratie direct gebruikt wordt.
 

@@ -19,6 +19,11 @@ RUN npm run build
 FROM nginx:stable-alpine AS runtime
 
 COPY nginx/conf.d/default.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 nginx/40-access-log-opruimen.sh /docker-entrypoint.d/40-access-log-opruimen.sh
+
+# Access log per dag, zie default.conf. Koppel deze directory aan een volume om de bestanden te bewaren.
+# De nginx workers draaien als gebruiker nginx en maken de bestanden aan, dus die moet hier kunnen schrijven
+RUN mkdir -p /var/log/nginx/access && chown nginx:nginx /var/log/nginx/access
 COPY --from=builder /app/dist/pegasus/browser /usr/share/nginx/html
 
 EXPOSE 80
