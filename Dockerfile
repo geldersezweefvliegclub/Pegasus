@@ -26,4 +26,8 @@ COPY --chmod=755 nginx/40-access-log-opruimen.sh /docker-entrypoint.d/40-access-
 RUN mkdir -p /var/log/nginx/access && chown nginx:nginx /var/log/nginx/access
 COPY --from=builder /app/dist/pegasus/browser /usr/share/nginx/html
 
+# Docker healthcheck op GET /Health (zie nginx/conf.d/default.conf)
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://localhost/Health || exit 1
+
 EXPOSE 80
