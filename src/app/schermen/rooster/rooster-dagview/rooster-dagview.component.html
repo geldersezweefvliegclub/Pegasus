@@ -1,4 +1,3 @@
-<app-uitbetalen-ddwv-crew-editor/>
 
 <div class="w-100 h-100">
     <div class="d-flex flex-row justify-content-between">
@@ -165,21 +164,6 @@
                                        (change)="opslaanRooster(rooster[0].DATUM!)" [disabled]="!magWijzigen">
                                 <div class="ms-2 me-1">{{ rooster[0].MIN_LIERSTART }}</div>
                             </div>
-                        </td>
-                    </tr>
-                } @if (rooster[0].DDWV && !rooster[0].CLUB_BEDRIJF) {
-                    <tr>
-                        <td></td>
-                        <td>
-                            @if (!datumInToekomst(rooster[0].DATUM!) && (isBeheerderDDWV || isBeheerder)) {
-                                <div class="w-100">
-                                    <app-icon-button class="toolbarBtn" [toonKlein]="false"
-                                                     tekst="Uitbetalen"
-                                                     iconNaam="fas EuroSign"
-                                                     (btnClicked)="uitbetalen().openPopup(rooster[0])"
-                                                     btnColor='btn-secondary'/>
-                                </div>
-                            }
                         </td>
                     </tr>
                 }

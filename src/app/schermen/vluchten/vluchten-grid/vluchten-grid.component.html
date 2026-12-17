@@ -56,13 +56,7 @@
                                              iconNaam="far PlusSquare" (btnClicked)="addStart()"
                                              btnColor="btn-primary"
                             />
-                        } @if (!deleteMode && magFactureren) {
-                        <app-icon-button class="toolbarBtn vluchten_transactie_button"
-                                         tekst="Factureren"
-                                         iconNaam="fas EuroSign" (btnClicked)="maakTransacties()"
-                                         btnColor="btn-primary"
-                        />
-                    } @if (this.deleteMode) {
+                        } @if (this.deleteMode) {
                         <div>
                             <app-status-button class='toolbarBtn'
                                     tekst="Archief"
@@ -133,13 +127,3 @@
     </div>
     }
 </app-pegasus-card>
-
-@if (transactiesBezig) {
-    <div class="maakTransacties">
-    <div>
-        <video autoplay loop>
-            <source src="assets/videos/paper-stack-13599812-10967732.mp4" type="video/mp4">
-        </video>
-    </div>
-    </div>
-}

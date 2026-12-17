@@ -15,9 +15,6 @@ import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { faCalendarCheck, faTimesCircle } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
 import { DienstEditorComponent } from '../../../shared/components/editors/dienst-editor/dienst-editor.component';
-import {
-  UitbetalenDdwvCrewEditorComponent,
-} from '../../../shared/components/editors/uitbetalen-ddwv-crew-editor/uitbetalen-ddwv-crew-editor.component';
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
 import { NgClass, NgTemplateOutlet, SlicePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +24,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     selector: 'app-rooster-weekview',
     templateUrl: './rooster-weekview.component.html',
     styleUrls: ['./rooster-weekview.component.scss'],
-    imports: [UitbetalenDdwvCrewEditorComponent, IconButtonComponent, NgClass, FormsModule, NgTemplateOutlet, FaIconComponent, DienstEditorComponent, SlicePipe]
+    imports: [IconButtonComponent, NgClass, FormsModule, NgTemplateOutlet, FaIconComponent, DienstEditorComponent, SlicePipe]
 })
 export class RoosterWeekviewComponent implements OnInit, OnChanges {
     @Input() rooster: HeliosRoosterDagExtended[];
@@ -41,12 +38,10 @@ export class RoosterWeekviewComponent implements OnInit, OnChanges {
 
     // variablen in html formulier
     protected readonly configService = inject(PegasusConfigService);
-    protected readonly uitbetalen = viewChild.required(UitbetalenDdwvCrewEditorComponent);
     protected readonly resetIcon: IconDefinition = faTimesCircle;
     protected readonly assignIcon: IconDefinition = faCalendarCheck;
 
     protected isBeheerderDDWV: boolean;
-    protected isBeheerder: boolean;
     protected magWijzigen = false;
     protected isCIMT: boolean;
     protected maandag: DateTime;                          // De maandag van de gekozen week
@@ -63,7 +58,6 @@ export class RoosterWeekviewComponent implements OnInit, OnChanges {
     ngOnInit(): void {
         const ui = this.loginService.userInfo;
         this.isCIMT = ui?.Userinfo?.isCIMT ?? false;
-        this.isBeheerder = ui?.LidData?.BEHEERDER ?? false;
         this.isBeheerderDDWV = ui?.Userinfo?.isBeheerderDDWV ?? false;
         this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster) ? true : false;
 

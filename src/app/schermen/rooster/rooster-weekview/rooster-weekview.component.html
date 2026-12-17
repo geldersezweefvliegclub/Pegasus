@@ -1,4 +1,3 @@
-<app-uitbetalen-ddwv-crew-editor/>
 
 @if (leden() && rooster) {
     <div class="dataContent">
@@ -214,23 +213,6 @@
                                            [(ngModel)]="dagInRooster.MIN_LIERSTART"
                                            (change)="opslaanRooster(dagInRooster.DATUM!)" [disabled]="!magWijzigen">
                                     <div class="ms-2 me-1">{{ dagInRooster.MIN_LIERSTART }}</div>
-                                </div>
-                            }
-                        </td>
-                    }
-                </tr>
-            } @if (tonen().toonClubDDWV === 2) {
-                <tr>
-                    <td></td>
-                    @for (dagInRooster of rooster; track dagInRooster.DATUM; let i = $index) {
-                        <td class="dagInRooster" [style]="KolomBreedte()">
-                            @if (!datumInToekomst(dagInRooster.DATUM!) && dagInRooster.DDWV && !dagInRooster.CLUB_BEDRIJF && (isBeheerderDDWV || isBeheerder)) {
-                                <div class="w-100">
-                                    <app-icon-button class="toolbarBtn"
-                                                     tekst="Uitbetalen"
-                                                     iconNaam="fas EuroSign"
-                                                     (btnClicked)="uitbetalen().openPopup(dagInRooster)"
-                                                     btnColor='btn-secondary'/>
                                 </div>
                             }
                         </td>

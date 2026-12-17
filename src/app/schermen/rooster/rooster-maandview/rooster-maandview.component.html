@@ -1,5 +1,4 @@
 <app-jaar-totalen [leden]='this.leden' [volledigeLijst]='volledigeLijst'/>
-<app-uitbetalen-ddwv-crew-editor/>
 
 @if (leden && rooster) {
     <div class="dataContent">
@@ -481,15 +480,7 @@
                     </td>
                 } @if (tonen.toonClubDDWV === 2) {
                     <td>
-                        @if (!datumInToekomst(dagInRooster.DATUM!) && dagInRooster.DDWV && !dagInRooster.CLUB_BEDRIJF && (isBeheerderDDWV || isBeheerder)) {
-                            <div class="w-100 ms-2">
-                                <app-icon-button class="toolbarBtn"
-                                                 tekst="Uitbetalen"
-                                                 iconNaam="fas EuroSign"
-                                                 (btnClicked)="uitbetalen().openPopup(dagInRooster)"
-                                                 btnColor='btn-secondary'/>
-                            </div>
-                        } @if (datumInToekomst(dagInRooster.DATUM!) && dagInRooster.DDWV && !dagInRooster.CLUB_BEDRIJF) {
+                        @if (datumInToekomst(dagInRooster.DATUM!) && dagInRooster.DDWV && !dagInRooster.CLUB_BEDRIJF) {
                         <div class="w-100">
                             <div class="d-flex flex-row">
                                 <label class="form-label me-2" for="SLEEPSTARTS">Slepen</label>

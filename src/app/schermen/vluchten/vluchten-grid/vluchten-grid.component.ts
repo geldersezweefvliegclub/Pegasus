@@ -36,7 +36,6 @@ import { StorageService } from '../../../services/storage/storage.service';
 import { FlarmData, FlarmInputService, FlarmStartData } from '../../../services/flarm-input.service';
 import { DatatableComponent } from '../../../shared/components/datatable/datatable.component';
 import { OpmerkingenRenderComponent } from '../opmerkingen-render/opmerkingen-render.component';
-import {DdwvService} from "../../../services/apiservice/ddwv.service";
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 
 import { FlarmLijstComponent } from '../flarm-lijst/flarm-lijst.component';
@@ -99,19 +98,16 @@ export class VluchtenGridComponent implements OnInit, OnDestroy {
     protected toonVeldFilter = true;
     protected toonStartlijstKlein = false;     // Klein formaat van de startlijst
     protected datum: DateTime = DateTime.now();         // de gekozen dag in de kalender
-    protected magFactureren = false;
     protected magToevoegen = false;
     protected magVerwijderen = false;
     protected inTijdspan = false;          //  Mogen we starts aanpassen. Mag niet in de toekomst en ook niet meer dan xx dagen geleden.  xx is geconfigureerd in pegasus.config
     protected magExporteren = false;
-    protected transactiesBezig = false;
     protected success: SuccessMessage | undefined;
     protected error: ErrorMessage | undefined;
     protected VliegerID: number | undefined = undefined;
 
     // private variable voor ts script
     private readonly startlijstService = inject(StartlijstService);
-    private readonly ddwvService = inject(DdwvService);
     private readonly loginService = inject(LoginService);
     private readonly typesService = inject(TypesService);
     private readonly roosterService = inject(RoosterService);
@@ -431,12 +427,9 @@ export class VluchtenGridComponent implements OnInit, OnDestroy {
             }
             this.updateGrid()
             this.isLoading = false;
-
-            this.toonFacturenKnop()
         }).catch(e => {
             this.error = e;
             this.isLoading = false;
-            this.magFactureren = false;
         });
     }
 
@@ -446,23 +439,8 @@ export class VluchtenGridComponent implements OnInit, OnDestroy {
         this.roosterService.getRooster(datum, datum).then((rooster) => {
             if (!datum.equals(this.datum)) return;     // intussen een andere dag gekozen
             this.rooster = rooster;
-            this.toonFacturenKnop();
             this.magVerwijderen = (!this.beperkteInvoer()) ? true : false;
         });
-    }
-
-    private toonFacturenKnop()
-    {
-        const nu:  DateTime = DateTime.now()
-        const ui = this.loginService.userInfo?.Userinfo;
-
-        const inToekomst = (this.datum.year*10000+this.datum.month*100+this.datum.day > nu.year*10000+nu.month*100+nu.day);
-        const beheerder = (ui?.isBeheerder || ui?.isBeheerderDDWV) ?? false;
-        const d = (this.datum.toSQL() as string).substring(0, 10);
-        const rooster: HeliosRoosterDataset | undefined = this.rooster.find((dag) => d== dag.DATUM)
-        const dagDDWV = (rooster) ? rooster.DDWV && !inToekomst : false;
-
-        this.magFactureren = (beheerder && dagDDWV) ? true : false;
     }
 
     private updateStartByFlarm(start: FlarmStartData) {
@@ -607,19 +585,5 @@ export class VluchtenGridComponent implements OnInit, OnDestroy {
     protected filter(actief: boolean) {
         this.filterOn = actief;
         this.opvragen();
-    }
-
-    protected maakTransacties() {
-        this.transactiesBezig = true;
-        this.ddwvService.maakTransacties(this.datum).then(() => {
-            this.transactiesBezig = false;
-            this.success = {
-                titel: "Transacties",
-                beschrijving: "Starts zijn omgezet naar transacties"
-            }
-        }).catch(e => {
-            this.transactiesBezig = false;
-            this.error = e;
-        });
     }
 }

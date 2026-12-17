@@ -24,12 +24,8 @@ import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { faCalendarCheck, faSortAmountDownAlt, faTimesCircle } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
 import { SharedService } from '../../../services/shared/shared.service';
-import {
-  UitbetalenDdwvCrewEditorComponent,
-} from '../../../shared/components/editors/uitbetalen-ddwv-crew-editor/uitbetalen-ddwv-crew-editor.component';
 import { NgClass, NgTemplateOutlet, DecimalPipe, DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { AvatarComponent } from '../../../shared/components/avatar/avatar.component';
 
@@ -37,7 +33,7 @@ import { AvatarComponent } from '../../../shared/components/avatar/avatar.compon
     selector: 'app-rooster-maandview',
     templateUrl: './rooster-maandview.component.html',
     styleUrls: ['./rooster-maandview.component.scss'],
-    imports: [JaarTotalenComponent, UitbetalenDdwvCrewEditorComponent, NgClass, FormsModule, CdkDropList, CdkDrag, NgTemplateOutlet, IconButtonComponent, FaIconComponent, CdkDragPreview, CdkDragPlaceholder, AvatarComponent, DecimalPipe, DatePipe]
+    imports: [JaarTotalenComponent, NgClass, FormsModule, CdkDropList, CdkDrag, NgTemplateOutlet, FaIconComponent, CdkDragPreview, CdkDragPlaceholder, AvatarComponent, DecimalPipe, DatePipe]
 })
 export class RoosterMaandviewComponent implements OnInit {
     @Input() rooster: HeliosRoosterDagExtended[];
@@ -51,7 +47,6 @@ export class RoosterMaandviewComponent implements OnInit {
     // variablen in html formulier
     protected readonly sharedService = inject(SharedService);
     protected readonly configService = inject(PegasusConfigService);
-    protected readonly uitbetalen = viewChild.required(UitbetalenDdwvCrewEditorComponent);
     protected readonly resetIcon: IconDefinition = faTimesCircle;
     protected readonly assignIcon: IconDefinition = faCalendarCheck;
     protected readonly iconSort: IconDefinition = faSortAmountDownAlt;
@@ -60,7 +55,6 @@ export class RoosterMaandviewComponent implements OnInit {
     protected mijnNaam: string;
     protected isCIMT: boolean;
     protected isDDWVCrew: boolean;
-    protected isBeheerder: boolean;
     protected isBeheerderDDWV: boolean;
     protected magWijzigen = false;
     protected dragDisabled = true;
@@ -72,6 +66,7 @@ export class RoosterMaandviewComponent implements OnInit {
     private readonly jaarTotalen = viewChild.required(JaarTotalenComponent);
 
     private lidData: HeliosLidData | undefined;
+    private isBeheerder: boolean;
     private opslaanTimer: number;
 
     ngOnInit(): void {

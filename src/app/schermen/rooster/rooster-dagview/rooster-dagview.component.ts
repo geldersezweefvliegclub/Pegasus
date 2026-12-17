@@ -15,9 +15,6 @@ import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
 import { faCalendarCheck, faTimesCircle } from '@fortawesome/free-solid-svg-icons';
 import { DateTime } from 'luxon';
 import { DienstEditorComponent } from '../../../shared/components/editors/dienst-editor/dienst-editor.component';
-import {
-    UitbetalenDdwvCrewEditorComponent,
-} from '../../../shared/components/editors/uitbetalen-ddwv-crew-editor/uitbetalen-ddwv-crew-editor.component';
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
 import { FormsModule } from '@angular/forms';
 import { NgTemplateOutlet, NgClass } from '@angular/common';
@@ -27,7 +24,7 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
     selector: 'app-rooster-dagview',
     templateUrl: './rooster-dagview.component.html',
     styleUrls: ['./rooster-dagview.component.scss'],
-    imports: [UitbetalenDdwvCrewEditorComponent, IconButtonComponent, FormsModule, NgTemplateOutlet, NgClass, FaIconComponent, DienstEditorComponent]
+    imports: [IconButtonComponent, FormsModule, NgTemplateOutlet, NgClass, FaIconComponent, DienstEditorComponent]
 })
 export class RoosterDagviewComponent implements OnInit {
     @Input() rooster: HeliosRoosterDagExtended[];
@@ -41,11 +38,9 @@ export class RoosterDagviewComponent implements OnInit {
 
     // variablen in html formulier
     protected readonly configService = inject(PegasusConfigService);
-    protected readonly uitbetalen = viewChild.required(UitbetalenDdwvCrewEditorComponent);
     protected readonly resetIcon: IconDefinition = faTimesCircle;
     protected readonly assignIcon: IconDefinition = faCalendarCheck;
 
-    protected isBeheerder: boolean;
     protected isBeheerderDDWV: boolean;
     protected magWijzigen = false;
     protected isCIMT: boolean;
@@ -62,7 +57,6 @@ export class RoosterDagviewComponent implements OnInit {
     ngOnInit(): void {
         const ui = this.loginService.userInfo;
         this.isCIMT = ui?.Userinfo?.isCIMT ?? false;
-        this.isBeheerder = ui?.LidData?.BEHEERDER ?? false;
         this.isBeheerderDDWV = ui?.LidData?.DDWV_BEHEERDER ?? false;
         this.magWijzigen = (ui?.Userinfo?.isBeheerder || ui?.Userinfo?.isRooster) ? true : false;
 
