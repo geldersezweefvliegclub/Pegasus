@@ -1,11 +1,16 @@
 <app-error [error]='error'/>
 
-<app-modal popupClass="popupLarge" titel="Uploaden facturen">
+<app-modal popupClass="popupLarge" titel="Uploaden facturen" (gesloten)="stopUploaden()">
     <div body>
         @if (isBezig) {
             <div>
                 <ngb-progressbar type="info" [value]="counter" [showValue]="true" [max]="max"
                                  [striped]='true'/>
+            </div>
+        } @if (isVerwerken) {
+            <div class="verwerken">
+                <fa-icon [icon]="verwerkenIcon" animation="spin"/>
+                Verwerken ......
             </div>
         } @if (isKlaar) {
         <div class="klaar">

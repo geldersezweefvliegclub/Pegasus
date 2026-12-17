@@ -13,6 +13,7 @@
                     [loading]="isLoading"
                     [rowClassRules]="rowClassRules"
                     [multipleSelection]="!deleteMode"
+                    (selectieGewijzigd)="heeftSelectie = $event.length > 0"
                     [frameworkComponents]="frameworkComponents"
                            class='h-100 mt-n8'/>
         </div>
@@ -23,12 +24,17 @@
                     @if (mode === 'facturen') {
                         <app-icon-button class='toolbarBtn'
                                 tekst="Nog te doen"
-                                iconNaam="fas Filter" (btnClicked)="modeSwitch()"
+                                iconNaam="fas ListCheck" (btnClicked)="modeSwitch()"
                                          btnColor='btn-primary'/>
+                        <app-status-button class='toolbarBtn'
+                                tekst="Filter"
+                                [actief]="filterOn"
+                                (btnClicked)="filter($event)"
+                                           iconNaam='fas Filter'/>
                     } @if (mode === 'nogTeDoen') {
                     <app-icon-button class='toolbarBtn'
                             tekst="Facturen"
-                            iconNaam="fas Filter" (btnClicked)="modeSwitch()"
+                            iconNaam="fas FileInvoice" (btnClicked)="modeSwitch()"
                                      btnColor='btn-secondary'/>
                 }
 
@@ -45,9 +51,11 @@
                 } @if (this.magVerwijderen && this.mode === 'facturen') {
                     <div class="col-4">
                         <div class="d-flex justify-content-end">
-                            <app-icon-button class="toolbarBtn" tekst="Uploaden" iconNaam="fas BasketShopping"
-                                             btnColor="btn btn-outline-primary"
-                                             (btnClicked)='uploadenFacturen()'/>
+                            @if (heeftSelectie) {
+                                <app-icon-button class="toolbarBtn" tekst="Uploaden" iconNaam="fas BasketShopping"
+                                                 btnColor="btn btn-outline-primary"
+                                                 (btnClicked)='uploadenFacturen()'/>
+                            }
                             @if (this.magVerwijderen && !deleteMode) {
                                 <app-icon-button class="toolbarBtn" tekst="Verwijderen" iconNaam="far TrashAlt"
                                                  btnColor="btn-secondary"
@@ -59,7 +67,7 @@
                         }
                         </div>
                     </div>
-                } @if (this.mode === 'nogTeDoen') {
+                } @if (this.mode === 'nogTeDoen' && heeftSelectie) {
                     <div class="col-4">
                         <div class="d-flex justify-content-end">
                             <app-icon-button class="toolbarBtn" tekst="Maak facturen" iconNaam="fas LayerGroup"
@@ -73,4 +81,4 @@
     </div>
 </app-pegasus-card>
 
-<app-factuur-uploaden/>
+<app-factuur-uploaden (gesloten)="opvragen()"/>

@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, input, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, input, output, viewChild } from '@angular/core';
 import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
 import { IconDefinition } from '@fortawesome/free-regular-svg-icons';
@@ -15,6 +15,8 @@ export class ModalComponent {
     readonly popupClass = input<string>();
     // header en footer blijven staan, alleen de body scrollt als de inhoud niet op het scherm past
     readonly scrollable = input(true);
+    // de popup is gesloten, op welke manier dan ook (knop, kruisje of Escape)
+    readonly gesloten = output<void>();
 
     // variablen in html formulier
     protected readonly content = viewChild.required<ElementRef>('content');
@@ -40,6 +42,7 @@ export class ModalComponent {
         this.modalRef.shown.subscribe(() => {
             window.dispatchEvent(new Event('resize'));
         });
+        this.modalRef.hidden.subscribe(() => this.gesloten.emit());
 
         this.modalRef.result.then()
     }

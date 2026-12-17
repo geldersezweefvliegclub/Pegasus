@@ -20,6 +20,7 @@ import { FactuurUploadenComponent } from '../../../shared/components/factuur-upl
 import { ErrorComponent } from '../../../shared/components/error/error.component';
 import { IconButtonComponent } from '../../../shared/components/icon-button/icon-button.component';
 import { PegasusCardComponent } from '../../../shared/components/pegasus-card/pegasus-card.component';
+import { StatusButtonComponent } from '../../../shared/components/status-button/status-button.component';
 import { SuccessComponent } from '../../../shared/components/success/success.component';
 import { ZoekbarComponent } from '../../../shared/components/zoekbar/zoekbar.component';
 
@@ -28,7 +29,7 @@ import { ZoekbarComponent } from '../../../shared/components/zoekbar/zoekbar.com
     host: { class: 'scherm-pagina' },
     templateUrl: './facturen-scherm.component.html',
     styleUrls: ['./facturen-scherm.component.scss'],
-    imports: [DatatableComponent, ErrorComponent, FactuurUploadenComponent, IconButtonComponent, PegasusCardComponent, SuccessComponent, ZoekbarComponent]
+    imports: [DatatableComponent, ErrorComponent, FactuurUploadenComponent, IconButtonComponent, PegasusCardComponent, StatusButtonComponent, SuccessComponent, ZoekbarComponent]
 })
 export class FacturenSchermComponent implements OnInit, OnDestroy {
   // variablen in html formulier
@@ -49,7 +50,9 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
   };
   protected iconCardIcon: IconDefinition = faLayerGroup;
   protected zoekString: string;
+  protected filterOn = false;          // toon alleen facturen zonder factuurnummer, dus nog niet in de boekhouding
   protected deleteMode = false;        // zitten we in delete mode om facturen te kunnen verwijderen
+  protected heeftSelectie = false;     // zijn er records geselecteerd, zo niet dan zijn de actieknoppen verborgen
   protected magVerwijderen = false;
   protected magExporten = false;
   protected success: SuccessMessage | undefined;
@@ -197,7 +200,7 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
         this.facturenData = dataset;
 
         if (this.mode === 'facturen') {
-            this.data = dataset;
+            this.data = this.gefilterdeFacturen();
         }
       }).catch(e => {
         this.isLoading = false;
@@ -234,9 +237,20 @@ export class FacturenSchermComponent implements OnInit, OnDestroy {
     }
     else {
       this.mode = 'facturen';
-      this.data = this.facturenData;
+      this.data = this.gefilterdeFacturen();
     }
     this.kolomDefinitie()
+  }
+
+  // Filter aan/uit: facturen die al in de boekhouding staan wel of niet tonen
+  protected filter(actief: boolean) {
+    this.filterOn = actief;
+    this.data = this.gefilterdeFacturen();
+  }
+
+  // helios-sync vult FACTUUR_NUMMER zodra de factuur in de boekhouding is aangemaakt
+  private gefilterdeFacturen(): HeliosFacturenDataset[] {
+    return this.filterOn ? this.facturenData.filter(f => !f.FACTUUR_NUMMER) : this.facturenData;
   }
 
   protected maakFacturen() {

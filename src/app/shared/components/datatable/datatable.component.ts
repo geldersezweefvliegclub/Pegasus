@@ -46,6 +46,8 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
     readonly rowId = input<string>();
     readonly rowDoubleClicked = output<RowDoubleClickedEvent>();
     readonly rowSelected = output<RowSelectedEvent>();
+    // de geselecteerde records, bij iedere wijziging van de selectie (ook als die vervalt door nieuwe rowData)
+    readonly selectieGewijzigd = output<unknown[]>();
     // export naar Excel in het menu van het grid. Het scherm doet de export zelf (soms eerst met een keuze)
     readonly exportEnabled = input(false);
     readonly exporteren = output<void>();
@@ -62,6 +64,7 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
         pagination: true,
         onRowDoubleClicked: this.onRowDoubleClicked.bind(this),
         onRowClicked: this.onRowSelected.bind(this),
+        onSelectionChanged: this.onSelectieGewijzigd.bind(this),
         onColumnResized: this.onKolomGewijzigd.bind(this),
         onColumnMoved: this.onKolomGewijzigd.bind(this),
         onColumnVisible: this.onKolomGewijzigd.bind(this),
@@ -330,6 +333,16 @@ export class DatatableComponent implements OnInit, OnChanges, OnDestroy {
 
     private onRowSelected(event: RowSelectedEvent) {
         this.rowSelected.emit(event);
+    }
+
+    // Nieuwe rowData wordt gezet tijdens change detection (ngOnChanges) en wist de selectie. Daarom pas daarna melden,
+    // anders wijzigt het scherm tijdens change detection. In de zone, zodat het scherm direct bijgewerkt wordt
+    private onSelectieGewijzigd() {
+        setTimeout(() => {
+            if (this.api) {     // het grid kan intussen gesloten zijn
+                this.zone.run(() => this.selectieGewijzigd.emit(this.selectedRecords()));
+            }
+        });
     }
 
     refreshGrid() {
